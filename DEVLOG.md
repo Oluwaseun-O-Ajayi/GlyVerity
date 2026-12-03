@@ -1056,3 +1056,23 @@
   2955.15 / 3101.22 / 3392.32 / 3683.41 series (7 entries) and leaves the pair 2338.93 / 2630.02.
   117 tests pass.
 * fld_set.sh now also submits the two IgG RFMS runs (fixed lags) and PXD078897 MS113.
+
+## 2026-12-03 (5): exchangeability with families removed (jobs 50763821-26)
+
+| Run | Raw: target / decoy mean / ratio | Families removed: target / decoy | Filtered: target / decoy / ratio |
+|---|---|---|---|
+| Fetuin 2-AB | 17 / 12.0 / 1.42 | 0 / 0.0 | 17 / 12.0 / 1.42 |
+| IFN-b 2-AB | 1 / 3.2 / 0.31 | 0 / 0.0 | 1 / 3.2 / 0.31 |
+| IFN-b ProA a | 24 / 7.7 / 3.13 | 10 / 1.6 | 14 / 5.9 / 2.37 |
+| IFN-b ProA b | 23 / 7.8 / 2.95 | 11 / 0.6 | 12 / 7.1 / 1.69 |
+| IgG RFMS ctr | 22 / 14.4 / 1.53 | 6 / 3.2 | 16 / 10.9 / 1.46 |
+| IgG RFMS Ring14 | 18 / 8.8 / 2.04 | 3 / 2.5 | 15 / 6.2 / 2.44 |
+
+* Pooled over the six runs: raw 105 / 53.9 = 1.95 (Poisson 95% CI on the target count,
+  decoy mean held fixed: 1.59-2.36); filtered 75 / 45.3 = 1.66 (1.30-2.08).
+* The family filter explains part of the ProA excess, not all of it. After removal, targets
+  still exceed decoys about 1.7-fold in the 15-30 ppm band, i.e. decoys under-sample chance
+  target matches by about 40% (1 - 1/1.66). Composition q-values are optimistic by about that
+  factor where non-glycan or unlisted ions are present. Weakens condition 3; flagged.
+* Per-run counts are small (1-17 targets); only the pooled interval excludes 1.
+* PXD078897 (job 50763827) had not finished when grepped.
