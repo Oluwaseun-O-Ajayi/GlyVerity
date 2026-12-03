@@ -1018,3 +1018,14 @@
   max-shift; PXD077477 runs window 22-78 (5,429 MS1 scans 22-78 min), noise 500,
   max-shift 15, FLD from UV1 Emission_1; lag auto everywhere. First run "base" checks that
   these settings reproduce the Nov 23 numbers; "c2h8n" adds the C2H8N+ carrier.
+* Base pass (jobs 50750562-65, commit d787423) reproduces the Nov 23 results exactly:
+  fetuin +0.037 (+0.002, +0.085), 51.2% absorbed; IFN-b 2-AB +0.078 (-0.108, +0.190), 35.0%;
+  ProA a +0.066 (+0.027, +0.111), 29.5%; ProA b +0.056 (+0.025, +0.101), 33.3%. Rebuilt
+  settings confirmed; all four now have recorded command lines.
+* C2H8N pass (jobs 50750566-69): extra adduct targets vs extra decoys over base:
+  fetuin +20 vs +24.5 (chance 3.1% -> 9.4%, cutoff 10.0 -> 6.5 ppm, absorbed 51.2% -> 45.7%,
+  TV gain +0.037 -> +0.025 (-0.006, +0.072)); IFN-b 2-AB +1 vs +0.3; ProA a +5 vs +4.6;
+  ProA b +11 vs +2.3. GPST000705 for comparison: ctr +100 vs +15.0, Ring14 +64 vs +7.3.
+  The +C2H7N relation beats chance clearly only in GPST000705 (lab- or run-specific ion);
+  elsewhere it adds about as many chance matches as real ones and dilutes the adduct cutoff.
+  C2H8N stays off by default; available as an option.
