@@ -999,3 +999,9 @@
   needs the decoy calibration to show it beats chance in the other runs too.
 * census.sbatch now echoes its full argument list into the .out file, so each run records
   its own options (the options of the Nov 23 runs were not recorded in the logs).
+* GPST000705 with --carriers Na,K,NH4,C2H8N (jobs 50748848 ctr, 50748849 Ring14, fixed lag):
+  adduct family target/decoy/chance 263 / 48.8 / 18.5% -> cutoff 0.020 (0.2 ppm) and
+  170 / 23.8 / 14.0% -> 0.036 (0.4 ppm); without the carrier 163 / 33.8 / 20.7% -> 0.000 and
+  106 / 16.5 / 15.6% -> 0.152. TV(protonated) - TV(all assigned) = -0.035 (-0.107 to +0.063)
+  and -0.040 (-0.130 to +0.033), from -0.001 and -0.007. No gain; intervals include zero.
+  The pooled adduct family has a high chance share in these runs, so its cutoff is very tight.
