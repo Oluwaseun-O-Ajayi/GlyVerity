@@ -1005,3 +1005,8 @@
   106 / 16.5 / 15.6% -> 0.152. TV(protonated) - TV(all assigned) = -0.035 (-0.107 to +0.063)
   and -0.040 (-0.130 to +0.033), from -0.001 and -0.007. No gain; intervals include zero.
   The pooled adduct family has a high chance share in these runs, so its cutoff is very tight.
+* Same runs: absorbed intensity 6.9% (ctr, was 0.7%) and 6.6% (Ring14, was 5.1%).
+  TV(all assigned) 0.183 and 0.158 (was 0.130 and 0.126); TV(protonated) 0.148 and 0.118.
+  Absorbing the +C2H7N ions moves MS away from FLD. So more absorbed signal does not by itself
+  mean a better match; the hypothesis must be about correct relations, not absorbed share.
+  Decision: C2H8N stays off by default.
