@@ -46,6 +46,7 @@ from glyverity.fdr import (
     best_errors,
     decoy_libraries,
     exchangeability,
+    exchangeability_without_families,
     odd_h_shifts,
     qvalues,
     recalibrate,
@@ -221,6 +222,11 @@ def main(argv=None) -> int:
           f"(+/-3,5,7,9 H; {sum(removed)} decoys within {args.ppm:g} ppm of a target removed)")
     print(f"  exchangeability, best error 15-30 ppm: target {n_t}, decoy mean {n_d:.1f}, "
           f"ratio {ratio:.2f} (1 expected; decoy counts scaled for removed decoys)")
+    n_tf, n_df, ratio_f, rm_t, rm_d = exchangeability_without_families(
+        smass, se, [signed_errors(smass, lib) for lib in libs], (15.0, 30.0), scale=scale)
+    print(f"  without systematic families (>= 3 band matches one residue apart, signed errors "
+          f"within 2 ppm; removed: target {rm_t}, decoy mean {rm_d:.1f}): target {n_tf}, "
+          f"decoy mean {n_df:.1f}, ratio {ratio_f:.2f}")
     tsorted = sorted(target_table(comps, groups), key=lambda r: r[0])
     tm = np.array([r[0] for r in tsorted])
     band = [i for i in np.argsort(-np.array([s.intensity for s in species]))

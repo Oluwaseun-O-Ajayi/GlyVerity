@@ -1043,3 +1043,16 @@
 
 * docs/phase1/go_no_go.md: Dec 3 section. Six-run table, narrower claim, C2H8N decoy test,
   RFMS prediction held, open items. Recommendation GO with the narrower claim.
+
+## 2026-12-03 (4): exchangeability without systematic families
+
+* fdr.systematic_families: band matches (15-30 ppm) linked when one residue apart (Hex, HexNAc,
+  dHex, NeuAc, NeuGc; within 5 ppm of mass) with signed errors within 2 ppm; groups of >= 3
+  removed. Applied to target and every decoy library in the same way (decoys restricted to the
+  same query set), so the check stays symmetric. exchangeability_without_families reports the
+  filtered ratio and how many band matches each side lost. census_run prints it under the
+  existing line. Test: null simulation ratio stays in 0.8-1.25; a planted six-member NeuAc
+  series at +20 ppm is removed as one family. On the printed ProA b band list it marks the
+  2955.15 / 3101.22 / 3392.32 / 3683.41 series (7 entries) and leaves the pair 2338.93 / 2630.02.
+  117 tests pass.
+* fld_set.sh now also submits the two IgG RFMS runs (fixed lags) and PXD078897 MS113.

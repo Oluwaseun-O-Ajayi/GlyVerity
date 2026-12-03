@@ -74,3 +74,29 @@ def test_recalibrate_needs_enough_anchors():
     e = np.array([9.0, 1.0, -2.0])
     fixed, _, icpt, n = recalibrate(m, e, np.array([True, False, False]))
     assert n == 1 and icpt == 0.0 and np.array_equal(fixed, m)
+
+
+def test_family_filter_removes_planted_series_and_keeps_null_ratio():
+    from glyverity import chemistry as ch
+    from glyverity.fdr import exchangeability_without_families, signed_errors
+
+    targets, query, _ = _sim(seed=2)
+    libs, _ = decoy_libraries(targets, odd_h_shifts(), ppm=30)
+    scale = [targets.size / max(lib.size, 1) for lib in libs]
+
+    def run(q, lib_t):
+        ts = signed_errors(q, lib_t)
+        ds = [signed_errors(q, lib) for lib in libs]
+        raw = exchangeability(np.abs(ts), [np.abs(d) for d in ds], (15, 30), scale=scale)
+        return raw, exchangeability_without_families(q, ts, ds, (15, 30), scale=scale)
+
+    raw0, filt0 = run(query, targets)
+    assert 0.8 < raw0[2] < 1.25 and 0.8 < filt0[2] < 1.25
+    # plant a series one NeuAc apart, every member 20 ppm above a library entry
+    base = targets[(targets > 1500) & (targets < 1600)][0]
+    series = base + ch.RESIDUE_MASS["NeuAc"] * np.arange(6)
+    lib_series = np.sort(np.concatenate([targets, series]))
+    raw1, filt1 = run(np.concatenate([query, series * (1 + 20e-6)]), lib_series)
+    assert raw1[0] >= raw0[0] + 5  # the series enters the band
+    assert filt1[3] >= 6  # and is removed as one family
+    assert abs(filt1[0] - filt0[0]) <= 2

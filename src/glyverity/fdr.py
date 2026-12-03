@@ -146,3 +146,79 @@ def exchangeability(target_err: np.ndarray, decoy_errs: Sequence[np.ndarray],
     n_d = float(np.mean([k * np.sum(free & (np.asarray(d) > lo) & (np.asarray(d) <= hi))
                          for k, d in zip(sc, decoy_errs)]))
     return n_t, n_d, (n_t / n_d if n_d else np.inf)
+
+
+FAMILY_STEPS = ("Hex", "HexNAc", "dHex", "NeuAc", "NeuGc")
+
+
+def systematic_families(masses: np.ndarray, signed_err: np.ndarray, band: tuple[float, float],
+                        steps: Sequence[str] = FAMILY_STEPS, step_ppm: float = 5.0,
+                        err_ppm: float = 2.0, min_size: int = 3) -> np.ndarray:
+    """Mark band matches that belong to a series sharing one mass error.
+
+    A real species family outside the search space (an unlisted end group or modification) is
+    read as a run of library entries one residue apart, each off by about the same signed ppm
+    error. Chance matches have unrelated errors. Two band matches are linked when their masses
+    differ by one residue (within ``step_ppm`` of the larger mass) and their signed errors agree
+    within ``err_ppm``; connected groups of at least ``min_size`` are marked. Applied the same
+    way to target and decoy errors, so the comparison stays symmetric.
+    """
+    m = np.asarray(masses, float)
+    e = np.asarray(signed_err, float)
+    lo, hi = band
+    idx = np.flatnonzero((np.abs(e) > lo) & (np.abs(e) <= hi))
+    out = np.zeros(m.shape, bool)
+    if idx.size < min_size:
+        return out
+    step_m = np.array([ch.RESIDUE_MASS[s] for s in steps])
+    parent = {int(i): int(i) for i in idx}
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a in range(idx.size):
+        for b in range(a + 1, idx.size):
+            i, j = int(idx[a]), int(idx[b])
+            if abs(e[i] - e[j]) > err_ppm:
+                continue
+            d = abs(m[i] - m[j])
+            if np.any(np.abs(d - step_m) <= step_ppm * 1e-6 * max(m[i], m[j])):
+                parent[find(i)] = find(j)
+    roots = {int(i): find(int(i)) for i in idx}
+    sizes: dict[int, int] = {}
+    for r in roots.values():
+        sizes[r] = sizes.get(r, 0) + 1
+    for i, r in roots.items():
+        if sizes[r] >= min_size:
+            out[i] = True
+    return out
+
+
+def exchangeability_without_families(masses: np.ndarray, target_signed: np.ndarray,
+                                     decoy_signed: Sequence[np.ndarray], band: tuple[float, float],
+                                     scale: Sequence[float] | None = None,
+                                     **family_kw) -> tuple[int, float, float, int, float]:
+    """Exchangeability after removing systematic families from targets and decoys alike.
+
+    Returns target count, mean decoy count, ratio, and the numbers of target and (mean) decoy
+    band matches removed as family members.
+    """
+    te = np.abs(np.asarray(target_signed, float))
+    t_fam = systematic_families(masses, target_signed, band, **family_kw)
+    te_kept = np.where(t_fam, np.inf, te)
+    free = te > band[0]  # same query set as exchangeability(): no target match below the band
+    des, d_removed = [], []
+    for d in decoy_signed:
+        d_free = np.where(free, np.asarray(d, float), np.nan)  # same query set as targets
+        fam = systematic_families(masses, d_free, band, **family_kw)
+        des.append(np.where(fam, np.inf, np.abs(np.asarray(d, float))))
+        d_removed.append(int(fam.sum()))
+    n_t = int(np.sum(free & (te_kept > band[0]) & (te_kept <= band[1])))
+    sc = np.ones(len(des)) if scale is None else np.asarray(scale, float)
+    n_d = float(np.mean([k * np.sum(free & (d > band[0]) & (d <= band[1]))
+                         for k, d in zip(sc, des)]))
+    return (n_t, n_d, (n_t / n_d if n_d else np.inf), int((t_fam & free).sum()),
+            float(np.mean(d_removed)) if d_removed else 0.0)
