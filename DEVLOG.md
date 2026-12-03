@@ -1029,3 +1029,12 @@
   The +C2H7N relation beats chance clearly only in GPST000705 (lab- or run-specific ion);
   elsewhere it adds about as many chance matches as real ones and dilutes the adduct cutoff.
   C2H8N stays off by default; available as an option.
+
+## 2026-12-03 (2): FLD validation figure, six runs
+
+* data/results/fld_validation/: four tables replaced by the base-pass outputs (same numbers,
+  now with raw intensities) and two IgG RFMS tables added (fixed-lag runs 50615163, 50615164).
+* fig_fld_validation.py: six scatter panels (A-F) and panel G with bootstrap intervals and
+  shuffle p recomputed from the tables: fetuin <0.001, IFN-b 2-AB 0.184, ProA a 0.003,
+  ProA b 0.018, IgG ctr 0.867, IgG Ring14 0.462. Two differ slightly from the logs
+  (0.187, 0.831) because the tables store intensities to 6 significant figures.
