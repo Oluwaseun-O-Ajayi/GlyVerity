@@ -988,3 +988,14 @@
   TV(protonated) - TV(all assigned) = -0.007 (-0.027 to +0.016); NH3-RA n=0. Same as the fixed-lag run.
 * Control auto-lag rerun (job 50615624): lag +0.261 min; TV difference -0.001 (-0.002 to +0.000).
   Same as fixed lag. GPST000705 runs closed.
+
+## 2026-12-02: optional C2H8N+ carrier
+
+* chemistry: C2H8N+ carrier (dimethyl- or ethylammonium; same formula); exchange vs H+ is
+  C2H7N = 45.0578 Da. layers.exchange_combos takes a carrier list (default Na, K, NH4,
+  unchanged; equivalence test passes). group_species and census_run take --carriers;
+  census output prints the carriers used. 116 tests pass.
+* Off by default: the +45.06 Da ions were seen first in GPST000705, so turning it on everywhere
+  needs the decoy calibration to show it beats chance in the other runs too.
+* census.sbatch now echoes its full argument list into the .out file, so each run records
+  its own options (the options of the Nov 23 runs were not recorded in the logs).

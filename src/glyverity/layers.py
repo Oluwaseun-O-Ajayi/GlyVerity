@@ -14,6 +14,7 @@ LabelSideProductSeries
 
 from __future__ import annotations
 
+import itertools
 from collections.abc import Sequence
 from dataclasses import dataclass
 
@@ -28,25 +29,31 @@ ADDUCT_EXCHANGE = {
     "Na": ch.CHARGE_CARRIERS["Na+"] - ch.PROTON_MASS,
     "K": ch.CHARGE_CARRIERS["K+"] - ch.PROTON_MASS,
     "NH4": ch.CHARGE_CARRIERS["NH4+"] - ch.PROTON_MASS,
+    "C2H8N": ch.CHARGE_CARRIERS["C2H8N+"] - ch.PROTON_MASS,
 }
+DEFAULT_EXCHANGE = ("Na", "K", "NH4")
 
 
-def exchange_combos(max_total: int = 4) -> list[tuple[dict[str, int], float]]:
-    """All mixtures of Na+, K+ and NH4+ replacing H+ with 1..``max_total`` exchanges in total.
+def exchange_combos(max_total: int = 4,
+                    carriers: Sequence[str] = DEFAULT_EXCHANGE) -> list[tuple[dict[str, int], float]]:
+    """All mixtures of the given cations replacing H+ with 1..``max_total`` exchanges in total.
 
-    Exchanges are not limited by charge: sialic acid carboxylates form neutral Na and K salts,
-    so a 2+ ion can carry more than two non-proton cations.
+    Default carriers are Na+, K+ and NH4+. Exchanges are not limited by charge: sialic acid
+    carboxylates form neutral Na and K salts, so a 2+ ion can carry more than two non-proton
+    cations. Order matches nested loops over ``carriers`` (first carrier outermost).
     """
+    names = list(carriers)
+    unknown = [n for n in names if n not in ADDUCT_EXCHANGE]
+    if unknown:
+        raise ValueError(f"unknown carriers {unknown}; known: {sorted(ADDUCT_EXCHANGE)}")
     out = []
-    names = list(ADDUCT_EXCHANGE)
-    for a in range(max_total + 1):
-        for b in range(max_total + 1 - a):
-            for c in range(max_total + 1 - a - b):
-                if a + b + c == 0:
-                    continue
-                counts = dict(zip(names, (a, b, c)))
-                out.append(({k: v for k, v in counts.items() if v},
-                            sum(n * ADDUCT_EXCHANGE[k] for k, n in counts.items())))
+    for counts_t in itertools.product(range(max_total + 1), repeat=len(names)):
+        total = sum(counts_t)
+        if total == 0 or total > max_total:
+            continue
+        counts = dict(zip(names, counts_t))
+        out.append(({k: v for k, v in counts.items() if v},
+                    sum(n * ADDUCT_EXCHANGE[k] for k, n in counts.items())))
     return out
 
 

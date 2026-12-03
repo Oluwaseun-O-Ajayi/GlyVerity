@@ -88,6 +88,10 @@ def main(argv=None) -> int:
     ap.add_argument("--fld-csv", type=Path, default=None,
                     help="FLD trace as CSV (time_min, signal), e.g. from tools/thermo_channels")
     ap.add_argument("--fld-column", default=None, help="signal column in --fld-csv")
+    ap.add_argument("--carriers", default="Na,K,NH4",
+                    type=lambda v: tuple(x for x in v.split(",") if x),
+                    help="cations that may replace H+ in adduct relations (add C2H8N for "
+                         "dimethyl/ethylammonium)")
     ap.add_argument("--rt-tol", type=float, default=0.25, help="co-elution tolerance (min)")
     ap.add_argument("--max-shift", type=float, default=6.0,
                     help="largest retention shift between a label and a side-product form (min)")
@@ -128,9 +132,10 @@ def main(argv=None) -> int:
     n_raw = len(feats)
     feats, n_fix = repair_charges(feats, ppm=args.ppm)
     rec: list = []
-    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, record=rec)
+    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, record=rec)
     print(f"{exp.getNrSpectra()} MS1 scans -> {n_raw} features ({n_fix} split envelopes "
           f"re-merged, {len(feats)} after repair) -> {len(species)} species at {args.ppm:g} ppm")
+    print(f"adduct carriers: H+ plus {', '.join(args.carriers)}")
     total = sum(f.intensity for f in feats)
     shifts = [float(x) for x in args.decoy_shifts.split(",") if x.strip()]
     if shifts:
@@ -141,7 +146,7 @@ def main(argv=None) -> int:
             stage(f"decoy grouping, family {fam}")
             for i, d in enumerate(shifts):
                 r: list = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
                               decoy_families=[fam], record=r)
                 drecs[i].extend(x for x in r if x[0] == fam)
         stage("decoy calibration of relation families done")
@@ -156,14 +161,14 @@ def main(argv=None) -> int:
             print(f"      {fam:<9} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
                   f"({cut[fam] * args.ppm:.1f} ppm, {cut[fam] * args.rt_tol:.3f} min)")
         rec = []
-        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, family_cut=cut,
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, family_cut=cut,
                                 record=rec)
         nd_fam = 0.0
         for fam in FAMILIES:
             counts = []
             for d in shifts:
                 r = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
                               decoy_families=[fam], family_cut=cut, record=r)
                 counts.append(sum(1 for f, _ in r if f == fam))
             nd_fam += float(np.mean(counts))
@@ -326,7 +331,7 @@ def main(argv=None) -> int:
         print(f"  {k:24s} q<=0.05 {100 * ok / tot_int:5.1f}%   other {100 * rest / tot_int:5.1f}%")
 
     if fl:
-        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, decoy_shift=d,
+        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
                                      family_cut=cut if shifts else None)
                        for d in (shifts or [0.41])]
         validate_fld(asg, species, sp_cls, q_of, fl[0], args, dec_species)

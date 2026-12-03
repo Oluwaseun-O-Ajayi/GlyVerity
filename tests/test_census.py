@@ -300,3 +300,25 @@ def test_isomeric_end_group_readings_resolved_by_label_support():
     assert cls[2] == "other end group"
     live = [c for a in asg for c in a.matches if not c.flags and c.end_group != "2-AB"]
     assert [(c.name, c.end_group) for c in live] == [("Hex5HexNAc4dHex1", "NH3-RA")]
+
+
+def test_dimethylammonium_adduct_only_with_carrier():
+    m = ch.glycan_neutral_mass({"Hex": 3, "HexNAc": 4, "dHex": 1}, "RFMS")
+    feats = [_f(0, m, 2, 16.43, 9.4e7),
+             _f(1, m, 2, 16.43, 8.1e7, {"H+": 1, "C2H8N+": 1})]
+    default = group_species(feats)
+    assert len(default) == 2  # +C2H7N is not a default relation
+    sp = group_species(feats, carriers=("Na", "K", "NH4", "C2H8N"))
+    assert len(sp) == 1 and len(sp[0].members) == 2
+    assert sp[0].neutral_mass == pytest.approx(m, abs=1e-3)
+
+
+def test_exchange_combos_default_unchanged():
+    from glyverity.layers import ADDUCT_EXCHANGE, exchange_combos
+    combos = exchange_combos(4)
+    assert len(combos) == 34  # (4+3 choose 3) - 1 mixtures of Na, K, NH4
+    assert all("C2H8N" not in c for c, _ in combos)
+    assert len(exchange_combos(4, ("Na", "K", "NH4", "C2H8N"))) == 69
+    assert ADDUCT_EXCHANGE["C2H8N"] == pytest.approx(45.0578, abs=1e-4)
+    with pytest.raises(ValueError):
+        exchange_combos(4, ("Li",))

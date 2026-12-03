@@ -17,7 +17,7 @@ from glyverity import chemistry as ch
 from glyverity.annotate import ISOTOPE_SPACING, enumerate_compositions
 from glyverity.candidates import Candidate, group_isomeric
 from glyverity.features import MSFeature
-from glyverity.layers import NEUTRAL_LOSSES, exchange_combos
+from glyverity.layers import DEFAULT_EXCHANGE, NEUTRAL_LOSSES, exchange_combos
 
 ADDUCT_FORMS = {  # name: (number of non-proton carriers, carrier)
     "Na": "Na+",
@@ -95,7 +95,8 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
                   max_adducts: int = 4, decoy_shift: float = 0.0,
                   decoy_families: Sequence[str] | None = None,
                   family_cut: Mapping[str, float] | None = None,
-                  record: list[tuple[str, float]] | None = None) -> list[Species]:
+                  record: list[tuple[str, float]] | None = None,
+                  carriers: Sequence[str] = DEFAULT_EXCHANGE) -> list[Species]:
     """Group co-eluting features into species.
 
     Pass 1: features whose protonated neutral masses agree within ``ppm`` and whose apexes are
@@ -157,7 +158,7 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     for n in range(5):
         if n:
             relations.append((n, f"isotope+{n}", n * ISOTOPE_SPACING, 1))
-        for counts, off in exchange_combos(max_adducts):
+        for counts, off in exchange_combos(max_adducts, carriers):
             label = "+".join(f"{v}{k}" for k, v in counts.items()) + (f" M+{n}" if n else "")
             relations.append((sum(counts.values()) + n, label, off + n * ISOTOPE_SPACING, 1))
     for loss, m in NEUTRAL_LOSSES.items():  # in-source fragments, with isotope error 0..2
@@ -165,7 +166,7 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
             relations.append((2 + n, f"isf:-{loss}" + (f" M+{n}" if n else ""),
                               -m + n * ISOTOPE_SPACING, 1))
     # non-covalent dimers [2M + ...], tried only after every single-molecule relation
-    dimer_ex = [({}, 0.0), *exchange_combos(max_adducts)]
+    dimer_ex = [({}, 0.0), *exchange_combos(max_adducts, carriers)]
     for n in range(5):
         for counts, off in dimer_ex:
             label = "+".join(f"{v}{k}" for k, v in counts.items())

@@ -119,6 +119,8 @@ CHARGE_CARRIERS: Mapping[str, float] = MappingProxyType(
         "Na+": ATOMIC_MASS["Na"] - ELECTRON_MASS,
         "K+": ATOMIC_MASS["K"] - ELECTRON_MASS,
         "NH4+": formula_mass({"N": 1, "H": 4}) - ELECTRON_MASS,
+        # C2H8N+: dimethyl- or ethylammonium (same formula); off by default in grouping
+        "C2H8N+": formula_mass({"C": 2, "H": 8, "N": 1}) - ELECTRON_MASS,
     }
 )
 
