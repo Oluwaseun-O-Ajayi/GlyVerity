@@ -1038,3 +1038,8 @@
   shuffle p recomputed from the tables: fetuin <0.001, IFN-b 2-AB 0.184, ProA a 0.003,
   ProA b 0.018, IgG ctr 0.867, IgG Ring14 0.462. Two differ slightly from the logs
   (0.187, 0.831) because the tables store intensities to 6 significant figures.
+
+## 2026-12-03 (3): go/no-go update
+
+* docs/phase1/go_no_go.md: Dec 3 section. Six-run table, narrower claim, C2H8N decoy test,
+  RFMS prediction held, open items. Recommendation GO with the narrower claim.

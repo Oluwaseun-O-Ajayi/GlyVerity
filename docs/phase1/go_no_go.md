@@ -192,3 +192,68 @@ Conditions 1 and 3 have working implementations with real-data results; the rema
 (a third lab, exchangeability, census breadth) are Phase 2 and Phase 3 work, not reasons to
 stop. Phase 2 priorities in order: PXD078897 (RFMS, third lab); exchangeability check that
 handles unexplained real families; then the census pipeline over the catalog.
+
+## Update 2026-12-03: third lab, third label, and a narrower claim
+
+### Condition 1, ground truth: three labs, three labels
+
+PXD078897 (RFMS) has no FLD channel in the checked file, so it serves the side-product test
+only. A third lab with FLD came from GlycoPOST: GPST000705 (CNR Catania; serum IgG; RapiFluor-MS
+kit; Vanquish FLD in series with an Orbitrap Exploris 120; doi:10.3390/biom16060760). The void
+at 2.4-2.8 min held most of the MS signal, so the window is 8-40 min; the FLD-to-MS lag
+(+0.243 and +0.253 min) was matched by hand on five IgG peaks and reproduced by `--lag auto`.
+
+All six runs now come from one code version with recorded command lines
+(`scripts/slurm/fld_set.sh`); the four earlier runs reproduce their Nov 23 values exactly.
+
+| Run | Lab | Label | FLD peaks | Absorbed intensity | TV(prot) - TV(all), 95% CI | Shuffle p |
+|---|---|---|---|---|---|---|
+| Fetuin, Zenodo 4705546 | 1 | 2-AB | 13 | 51.2% | +0.037 (+0.002, +0.085) | <0.001 |
+| IFN-beta, PXD077477 | 2 | 2-AB | 8 | 35.0% | +0.078 (-0.108, +0.190) | 0.184 |
+| IFN-beta, PXD077477 (a) | 2 | ProA | 38 | 29.5% | +0.066 (+0.027, +0.111) | 0.003 |
+| IFN-beta, PXD077477 (b) | 2 | ProA | 35 | 33.3% | +0.056 (+0.025, +0.101) | 0.018 |
+| IgG control, GPST000705 | 3 | RFMS | 20 | 0.7% | -0.001 (-0.002, +0.000) | 0.867 |
+| IgG Ring14, GPST000705 | 3 | RFMS | 21 | 5.1% | -0.007 (-0.027, +0.016) | 0.462 |
+
+Shuffle p recomputed from the tables (docs/figures/fig_fld_validation.pdf, six panels).
+
+### What this changes
+
+The Nov 25 statement "cleaning moves MS shares toward FLD shares" does not hold in general. In
+the RFMS IgG runs MS already agrees with FLD (TV 0.12-0.13) and cleaning neither helps nor
+hurts. The claim the data support:
+
+> Where a run carries a substantial share of decoy-verified adduct and in-source-fragment
+> signal, assigning those ions to their species moves MS profiles toward fluorescence, and
+> the improvement depends on the assignment, not on the added signal (shuffle control). Where
+> little signal sits in such relations, cleaning leaves the profile unchanged.
+
+A test of the decoy calibration came out of this. Ions at +45.061 Da beside each IgG glycan
+(C2H7N, e.g. dimethyl- or ethylammonium) were added as an optional carrier. In GPST000705 it
+adds far more target than decoy matches (+100 vs +15.0; +64 vs +7.3), but absorbing those ions
+moved MS away from FLD (TV 0.130 -> 0.183; 0.126 -> 0.158). In the other four runs it adds about
+as many decoy as target matches (fetuin +20 vs +24.5), and in fetuin it lowered the cleaning
+gain (+0.037 -> +0.025). Two lessons: more absorbed signal is not better on its own, and a
+relation added without evidence is caught by the decoys. The carrier stays off by default.
+
+### Side-product prediction: held
+
+The 1-amino-1-deoxy-glycitol series is absent in three RFMS runs from two labs (PXD078897;
+GPST000705 control and Ring14; n = 0 pairs each) and present under 2-AB and procainamide in two
+other labs. This fits reduction by NaBH3CN during labelling. Lab and label still change
+together; a lab running both chemistries on one release would separate them.
+
+### Still open
+
+* Exchangeability (15-30 ppm band): 1.93 (PXD078897), 1.53 and 2.04 (GPST000705), in addition
+  to the ProA family noted on Nov 25. The check needs to handle real but unlisted families.
+* Census breadth: the catalog pipeline has not been run beyond these runs.
+* Residual MS bias per sialic acid (slope of log10 MS/FLD about -0.27 in IgG RFMS, -0.21 to
+  -0.34 in ProA) is untouched by cleaning; it is an ionization effect to report, not fix.
+
+### Recommendation: GO, with the narrower claim
+
+The validation now spans three labs, three labels and three instruments (one Q-TOF, two Orbitraps). The headline
+moves from "cleaning fixes MS profiles" to "GlyVerity shows when and how much MS profiles are
+distorted by related ions, and certifies the relations with decoys". Phase 2 priorities:
+exchangeability check for unlisted families; then the census over the catalog.
