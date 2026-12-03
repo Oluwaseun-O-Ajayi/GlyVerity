@@ -222,6 +222,10 @@ def main(argv=None) -> int:
           f"(+/-3,5,7,9 H; {sum(removed)} decoys within {args.ppm:g} ppm of a target removed)")
     print(f"  exchangeability, best error 15-30 ppm: target {n_t}, decoy mean {n_d:.1f}, "
           f"ratio {ratio:.2f} (1 expected; decoy counts scaled for removed decoys)")
+    band_free = te > 15.0
+    per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
+    print("  decoy band matches by library (scaled): " + ", ".join(
+        f"{dh:+.0f}H {n:.1f}" for dh, n in zip(np.round(np.array(shifts_h) / ch.ATOMIC_MASS["H"]), per_lib)))
     n_tf, n_df, ratio_f, rm_t, rm_d = exchangeability_without_families(
         smass, se, [signed_errors(smass, lib) for lib in libs], (15.0, 30.0), scale=scale)
     print(f"  without systematic families (>= 3 band matches one residue apart, signed errors "

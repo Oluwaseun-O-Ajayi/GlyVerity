@@ -1076,3 +1076,8 @@
   factor where non-glycan or unlisted ions are present. Weakens condition 3; flagged.
 * Per-run counts are small (1-17 targets); only the pooled interval excludes 1.
 * PXD078897 (job 50763827) had not finished when grepped.
+* Hypothesis for the excess: an odd-H shift moves each decoy off the mass-defect line that real
+  CHNO molecules follow (3 H = 3.0235 Da: nominal +3 with +0.0235 Da defect, while glycan-like
+  molecules gain about 0.001 Da of defect over 3 Da). Unrelated real ions in the band then sit
+  nearer targets than decoys. Prediction: band matches fall as |shift| grows (+/-3H defect
+  offset 0.0235 Da, +/-9H 0.0705 Da). census_run now prints decoy band matches per library.
