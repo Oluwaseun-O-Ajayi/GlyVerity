@@ -1010,3 +1010,11 @@
   Absorbing the +C2H7N ions moves MS away from FLD. So more absorbed signal does not by itself
   mean a better match; the hypothesis must be about correct relations, not absorbed share.
   Decision: C2H8N stays off by default.
+
+## 2026-12-03: rebuilding the four Nov 23 FLD runs
+
+* Original command lines were not kept (bash history empty). scripts/slurm/fld_set.sh submits
+  all four with settings rebuilt from this log: fetuin 2-AB window 15-50, default noise and
+  max-shift; PXD077477 runs window 22-78 (5,429 MS1 scans 22-78 min), noise 500,
+  max-shift 15, FLD from UV1 Emission_1; lag auto everywhere. First run "base" checks that
+  these settings reproduce the Nov 23 numbers; "c2h8n" adds the C2H8N+ carrier.
