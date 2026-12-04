@@ -1270,3 +1270,16 @@
   shares from raw areas (6 significant figures); TV differences match the census logs.
   IFN-b 2-AB gains one peak (9; Hex8HexNAc5NeuGc1). IgG ctr has 12 peaks (G0F not confident).
 * go_no_go.md: Dec 4 section (method changes, six-run FLD table, 30-50 ppm exchangeability).
+
+## 2026-12-04 (12): RFMS near-miss ions, MS2 and next test
+
+* ms2_precursor_ions.py on IgG ctr: 6669 MS2 spectra. Controls G0F (1773.7211; 23 spectra,
+  16.28-16.89 min) and G1F (1935.7765; 40 spectra) show HexNAc oxonium 204.0867, 366.1395, the
+  RFMS Y1 533.2718 and Y1+Fuc 679.3297 (calc. from GlcNAc 221.0899 + RFMS 311.1746 + H+).
+  None of the near-miss ions (1857.6740, 2019.7292, 1826.6324, 2078.8108, 1909.6444) nor the
+  K adduct control 1811.6738 was selected for MS2. MS2 cannot decide.
+* Formula search (C, H, N, O, Na, K, Cl, S, P; within 3 mDa) gives no convincing small formula
+  for +83.953, +52.912, +143.033 or +135.92 Da.
+* scripts/coelution.py: MS1 traces of parent and candidate; Pearson r within +/- 0.3 min of the
+  parent apex, apex shift, intensity ratio, and M+1/M+2 isotope ratios. Synthetic test: an
+  adduct with the parent's profile gives r 1.00, dRT 0; an ion with another profile r 0.18.
