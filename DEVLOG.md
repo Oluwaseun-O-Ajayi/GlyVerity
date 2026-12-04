@@ -1294,7 +1294,7 @@
 ## 2026-12-04 (13): offset discovery with time-shift decoys (--learn-offsets)
 
 * Literature check (quick search): data-driven adduct discovery from m/z differences among
-  covarying ions exists in metabolomics (e.g. mzAdan, Anal Bioanal Chem 2021,
+  covarying ions exists in metabolomics (e.g. mzAdan, Anal Bioanal Chem,
   doi:10.1007/s00216-020-03019-3, found Ca adducts; mass-difference networks). Not found in
   that search: an FDR for discovered offsets, or their effect on composition-FDR decoys, or
   either in released-glycan LC-MS. Needs a fuller search before any novelty claim.
