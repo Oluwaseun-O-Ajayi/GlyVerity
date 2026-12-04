@@ -1081,3 +1081,18 @@
   molecules gain about 0.001 Da of defect over 3 Da). Unrelated real ions in the band then sit
   nearer targets than decoys. Prediction: band matches fall as |shift| grows (+/-3H defect
   offset 0.0235 Da, +/-9H 0.0705 Da). census_run now prints decoy band matches per library.
+
+## 2026-12-04: decoy band matches by odd-H library (jobs 50770484-90, all seven runs)
+
+* Pooled scaled decoy band matches (15-30 ppm): +3H 78.4, +5H 59.4, +7H 71.9, +9H 46.5,
+  -3H 82.1, -5H 87.1, -7H 72.0, -9H 37.4. By shift size: |3H| 160.5, |5H| 146.5, |7H| 143.9,
+  |9H| 83.9. Spearman rho over the eight libraries -0.78 (p 0.022; libraries share queries,
+  so p is approximate).
+* Pooled target band matches over the same seven runs: 130 (PXD078897's 25 from job 50561880,
+  same settings). Target / per-library decoy mean: 1.62 against |3H|, 3.10 against |9H|,
+  1.94 against all eight. A straight-line fit of decoy count on defect offset (0.0235-0.0704 Da)
+  extrapolates to 89.9 per library at zero offset, ratio 1.45.
+* Reading: the defect offset explains part of the excess (mostly the 9H libraries), not all.
+  Even the closest odd-H decoys under-sample chance target matches by about 40% (1 - 1/1.62).
+* Options: (a) band-calibrated q-values, scaling decoy counts per run by the family-filtered
+  band ratio (floor 1); (b) a decoy design that stays on the CHNO mass-defect line.
