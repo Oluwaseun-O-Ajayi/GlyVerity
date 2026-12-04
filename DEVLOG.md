@@ -1203,9 +1203,9 @@
   misses are the unidentified offsets (+83.953, +52.912, +143.033, +135.92 Da in IgG).
 * IgG ctr confident species fell from 31 to 7 with only 33 more absorptions. Not explained yet;
   check the recalibration (anchor count) before keeping the split.
-* Cause of the IgG ctr drop (31 -> 7): recalibration. With the split, two anchor species were
-  absorbed; 6 anchors remained and gave offset +2.34 ppm at 2 kDa, slope +2.60 ppm/kDa (before:
-  8 anchors, +1.69 ppm, slope +0.01). The 2973.2 Da band species moved from +27.0 to +23.8 ppm.
+* Cause of the IgG ctr drop (31 -> 7): recalibration. With the split, 6 anchor species
+  remained (8 before; why two dropped out is not checked) and gave offset +2.34 ppm at 2 kDa,
+  slope +2.60 ppm/kDa (before: +1.69 ppm, slope +0.01). The 2973.2 Da band species moved from +27.0 to +23.8 ppm.
   A slope from anchors over a narrow mass range shifts every species outside it.
 * Fix: recalibrate fits a slope only when anchors span >= 1 kDa, else removes the median offset.
   census_run prints the anchor span. Test added; 120 pass. All seven runs need a rerun.
