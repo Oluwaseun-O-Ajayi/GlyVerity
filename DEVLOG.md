@@ -1184,3 +1184,22 @@
 * Change: relation_family splits adducts into "adduct" (one cation for one proton, no isotope
   error) and "adduct_multi" (mixtures, isotope errors), each with its own decoy-calibrated
   cutoff. Equivalence test updated (same groups when both get the old settings). 119 pass.
+
+## 2026-12-04 (7): adduct split on the seven runs (jobs 50793823-31)
+
+| Run | adduct: target / decoy -> cutoff | adduct_multi | absorbed | 30-50 ratio | q <= 0.05 (before) | TV diff |
+|---|---|---|---|---|---|---|
+| Fetuin 2-AB | 74 / 0.8 -> 8.7 ppm | 285 / 9.8 -> 10.0 | 51.2% | 0.88 | 56 (56) | +0.037 |
+| IFN-b 2-AB | 26 / 0.0 -> 6.6 | 32 / 1.5 -> 9.5 | 35.0% | 0.00 | 34 (34) | +0.078 |
+| ProA a | 67 / 0.0 -> 8.3 | 112 / 2.2 -> 9.7 | 29.5% | 1.12 | 69 (69) | +0.066 |
+| ProA b | 104 / 0.0 -> 9.9 | 146 / 1.2 -> 9.9 | 33.3% | 0.94 | 91 (91) | +0.056 |
+| IgG ctr | 35 / 0.0 -> 4.4 | 128 / 33.2 -> 0.0 | 3.6% (0.7%) | 2.12 (1.61) | 7 (31) | -0.004 |
+| IgG Ring14 | 27 / 0.0 -> 2.5 | 79 / 16.5 -> 0.3 | 5.7% (5.1%) | 1.96 (2.02) | 29 (31) | +0.001 |
+| PXD078897 | 197 / 0.2 -> 9.9 | 410 / 20.5 -> 9.5 | 43.8% (43.9%) | 1.89 (1.89) | 90 (86) | n/a |
+
+* Single-cation adducts have near-zero chance (0.0-1.0%) everywhere; the chance share sits in
+  adduct_multi (up to 26%). The 2-AB and ProA results are unchanged.
+* RFMS: the split does not bring the 30-50 ratio to 1 (2.12, 1.96, 1.89). The remaining near-
+  misses are the unidentified offsets (+83.953, +52.912, +143.033, +135.92 Da in IgG).
+* IgG ctr confident species fell from 31 to 7 with only 33 more absorptions. Not explained yet;
+  check the recalibration (anchor count) before keeping the split.
