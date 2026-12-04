@@ -1132,3 +1132,16 @@
 * Next hypothesis: the 15-30 ppm band is not free of true matches (heavy tail of mass errors:
   weak or overlapping ions). Test: scripts/band_profile.py counts species per 5-ppm error bin
   out to 50 ppm; chance gives a flat profile, a true-match tail raises 15-30 above 30-50.
+
+## 2026-12-04 (4): species per error bin (scripts/band_profile.py, seven lattice-run tables)
+
+* Pooled species per |ppm| bin: 0-5 454, 5-10 66, 10-15 50, 15-20 54, 20-25 37, 25-30 39,
+  30-35 19, 35-40 13, 40-45 13, 45-50 23. Chance level from 30-50 ppm: 68 / 4 = 17 per bin.
+  The 15-30 band holds 130 (43 per bin), about 2.5 times chance.
+* Band species are not weak: median intensity in 15-20 ppm is 1e5 (ProA a) and 2e5 (ProA b)
+  against 2e5 at 0-5 ppm. So this is not a tail of poorly measured true matches.
+* IgG runs show spikes (10-15: 19 and 9; 25-30: 15 and 14; 45-50: 11 and 10) rather than a
+  smooth fall: discrete offsets, as from real species with an unlisted small mass difference.
+* Reading: the 15-30 band contains real near-miss species (unlisted chemistry), so it cannot
+  test decoys. The excess there does not show that decoys under-sample chance matches.
+  census_run now also prints exchangeability in 30-50 ppm, where the profile is at chance level.

@@ -236,6 +236,9 @@ def main(argv=None) -> int:
           f"{sum(removed)} decoys within {args.ppm:g} ppm of a target removed")
     print(f"  exchangeability, best error 15-30 ppm: target {n_t}, decoy mean {n_d:.1f}, "
           f"ratio {ratio:.2f} (1 expected; decoy counts scaled for removed decoys)")
+    n_t2, n_d2, ratio2 = exchangeability(te, des, (30.0, 50.0), scale=scale)
+    print(f"  exchangeability, best error 30-50 ppm: target {n_t2}, decoy mean {n_d2:.1f}, "
+          f"ratio {ratio2:.2f}")
     band_free = te > 15.0
     per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
     print("  decoy band matches by library (scaled): " + ", ".join(
