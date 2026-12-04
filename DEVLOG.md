@@ -1096,3 +1096,15 @@
   Even the closest odd-H decoys under-sample chance target matches by about 38% (1 - 1/1.62).
 * Options: (a) band-calibrated q-values, scaling decoy counts per run by the family-filtered
   band ratio (floor 1); (b) a decoy design that stays on the CHNO mass-defect line.
+
+## 2026-12-04 (2): defect-preserving ("lattice") decoys
+
+* fdr.lattice_decoy_libraries: decoy = t + k * t / N for k = +/-3,5,7,9, where N is the
+  target's nominal mass (census.target_nominal: sum of rounded residue, water and end-group
+  masses). Each decoy keeps its target's defect per dalton, so it stays on the line real CHNO
+  molecules follow. Decoys within 10 ppm of a target are removed and counts scaled, as before.
+* Simulation (2,500 targets with defect 0.00035/Da; 20,000 unrelated ions on the same line,
+  defect sd 2e-5 to 2e-4 per Da): odd-H ratio 2.82, 1.81, 1.58, 1.55; lattice 1.02, 1.01, 1.09,
+  1.03. The odd-H excess seen in real data (1.6-1.9) appears in simulation from the defect
+  offset alone. Unit test added (odd-H > 1.4; lattice 0.85-1.2). 119 tests pass.
+* census_run --decoys {oddH, lattice}; default stays oddH until the real-data test.

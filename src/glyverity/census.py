@@ -328,6 +328,21 @@ def target_table(compositions: Sequence[Mapping[str, int]],
     return table
 
 
+def target_nominal(compositions: Sequence[Mapping[str, int]],
+                   end_groups: Mapping[str, float]) -> list[int]:
+    """Nominal mass of every target_table row, in the same order.
+
+    Residues, water and end groups each have a mass defect well below 0.5 Da, so each part's
+    nominal mass is its rounded exact mass, and the target's nominal mass is their sum.
+    """
+    out = []
+    for iso in group_isomeric(compositions):
+        base = sum(round(ch.RESIDUE_MASS[r]) * k for r, k in iso[0].items()) + round(ch.WATER)
+        for added in end_groups.values():
+            out.append(base + round(added))
+    return out
+
+
 def assign_species(species: Sequence[Species], compositions: Sequence[Mapping[str, int]],
                    end_groups: Mapping[str, float], ppm: float = 10.0) -> list[Assignment]:
     """Match each species' neutral mass to every composition x end group within ``ppm``.

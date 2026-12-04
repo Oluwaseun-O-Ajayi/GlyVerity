@@ -322,3 +322,14 @@ def test_exchange_combos_default_unchanged():
     assert ADDUCT_EXCHANGE["C2H8N"] == pytest.approx(45.0578, abs=1e-4)
     with pytest.raises(ValueError):
         exchange_combos(4, ("Li",))
+
+
+def test_target_nominal_matches_rounded_exact_mass():
+    from glyverity.census import target_nominal, target_table
+    comps = [{"Hex": 5, "HexNAc": 4}, {"Hex": 5, "HexNAc": 4, "dHex": 1, "NeuAc": 2}]
+    groups = {"2-AB": ch.LABELS["2-AB"].added_mass, "free": 0.0}
+    rows = target_table(comps, groups)
+    nom = target_nominal(comps, groups)
+    assert len(nom) == len(rows)
+    for (m, _, _), n in zip(rows, nom):
+        assert abs(m - n) < 1.5 and n == round(m - m * 0.00035)  # defect below 1.5 Da here

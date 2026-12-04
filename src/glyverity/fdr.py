@@ -50,6 +50,29 @@ def decoy_libraries(targets: np.ndarray, shifts: Sequence[float],
     return libs, removed
 
 
+def lattice_decoy_libraries(targets: np.ndarray, nominal: np.ndarray,
+                            shifts: Sequence[int] = (3, 5, 7, 9, -3, -5, -7, -9),
+                            ppm: float = 10.0) -> tuple[list[np.ndarray], list[int]]:
+    """Decoys that keep each target's own mass defect per dalton.
+
+    For a target of exact mass t and nominal mass N, the decoy for shift k is
+    t + k * t / N: k nominal daltons away, carrying the same defect per dalton as the target, so
+    it sits on the mass-defect line real molecules follow. An odd-hydrogen decoy instead adds
+    0.0078 Da of defect per hydrogen and leaves that line. Decoys within ``ppm`` of any target
+    are removed, as in decoy_libraries. Returns the libraries and the number removed from each.
+    """
+    t = np.asarray(targets, float)
+    n = np.asarray(nominal, float)
+    ts = np.sort(t)
+    libs, removed = [], []
+    for k in shifts:
+        dec = t + k * t / n
+        keep = best_errors(dec, ts) > ppm
+        libs.append(np.sort(dec[keep]))
+        removed.append(int((~keep).sum()))
+    return libs, removed
+
+
 def best_errors(query: np.ndarray, library: np.ndarray) -> np.ndarray:
     """Absolute ppm error from each query mass to the nearest mass in a sorted library."""
     q = np.asarray(query, float)

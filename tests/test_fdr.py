@@ -100,3 +100,24 @@ def test_family_filter_removes_planted_series_and_keeps_null_ratio():
     assert raw1[0] >= raw0[0] + 5  # the series enters the band
     assert filt1[3] >= 6  # and is removed as one family
     assert abs(filt1[0] - filt0[0]) <= 2
+
+
+def test_lattice_decoys_exchangeable_where_odd_h_decoys_are_not():
+    from glyverity.fdr import lattice_decoy_libraries
+
+    rng = np.random.default_rng(0)
+    nominal = np.sort(rng.choice(np.arange(1000, 4000), 2500, replace=False)).astype(float)
+    targets = nominal * (1 + 0.00035)  # glycan-like defect per dalton
+    nq = rng.integers(1000, 4000, 20000).astype(float)
+    query = nq * (1 + rng.normal(0.00035, 0.00005, nq.size))  # unrelated ions on the same line
+    te = best_errors(query, np.sort(targets))
+
+    def ratio(libs):
+        scale = [targets.size / max(lib.size, 1) for lib in libs]
+        return exchangeability(te, [best_errors(query, lib) for lib in libs], (15, 30),
+                               scale=scale)[2]
+
+    odd_h, _ = decoy_libraries(targets, odd_h_shifts(), ppm=10)
+    lattice, _ = lattice_decoy_libraries(targets, nominal, ppm=10)
+    assert ratio(odd_h) > 1.4
+    assert 0.85 < ratio(lattice) < 1.2

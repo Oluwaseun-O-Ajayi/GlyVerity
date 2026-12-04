@@ -39,6 +39,7 @@ from glyverity.census import (
     reclassify_oxonium,
     repair_charges,
     resolve_by_label_support,
+    target_nominal,
     target_table,
     unassigned_report,
 )
@@ -47,6 +48,7 @@ from glyverity.fdr import (
     decoy_libraries,
     exchangeability,
     exchangeability_without_families,
+    lattice_decoy_libraries,
     odd_h_shifts,
     qvalues,
     recalibrate,
@@ -72,6 +74,7 @@ from glyverity.validate import (
 )
 
 TAG_C3H9N = ch.formula_mass({"C": 3, "H": 9, "N": 1}) - ch.ATOMIC_MASS["O"]
+LATTICE_SHIFTS = (3, 5, 7, 9, -3, -5, -7, -9)
 NH3_RA = ch.formula_mass({"N": 1, "H": 3}) - ch.ATOMIC_MASS["O"]  # amino-alditol (hypothesis)
 SEARCH = {"Hex": (3, 9), "HexNAc": (2, 6), "dHex": (0, 1), "NeuAc": (0, 4), "NeuGc": (0, 1)}
 
@@ -89,6 +92,9 @@ def main(argv=None) -> int:
     ap.add_argument("--fld-csv", type=Path, default=None,
                     help="FLD trace as CSV (time_min, signal), e.g. from tools/thermo_channels")
     ap.add_argument("--fld-column", default=None, help="signal column in --fld-csv")
+    ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
+                    help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
+                         "each target's mass defect per dalton")
     ap.add_argument("--carriers", default="Na,K,NH4",
                     type=lambda v: tuple(x for x in v.split(",") if x),
                     help="cations that may replace H+ in adduct relations (add C2H8N for "
@@ -189,8 +195,16 @@ def main(argv=None) -> int:
 
     # composition q-values: odd-hydrogen decoys (octet-rule violations), separate search
     tmass = np.array([m for m, _, _ in target_table(comps, groups)])
-    shifts_h = odd_h_shifts()
-    libs, removed = decoy_libraries(tmass, shifts_h, ppm=args.ppm)
+    if args.decoys == "lattice":
+        shift_lab = [f"{k:+d}" for k in LATTICE_SHIFTS]
+        nominal = np.array(target_nominal(comps, groups), float)
+        libs, removed = lattice_decoy_libraries(tmass, nominal, LATTICE_SHIFTS, ppm=args.ppm)
+        decoy_desc = "defect-preserving decoy libraries (+/-3,5,7,9 nominal Da)"
+    else:
+        shifts_h = odd_h_shifts()
+        shift_lab = [f"{d / ch.ATOMIC_MASS['H']:+.0f}H" for d in shifts_h]
+        libs, removed = decoy_libraries(tmass, shifts_h, ppm=args.ppm)
+        decoy_desc = "odd-H decoy libraries (+/-3,5,7,9 H)"
     smass_raw = np.array([s.neutral_mass for s in species])
     tsort = np.sort(tmass)
     # anchors: species seen in two or more charge states, matching a target within the
@@ -218,14 +232,14 @@ def main(argv=None) -> int:
                     max_ppm=args.ppm, scale=scale)
     q_of = {s.species_id: (se[i], qv[i]) for i, s in enumerate(species)}
     n_t, n_d, ratio = exchangeability(te, des, (15.0, 30.0), scale=scale)
-    print(f"\ncomposition FDR: {len(tmass)} target masses, {len(libs)} odd-H decoy libraries "
-          f"(+/-3,5,7,9 H; {sum(removed)} decoys within {args.ppm:g} ppm of a target removed)")
+    print(f"\ncomposition FDR: {len(tmass)} target masses, {len(libs)} {decoy_desc}; "
+          f"{sum(removed)} decoys within {args.ppm:g} ppm of a target removed")
     print(f"  exchangeability, best error 15-30 ppm: target {n_t}, decoy mean {n_d:.1f}, "
           f"ratio {ratio:.2f} (1 expected; decoy counts scaled for removed decoys)")
     band_free = te > 15.0
     per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
     print("  decoy band matches by library (scaled): " + ", ".join(
-        f"{dh:+.0f}H {n:.1f}" for dh, n in zip(np.round(np.array(shifts_h) / ch.ATOMIC_MASS["H"]), per_lib)))
+        f"{lab} {n:.1f}" for lab, n in zip(shift_lab, per_lib)))
     n_tf, n_df, ratio_f, rm_t, rm_d = exchangeability_without_families(
         smass, se, [signed_errors(smass, lib) for lib in libs], (15.0, 30.0), scale=scale)
     print(f"  without systematic families (>= 3 band matches one residue apart, signed errors "
