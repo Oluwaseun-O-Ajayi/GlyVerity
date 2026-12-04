@@ -173,8 +173,8 @@ def main(argv=None) -> int:
         print(f"relation families at {args.ppm:g} ppm / {args.rt_tol:g} min (target / decoy mean / "
               f"chance share; decoy shifts one family at a time) and score cutoff for <= "
               f"{args.relation_fdr:.0%} chance (score = max(ppm/{args.ppm:g}, dRT/{args.rt_tol:g})):")
-        for fam in FAMILIES:
-            tn = tgt[f"n:{fam}"]
+        for fam in fam_sets:
+            tn = sum(tgt[f"n:{m}"] for m in fam_sets[fam])
             dm = float(np.mean([sum(1 for f, _ in r if f == fam) for r in drecs]))
             share = f"{dm / tn:6.1%}" if tn else "     -"
             print(f"      {fam:<12} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
