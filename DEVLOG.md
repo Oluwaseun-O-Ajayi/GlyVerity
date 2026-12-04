@@ -1283,3 +1283,10 @@
 * scripts/coelution.py: MS1 traces of parent and candidate; Pearson r within +/- 0.3 min of the
   parent apex, apex shift, intensity ratio, and M+1/M+2 isotope ratios. Synthetic test: an
   adduct with the parent's profile gives r 1.00, dRT 0; an ion with another profile r 0.18.
+* coelution.py on IgG ctr (about 26 MS1 scans per min, so apex resolution about 0.04 min):
+  every candidate tracks its parent: r 0.97-1.00, apex shift 0.000 min, at 0.3-3.0% of the
+  parent signal. The same offsets recur on three parents: +83.95 (G0F, G1F, G2F), +52.91 (all
+  three), +143.03 (all three); +135.92 on G0F. K control (+37.953): A2 0.44 -> 0.52, as for one
+  K. Unknown offsets: A2 shifts -0.08 to +0.06 against the parent, so no Cl (+0.32); K not shown.
+* Reading: the near-miss ions are formed from the glycans in the source (same profile, fixed
+  offsets across glycans), not unrelated background. Their chemistry is still unknown.
