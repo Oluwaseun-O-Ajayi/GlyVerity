@@ -1093,6 +1093,6 @@
   1.94 against all eight. A straight-line fit of decoy count on defect offset (0.0235-0.0704 Da)
   extrapolates to 101.7 per library at zero offset, ratio 1.28.
 * Reading: the defect offset explains part of the excess (mostly the 9H libraries), not all.
-  Even the closest odd-H decoys under-sample chance target matches by about 40% (1 - 1/1.62).
+  Even the closest odd-H decoys under-sample chance target matches by about 38% (1 - 1/1.62).
 * Options: (a) band-calibrated q-values, scaling decoy counts per run by the family-filtered
   band ratio (floor 1); (b) a decoy design that stays on the CHNO mass-defect line.
