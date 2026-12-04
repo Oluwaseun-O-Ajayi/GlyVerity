@@ -1209,3 +1209,14 @@
   A slope from anchors over a narrow mass range shifts every species outside it.
 * Fix: recalibrate fits a slope only when anchors span >= 1 kDa, else removes the median offset.
   census_run prints the anchor span. Test added; 120 pass. All seven runs need a rerun.
+
+## 2026-12-04 (8): recal rerun (jobs 50794076-82)
+
+* The span rule did not touch IgG ctr: its 6 anchors span 1.11 kDa, so the slope (+2.60 ppm/kDa)
+  was still fitted and confident species stayed at 7. My diagnosis (narrow span) was wrong for
+  this run; the anchor masses had not been checked.
+* Runs where the rule removed a slope: IFN-b 2-AB (span 0.46 kDa; slope -0.38 -> 0; q <= 0.05
+  34 -> 35; TV diff +0.078 -> +0.082) and ProA b (0.74 kDa; -0.81 -> 0; 91 -> 91; 15-30 ratio
+  2.95 -> 2.60, 30-50 0.94 -> 1.04; TV diff +0.056 unchanged). Others unchanged.
+* census_run now lists the anchors (mass, RT, charges, error before and after), to see which
+  anchors set the IgG ctr slope.

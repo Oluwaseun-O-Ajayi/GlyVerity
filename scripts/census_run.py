@@ -223,6 +223,12 @@ def main(argv=None) -> int:
               f"within {args.ppm:g} ppm): offset {icpt:+.2f} ppm at 2 kDa, slope {slope:+.2f} "
               f"ppm/kDa; anchor error median|abs| {np.median(np.abs(se_raw[anchors])):.2f} -> "
               f"{np.median(np.abs(se[anchors])):.2f} ppm")
+    if n_anc:
+        print("  anchors (neutral mass, rt, charges, signed error raw -> recalibrated ppm):")
+        for i in np.flatnonzero(anchors)[np.argsort(smass_raw[anchors])]:
+            zs = ",".join(sorted({str(f.charge) for f, form in species[i].members if form == "H"}))
+            print(f"    {smass_raw[i]:10.4f} {species[i].rt:7.3f} z={zs:<5} "
+                  f"{se_raw[i]:+6.2f} -> {se[i]:+6.2f}")
     for s, m in zip(species, smass):  # composition assignment on recalibrated masses
         s.neutral_mass = float(m)
     asg = assign_species(species, comps, groups, ppm=args.ppm)
