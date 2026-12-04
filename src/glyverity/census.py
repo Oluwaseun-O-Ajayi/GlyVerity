@@ -96,7 +96,8 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
                   decoy_families: Sequence[str] | None = None,
                   family_cut: Mapping[str, float] | None = None,
                   record: list[tuple[str, float]] | None = None,
-                  carriers: Sequence[str] = DEFAULT_EXCHANGE) -> list[Species]:
+                  carriers: Sequence[str] = DEFAULT_EXCHANGE,
+                  extra_relations: Sequence[tuple[str, float]] = ()) -> list[Species]:
     """Group co-eluting features into species.
 
     Pass 1: features whose protonated neutral masses agree within ``ppm`` and whose apexes are
@@ -161,6 +162,8 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
         for counts, off in exchange_combos(max_adducts, carriers):
             label = "+".join(f"{v}{k}" for k, v in counts.items()) + (f" M+{n}" if n else "")
             relations.append((sum(counts.values()) + n, label, off + n * ISOTOPE_SPACING, 1))
+    for label, d in extra_relations:  # offsets learned from this run (glyverity.discover)
+        relations.append((5, f"learned:{label}", d, 1))
     for loss, m in NEUTRAL_LOSSES.items():  # in-source fragments, with isotope error 0..2
         for n in range(3):
             relations.append((2 + n, f"isf:-{loss}" + (f" M+{n}" if n else ""),
@@ -239,8 +242,27 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     return [s for s in species if s.species_id not in absorbed]
 
 
-FAMILIES = ("adduct", "adduct_multi", "isotope", "isf_sia", "isf_other", "dimer", "reread")
+FAMILIES = ("adduct", "adduct_multi", "isotope", "isf_sia", "isf_other", "dimer", "reread",
+            "learned")
 SIALIC_LOSSES = ("NeuAc", "NeuGc", "2NeuAc", "Hex+NeuAc", "NeuAc+H2O")
+
+
+def known_offsets(carriers: Sequence[str] = DEFAULT_EXCHANGE, max_adducts: int = 4) -> list[float]:
+    """Mass offsets the grouping already explains, plus sugar residue differences.
+
+    Used to exclude these from offset discovery: adduct exchanges with 0-4 13C steps, isotope
+    steps, in-source losses with 0-2 13C steps, and one or two residues up or down (different
+    glycans, not ion forms of one).
+    """
+    out = [n * ISOTOPE_SPACING for n in range(1, 5)]
+    for _, off in exchange_combos(max_adducts, carriers):
+        out += [off + n * ISOTOPE_SPACING for n in range(5)]
+    for m in NEUTRAL_LOSSES.values():
+        out += [-m + n * ISOTOPE_SPACING for n in range(3)]
+    res = list(ch.RESIDUE_MASS.values())
+    sums = res + [a + b for i, a in enumerate(res) for b in res[i:]]
+    out += sums + [-x for x in sums]
+    return sorted(out)
 
 
 def relation_family(form: str) -> str:
@@ -256,6 +278,8 @@ def relation_family(form: str) -> str:
         return "isf_sia" if loss in SIALIC_LOSSES else "isf_other"
     if form.startswith("dimer:"):
         return "dimer"
+    if form.startswith("learned:"):
+        return "learned"
     if form.startswith("isotope+"):
         return "isotope"
     # one cation in place of one proton (Na, K, NH4, ...) is common and has few offsets, so it

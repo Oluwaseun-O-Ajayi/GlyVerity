@@ -1,0 +1,116 @@
+"""Discover recurring mass offsets between co-eluting species, with a time-shift decoy.
+
+An ion formed in the source from a molecule (an adduct, a cluster, a fragment) elutes exactly
+with it, and the same chemistry gives the same mass offset for every molecule that forms it.
+So an offset seen between co-eluting species on several different parents points to an
+unlisted relation. Unrelated species also co-elute and can share an offset by chance, more so
+in dense mass regions. The decoy repeats the search after pairing each species with species
+eluting a fixed time later or earlier (never co-eluting with it), which keeps the mass
+distribution and changes only co-elution; the number of offsets recurring on k or more
+parents in the decoys estimates how many target offsets recur that often by chance.
+
+Offsets equal to a relation the grouping already knows, or to a sugar residue difference
+(biosynthetic neighbours are different molecules, not ion forms), are excluded.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+import numpy as np
+
+
+@dataclass
+class Offset:
+    delta: float  # Da, weaker species minus stronger species
+    n_parents: int
+    examples: list[tuple[float, float]]  # (parent neutral mass, parent rt)
+
+
+def _pairs(mass: np.ndarray, rt: np.ndarray, inten: np.ndarray, rt_tol: float, shift: float,
+           lo: float, hi: float) -> tuple[np.ndarray, np.ndarray]:
+    """(delta, parent index) for species pairs within ``rt_tol`` after shifting the partner's
+    time by ``shift``; the stronger of the two is the parent, delta = weaker minus stronger."""
+    order = np.argsort(rt)
+    rts = rt[order]
+    deltas, parents = [], []
+    for i in range(len(mass)):
+        a = np.searchsorted(rts, rt[i] + shift - rt_tol, side="left")
+        b = np.searchsorted(rts, rt[i] + shift + rt_tol, side="right")
+        for j in order[a:b]:
+            if j == i:
+                continue
+            if inten[i] >= inten[j]:
+                p, c = i, j
+            else:
+                p, c = j, i
+            d = mass[c] - mass[p]
+            if lo <= abs(d) <= hi:
+                deltas.append(d)
+                parents.append(p)
+    return np.asarray(deltas), np.asarray(parents, int)
+
+
+def _clusters(deltas: np.ndarray, parents: np.ndarray, tol: float) -> list[tuple[float, set]]:
+    """Group sorted deltas into windows no wider than 2 * ``tol`` Da (greedy from the lowest);
+    returns (median delta, set of parents) per window. A pair seen from both partners counts
+    once, because parents are kept as a set."""
+    if deltas.size == 0:
+        return []
+    o = np.argsort(deltas)
+    d, p = deltas[o], parents[o]
+    out, start = [], 0
+    for k in range(1, d.size + 1):
+        if k == d.size or d[k] - d[start] > 2 * tol:
+            out.append((float(np.median(d[start:k])), set(p[start:k].tolist())))
+            start = k
+    return out
+
+
+def discover_offsets(mass: Sequence[float], rt: Sequence[float], inten: Sequence[float],
+                     known: Sequence[float], rt_tol: float = 0.08, tol: float = 0.005,
+                     lo: float = 0.5, hi: float = 400.0,
+                     shifts: Sequence[float] = (-3.0, -2.0, -1.0, 1.0, 2.0, 3.0),
+                     fdr: float = 0.05, min_parents: int = 3) -> tuple[list[Offset], dict]:
+    """Offsets between co-eluting species that recur on enough distinct parents to pass ``fdr``.
+
+    For each count k >= ``min_parents``, the chance share is the mean number of decoy offsets
+    with k or more parents over the number of target offsets with k or more parents; the
+    smallest k with chance share <= ``fdr`` is the threshold. Returns the accepted offsets
+    (largest parent count first) and a summary dict.
+    """
+    m = np.asarray(mass, float)
+    t = np.asarray(rt, float)
+    w = np.asarray(inten, float)
+    kn = np.asarray(sorted(known), float)
+
+    def offsets(shift: float) -> list[tuple[float, set]]:
+        d, p = _pairs(m, t, w, rt_tol, shift, lo, hi)
+        if kn.size and d.size:
+            i = np.clip(np.searchsorted(kn, d), 1, kn.size - 1) if kn.size > 1 else np.zeros(d.size, int)
+            near = np.minimum(np.abs(d - kn[np.maximum(i - 1, 0)]), np.abs(d - kn[i]))
+            keep = near > tol
+            d, p = d[keep], p[keep]
+        return _clusters(d, p, tol)
+
+    target = offsets(0.0)
+    decoys = [offsets(s) for s in shifts]
+    t_counts = np.array([len(ps) for _, ps in target])
+    d_counts = [np.array([len(ps) for _, ps in dc]) for dc in decoys]
+    max_k = int(t_counts.max()) if t_counts.size else 0
+    threshold, share_at = None, {}
+    for k in range(min_parents, max_k + 1):
+        n_t = int((t_counts >= k).sum())
+        n_d = float(np.mean([(dc >= k).sum() for dc in d_counts])) if d_counts else 0.0
+        share_at[k] = (n_t, n_d)
+        if n_t and n_d / n_t <= fdr and threshold is None:
+            threshold = k
+    accepted = []
+    if threshold is not None:
+        for delta, ps in target:
+            if len(ps) >= threshold:
+                top = sorted(ps, key=lambda i: -w[i])[:5]
+                accepted.append(Offset(delta, len(ps), [(float(m[i]), float(t[i])) for i in top]))
+    accepted.sort(key=lambda o: -o.n_parents)
+    return accepted, {"threshold": threshold, "counts": share_at}

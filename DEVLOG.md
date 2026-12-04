@@ -1290,3 +1290,22 @@
   K. Unknown offsets: A2 shifts -0.08 to +0.06 against the parent, so no Cl (+0.32); K not shown.
 * Reading: the near-miss ions are formed from the glycans in the source (same profile, fixed
   offsets across glycans), not unrelated background. Their chemistry is still unknown.
+
+## 2026-12-04 (13): offset discovery with time-shift decoys (--learn-offsets)
+
+* Literature check (quick search): data-driven adduct discovery from m/z differences among
+  covarying ions exists in metabolomics (e.g. mzAdan, Anal Bioanal Chem 2021,
+  doi:10.1007/s00216-020-03019-3, found Ca adducts; mass-difference networks). Not found in
+  that search: an FDR for discovered offsets, or their effect on composition-FDR decoys, or
+  either in released-glycan LC-MS. Needs a fuller search before any novelty claim.
+* glyverity.discover.discover_offsets: mass differences between co-eluting species (apex within
+  0.08 min; stronger species is the parent), excluding known relations and one- or two-residue
+  differences (census.known_offsets); windows of <= 0.01 Da; count distinct parents per offset.
+  Decoys pair each species with species +/-1, 2, 3 min away (same masses, no co-elution). The
+  parent-count threshold is the smallest k >= 3 where decoy offsets with >= k parents over
+  target offsets with >= k parents is <= 5%.
+* Simulation: 30 null runs (300-1,500 species), 0 false offsets; an offset planted on 3 parents
+  found in 18 of 20 runs, on 4-6 parents in all. Unit tests added.
+* group_species(extra_relations=...) adds learned offsets as family "learned", decoy-calibrated
+  like the others. census_run --learn-offsets: discover after the first grouping, regroup.
+  125 tests pass. Off by default until tested on the seven runs.

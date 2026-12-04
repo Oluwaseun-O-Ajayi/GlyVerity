@@ -36,6 +36,7 @@ from glyverity.census import (
     classify,
     family_cutoffs,
     group_species,
+    known_offsets,
     reclassify_oxonium,
     repair_charges,
     resolve_by_label_support,
@@ -43,6 +44,7 @@ from glyverity.census import (
     target_table,
     unassigned_report,
 )
+from glyverity.discover import discover_offsets
 from glyverity.fdr import (
     best_errors,
     decoy_libraries,
@@ -95,6 +97,9 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--learn-offsets", action="store_true",
+                    help="discover recurring offsets between co-eluting species (time-shift "
+                         "decoys) and add them as a decoy-calibrated relation family")
     ap.add_argument("--merge-adducts", action="store_true",
                     help="one decoy-calibrated adduct family (single cations and mixtures), as "
                          "before 2026-12-04; default splits them")
@@ -142,7 +147,21 @@ def main(argv=None) -> int:
     n_raw = len(feats)
     feats, n_fix = repair_charges(feats, ppm=args.ppm)
     rec: list = []
-    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, record=rec)
+    learned: list[tuple[str, float]] = []
+    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
+    if args.learn_offsets:
+        found, info = discover_offsets([s.neutral_mass for s in species], [s.rt for s in species],
+                                       [s.intensity for s in species], known_offsets(args.carriers))
+        print("offset discovery among co-eluting species (time-shift decoys, +/-1-3 min): "
+              + ", ".join(f"k>={k}: target {nt}, decoy {nd:.1f}" for k, (nt, nd) in info["counts"].items()))
+        if info["threshold"] is None:
+            print("  no offset passes 5% chance")
+        for o in found:
+            ex = "; ".join(f"{m:.4f}@{t:.2f}" for m, t in o.examples)
+            print(f"  learned offset {o.delta:+.4f} Da on {o.n_parents} parents (e.g. {ex})")
+        learned = [(f"{o.delta:+.3f}", o.delta) for o in found]
+        rec = []
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
     print(f"{exp.getNrSpectra()} MS1 scans -> {n_raw} features ({n_fix} split envelopes "
           f"re-merged, {len(feats)} after repair) -> {len(species)} species at {args.ppm:g} ppm")
     print(f"adduct carriers: H+ plus {', '.join(args.carriers)}")
@@ -162,7 +181,7 @@ def main(argv=None) -> int:
             stage(f"decoy grouping, family {fam}")
             for i, d in enumerate(shifts):
                 r: list = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
                               decoy_families=members, record=r)
                 drecs[i].extend((fam, v) for f, v in r if f in members)
         stage("decoy calibration of relation families done")
@@ -180,14 +199,14 @@ def main(argv=None) -> int:
             print(f"      {fam:<12} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
                   f"({cut[fam] * args.ppm:.1f} ppm, {cut[fam] * args.rt_tol:.3f} min)")
         rec = []
-        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, family_cut=cut,
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, family_cut=cut,
                                 record=rec)
         nd_fam = 0.0
         for fam, members in fam_sets.items():
             counts = []
             for d in shifts:
                 r = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
                               decoy_families=members, family_cut=cut, record=r)
                 counts.append(sum(1 for f, _ in r if f in members))
             nd_fam += float(np.mean(counts))
@@ -378,7 +397,7 @@ def main(argv=None) -> int:
         print(f"  {k:24s} q<=0.05 {100 * ok / tot_int:5.1f}%   other {100 * rest / tot_int:5.1f}%")
 
     if fl:
-        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
+        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
                                      family_cut=cut if shifts else None)
                        for d in (shifts or [0.41])]
         validate_fld(asg, species, sp_cls, q_of, fl[0], args, dec_species)

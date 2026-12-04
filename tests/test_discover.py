@@ -1,0 +1,43 @@
+"""Tests for glyverity.discover on simulated species lists."""
+
+import numpy as np
+
+from glyverity.discover import discover_offsets
+
+
+def _background(rng, n=400):
+    mass = rng.uniform(1200, 3500, n)
+    rt = rng.uniform(10, 40, n)
+    inten = 10 ** rng.uniform(4, 7, n)
+    return mass, rt, inten
+
+
+def test_finds_planted_offset_and_nothing_else():
+    rng = np.random.default_rng(0)
+    mass, rt, inten = _background(rng)
+    parents = rng.choice(len(mass), 8, replace=False)
+    m2 = mass[parents] + 83.9529 + rng.normal(0, 0.001, 8)
+    rt2 = rt[parents] + rng.normal(0, 0.005, 8)
+    i2 = inten[parents] * 0.01
+    found, info = discover_offsets(np.r_[mass, m2], np.r_[rt, rt2], np.r_[inten, i2], known=[])
+    assert info["threshold"] is not None
+    assert len(found) == 1
+    assert abs(found[0].delta - 83.9529) < 0.003 and found[0].n_parents == 8
+
+
+def test_no_offset_without_planted_relation():
+    for seed in range(5):
+        rng = np.random.default_rng(seed + 10)
+        mass, rt, inten = _background(rng)
+        found, _ = discover_offsets(mass, rt, inten, known=[])
+        assert found == []
+
+
+def test_known_offsets_are_excluded():
+    rng = np.random.default_rng(1)
+    mass, rt, inten = _background(rng)
+    parents = rng.choice(len(mass), 8, replace=False)
+    m2 = mass[parents] + 37.9559
+    found, _ = discover_offsets(np.r_[mass, m2], np.r_[rt, rt[parents]],
+                                np.r_[inten, inten[parents] * 0.01], known=[37.9559])
+    assert found == []

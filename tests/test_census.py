@@ -338,3 +338,17 @@ def test_target_nominal_matches_rounded_exact_mass():
     assert len(nom) == len(rows)
     for (m, _, _), n in zip(rows, nom):
         assert abs(m - n) < 1.5 and n == round(m - m * 0.00035)  # defect below 1.5 Da here
+
+
+def test_learned_relation_absorbs_and_has_its_own_family():
+    from glyverity.census import known_offsets, relation_family
+    m = ch.glycan_neutral_mass({"Hex": 3, "HexNAc": 4, "dHex": 1}, "RFMS")
+    feats = [_f(0, m, 2, 16.43, 9.4e7), _f(1, m + 83.9529, 2, 16.43, 7.0e5)]
+    assert len(group_species(feats)) == 2
+    rec = []
+    sp = group_species(feats, extra_relations=[("+83.953", 83.9529)], record=rec)
+    assert len(sp) == 1 and sp[0].members[1][1] == "learned:+83.953"
+    assert rec[0][0] == "learned" and relation_family("learned:+83.953") == "learned"
+    k = known_offsets()
+    assert min(abs(x - 37.9559) for x in k) < 1e-3  # K exchange is known
+    assert min(abs(x - 83.9529) for x in k) > 0.01  # the learned offset is not
