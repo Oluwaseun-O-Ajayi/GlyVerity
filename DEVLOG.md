@@ -1108,3 +1108,27 @@
   1.03. The odd-H excess seen in real data (1.6-1.9) appears in simulation from the defect
   offset alone. Unit test added (odd-H > 1.4; lattice 0.85-1.2). 119 tests pass.
 * census_run --decoys {oddH, lattice}; default stays oddH until the real-data test.
+
+## 2026-12-04 (3): lattice decoys on real data (jobs 50792618-24): hypothesis not supported
+
+| Run | Raw ratio odd-H -> lattice | Family-filtered lattice | q <= 0.05 species odd-H -> lattice |
+|---|---|---|---|
+| Fetuin 2-AB | 1.42 -> 1.44 | 17 / 11.8 = 1.44 | 56 -> 39 |
+| IFN-b 2-AB | 0.31 -> 0.48 | 1 / 2.1 = 0.48 | 34 -> 14 |
+| IFN-b ProA a | 3.13 -> 3.66 | 14 / 6.2 = 2.27 | 69 -> 67 |
+| IFN-b ProA b | 2.95 -> 3.02 | 12 / 6.2 = 1.94 | 91 -> 91 |
+| IgG RFMS ctr | 1.53 -> 1.17 | 16 / 12.3 = 1.30 | 31 -> 31 |
+| IgG RFMS Ring14 | 2.04 -> 1.31 | 15 / 8.0 = 1.87 | 31 -> 35 |
+| PXD078897 | 1.93 -> 2.14 | 19 / 11.7 = 1.63 | 86 -> 83 |
+
+* Pooled, family-filtered, six FLD runs: lattice 75 / 46.6 = 1.61 (1.27-2.02) vs odd-H
+  75 / 45.3 = 1.66. All seven: lattice raw 130 / 72.3 = 1.80, filtered 94 / 58.3 = 1.61.
+* The defect offset is not the cause in real data: decoys that keep the target's defect per
+  dalton leave the excess where it was. The simulation (2026-12-04 (2)) shows the mechanism can
+  produce such an excess; the real data show it does not account for this one.
+* Lattice decoys cut confident species in the 2-AB runs (fetuin 56 -> 39, IFN-b 2-AB 34 -> 14)
+  and leave FLD conclusions unchanged where checked (fetuin +0.057 (+0.003, +0.098) on 17
+  glycans; ProA a +0.067; ProA b +0.056; IgG -0.001, -0.007). Default stays odd-H.
+* Next hypothesis: the 15-30 ppm band is not free of true matches (heavy tail of mass errors:
+  weak or overlapping ions). Test: scripts/band_profile.py counts species per 5-ppm error bin
+  out to 50 ppm; chance gives a flat profile, a true-match tail raises 15-30 above 30-50.
