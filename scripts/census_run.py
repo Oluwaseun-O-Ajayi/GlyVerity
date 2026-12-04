@@ -95,6 +95,9 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--merge-adducts", action="store_true",
+                    help="one decoy-calibrated adduct family (single cations and mixtures), as "
+                         "before 2026-12-04; default splits them")
     ap.add_argument("--carriers", default="Na,K,NH4",
                     type=lambda v: tuple(x for x in v.split(",") if x),
                     help="cations that may replace H+ in adduct relations (add C2H8N for "
@@ -149,15 +152,24 @@ def main(argv=None) -> int:
         tgt = absorption_stats(species)
         # one decoy family at a time, the other families real (same candidate pool as target)
         drecs = [[] for _ in shifts]
-        for fam in FAMILIES:
+        # --merge-adducts restores one adduct family (single cations and mixtures together),
+        # as before 2026-12-04, for comparison
+        fam_sets = {f: [f] for f in FAMILIES}
+        if args.merge_adducts:
+            fam_sets = {f: [f] for f in FAMILIES if f != "adduct_multi"}
+            fam_sets["adduct"] = ["adduct", "adduct_multi"]
+        for fam, members in fam_sets.items():
             stage(f"decoy grouping, family {fam}")
             for i, d in enumerate(shifts):
                 r: list = []
                 group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
-                              decoy_families=[fam], record=r)
-                drecs[i].extend(x for x in r if x[0] == fam)
+                              decoy_families=members, record=r)
+                drecs[i].extend((fam, v) for f, v in r if f in members)
         stage("decoy calibration of relation families done")
-        cut = family_cutoffs(rec, drecs, fdr=args.relation_fdr)
+        rec_c = [("adduct" if args.merge_adducts and f == "adduct_multi" else f, v) for f, v in rec]
+        cut = family_cutoffs(rec_c, drecs, fdr=args.relation_fdr)
+        if args.merge_adducts:
+            cut["adduct_multi"] = cut["adduct"]
         print(f"relation families at {args.ppm:g} ppm / {args.rt_tol:g} min (target / decoy mean / "
               f"chance share; decoy shifts one family at a time) and score cutoff for <= "
               f"{args.relation_fdr:.0%} chance (score = max(ppm/{args.ppm:g}, dRT/{args.rt_tol:g})):")
@@ -171,13 +183,13 @@ def main(argv=None) -> int:
         species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, family_cut=cut,
                                 record=rec)
         nd_fam = 0.0
-        for fam in FAMILIES:
+        for fam, members in fam_sets.items():
             counts = []
             for d in shifts:
                 r = []
                 group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, decoy_shift=d,
-                              decoy_families=[fam], family_cut=cut, record=r)
-                counts.append(sum(1 for f, _ in r if f == fam))
+                              decoy_families=members, family_cut=cut, record=r)
+                counts.append(sum(1 for f, _ in r if f in members))
             nd_fam += float(np.mean(counts))
         nt = len(rec)
         tgt = absorption_stats(species)
