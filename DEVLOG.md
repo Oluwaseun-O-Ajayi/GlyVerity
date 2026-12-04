@@ -1235,3 +1235,14 @@
   mean absolute leave-one-out residual; otherwise median offset. Test uses these six anchors
   (slope must be 0). The 40-anchor drift test still recovers its slope. 121 pass.
 * Not yet observed: whether confident species in IgG ctr return to about 31 with this fix.
+
+## 2026-12-04 (10): leave-one-out recalibration on the seven runs (jobs 50794897-903)
+
+* Slope kept only in PXD078897 (32 anchors over 2.77 kDa, +1.04 ppm/kDa; 90 confident as before).
+  Dropped elsewhere: fetuin -0.05 -> 0 (56 confident, unchanged), ProA a +0.03 -> 0 (69,
+  unchanged), IgG ctr +2.60 -> 0 (offset +2.23 ppm). FLD TV differences unchanged in the 2-AB
+  and ProA runs (+0.037, +0.082, +0.066, +0.056); IgG ctr -0.005 (-0.020, +0.003), Ring14 +0.001.
+* IgG ctr confident species: 16 (7 with the slope; 31 in the merged-adduct run). Not explained.
+  Open question: whether some of the 31 were adduct ions matched to wrong compositions (as the
+  two false anchors were). scripts/compare_confident.py lists confident species of one run and
+  what another run made of the same features.
