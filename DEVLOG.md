@@ -1246,3 +1246,15 @@
   Open question: whether some of the 31 were adduct ions matched to wrong compositions (as the
   two false anchors were). scripts/compare_confident.py lists confident species of one run and
   what another run made of the same features.
+* compare_confident.py, merged run (31) vs leave-one-out run (16), IgG ctr. 15 merged-only species:
+  - 4 were adduct ions now absorbed into their parents: 2176.8086 and 2014.7568 (1K),
+    2248.8516 and 2701.9986 (1Na). In the merged run they carried isobar flags; correct removals.
+  - 2 now classed adduct/isotope (1830.7434 q 0.055, 2198.7738 q 0.085).
+  - 9 are labelled glycans still read as protonated species, with errors about 0.54 ppm more
+    negative (e.g. G0F 1773.7210: -0.51 -> -1.05 ppm) and q rising from 0.017-0.039 to
+    0.066-0.094. Their q crossed 0.05 because the recalibration offset changed from +1.69 to
+    +2.23 ppm (median of the six genuine anchors).
+* Reading: the merged-run count of 31 included 4 adduct ions; the remaining loss is the q-value's
+  sensitivity to a half-ppm offset in a run with few confident species. Not yet checked: where
+  the bulk of confident labelled glycans sits after correction (if near -1 ppm, the six-anchor
+  median overcorrects).
