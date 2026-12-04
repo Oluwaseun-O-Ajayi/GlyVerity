@@ -1258,3 +1258,8 @@
   sensitivity to a half-ppm offset in a run with few confident species. Not yet checked: where
   the bulk of confident labelled glycans sits after correction (if near -1 ppm, the six-anchor
   median overcorrects).
+* Check (20 strongest labelled glycans, IgG ctr, leave-one-out run): median error -0.16 ppm,
+  range -2.02 to +1.78 ppm. The six-anchor offset does not overcorrect; the second-pass idea is
+  not needed. In this run true glycan errors spread about +/-2 ppm, and q passes 0.05 near
+  0.8 ppm (G0F at -1.05 ppm has q 0.066). The lower confident count is the cost of FDR control
+  at this run's mass precision, plus the 4 adduct ions removed. Split and leave-one-out stay.
