@@ -1263,3 +1263,10 @@
   not needed. In this run true glycan errors spread about +/-2 ppm, and q passes 0.05 near
   0.8 ppm (G0F at -1.05 ppm has q 0.066). The lower confident count is the cost of FDR control
   at this run's mass precision, plus the 4 adduct ions removed. Split and leave-one-out stay.
+
+## 2026-12-04 (11): figure and go/no-go on code 6eb2416
+
+* data/results/fld_validation/ replaced by the fld_set_loo tables. The figure now computes
+  shares from raw areas (6 significant figures); TV differences match the census logs.
+  IFN-b 2-AB gains one peak (9; Hex8HexNAc5NeuGc1). IgG ctr has 12 peaks (G0F not confident).
+* go_no_go.md: Dec 4 section (method changes, six-run FLD table, 30-50 ppm exchangeability).

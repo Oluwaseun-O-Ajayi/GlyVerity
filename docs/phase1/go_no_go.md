@@ -257,3 +257,60 @@ The validation now spans three labs, three labels and three instruments (one Q-T
 moves from "cleaning fixes MS profiles" to "GlyVerity shows when and how much MS profiles are
 distorted by related ions, and certifies the relations with decoys". Phase 2 priorities:
 exchangeability check for unlisted families; then the census over the catalog.
+
+## Update 2026-12-04: decoy checks, adduct split, recalibration (code 6eb2416)
+
+Two method changes, both driven by observed failures:
+
+* Adduct relations are now two decoy-calibrated families: one cation for one proton
+  ("adduct"; chance share 0.0-1.0% in all seven runs) and mixtures or isotope errors
+  ("adduct_multi"; up to 26%). With one pooled family, K adducts in the IgG RFMS runs stayed
+  unabsorbed, and two of them served as false recalibration anchors.
+* Recalibration adds a slope only if the anchors span >= 1 kDa and the slope predicts
+  left-out anchors better than an offset alone. A slope from six IgG anchors (+2.61 ppm/kDa)
+  failed this test (mean leave-one-out residual 1.28 vs 0.71 ppm). The slope is kept only in
+  PXD078897 (32 anchors over 2.77 kDa).
+
+### Condition 1, FLD validation with the current code
+
+| Run | FLD peaks | Absorbed intensity | TV(prot) - TV(all), 95% CI | Shuffle p |
+|---|---|---|---|---|
+| Fetuin 2-AB | 13 | 51.2% | +0.037 (+0.002, +0.085) | <0.001 |
+| IFN-beta 2-AB | 9 | 35.0% | +0.082 (-0.096, +0.204) | 0.126 |
+| IFN-beta ProA (a) | 38 | 29.5% | +0.066 (+0.027, +0.111) | 0.003 |
+| IFN-beta ProA (b) | 35 | 33.3% | +0.056 (+0.025, +0.101) | 0.018 |
+| IgG RFMS control | 12 | 3.6% | -0.005 (-0.020, +0.003) | 0.161 |
+| IgG RFMS Ring14 | 21 | 5.7% | +0.001 (-0.017, +0.017) | 0.156 |
+
+Shuffle p from the tables (figure script; shares from raw areas). The conclusion of Dec 3
+stands: cleaning moves MS toward FLD where much signal sits in decoy-verified relations, and
+does nothing in RFMS IgG. Caveat: in the IgG control, G0F (the main glycan, -1.05 ppm, q 0.066)
+is not confident, so it is not among the 12 FLD peaks.
+
+### Condition 3, composition FDR: exchangeability
+
+The 15-30 ppm band is not free of real species (species per 5-ppm bin, seven runs: 54, 37, 39
+in 15-30 ppm against 19, 13, 13, 23 in 30-50 ppm), so the check moved to 30-50 ppm.
+
+| Run | 30-50 ppm target / decoy / ratio |
+|---|---|
+| Fetuin 2-AB | 8 / 9.1 / 0.88 |
+| IFN-beta 2-AB | 0 / 1.0 / 0.00 |
+| ProA (a) | 4 / 3.6 / 1.12 |
+| ProA (b) | 4 / 3.9 / 1.04 |
+| IgG RFMS control | 25 / 12.3 / 2.04 |
+| IgG RFMS Ring14 | 16 / 8.1 / 1.98 |
+| PXD078897 RFMS | 12 / 6.3 / 1.89 |
+
+* 2-AB and ProA: decoys sample chance matches at the right rate (pooled 16 / 17.6 = 0.91).
+  Composition q-values stand for these runs.
+* RFMS (two labs): excess persists. Near-miss species in IgG co-elute with the main glycans and
+  sit at recurring mass offsets (+83.953, +52.912, +143.033, +135.92 Da; not identified). Until
+  these ions are explained, RFMS composition q-values carry "exchangeability not shown".
+* Tested and rejected as the cause: odd-H decoy mass-defect offset (defect-preserving decoys
+  leave the excess: pooled 1.61 vs 1.66, six runs).
+
+### Recommendation unchanged: GO with the narrower claim
+
+Open before v0.1: identify the RFMS near-miss offsets; report q-values with the
+exchangeability status per run.

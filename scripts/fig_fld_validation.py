@@ -40,9 +40,12 @@ INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 def load(name: str) -> dict[str, np.ndarray]:
     with open(HERE / name, newline="") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
-    return {k: np.array([float(r[k]) for r in rows])
-            for k in ("fld_share", "ms_protonated_share", "ms_all_share", "fld_area",
-                      "ms_protonated", "ms_all")}
+    d = {k: np.array([float(r[k]) for r in rows]) for k in ("fld_area", "ms_protonated", "ms_all")}
+    # shares from the raw areas (6 significant figures) rather than the 4-decimal share columns
+    d["fld_share"] = d["fld_area"] / d["fld_area"].sum()
+    d["ms_protonated_share"] = d["ms_protonated"] / d["ms_protonated"].sum()
+    d["ms_all_share"] = d["ms_all"] / d["ms_all"].sum()
+    return d
 
 
 def main() -> int:
