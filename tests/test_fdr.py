@@ -131,3 +131,13 @@ def test_recalibrate_no_slope_from_narrow_anchor_span():
     _, slope, icpt, n = recalibrate(m, e, np.ones(6, bool))
     assert n == 6 and slope == 0.0
     assert icpt == pytest.approx(np.median(e))
+
+
+def test_recalibrate_rejects_slope_that_fails_leave_one_out():
+    from glyverity.fdr import recalibrate
+    # the six IgG RFMS control anchors of job 50794710 (raw signed errors, ppm)
+    m = np.array([1773.7211, 1935.7761, 1935.7765, 1976.8029, 2592.0099, 2883.0983])
+    e = np.array([1.17, 2.20, 2.40, 2.25, 4.01, 1.19])
+    _, slope, icpt, n = recalibrate(m, e, np.ones(6, bool))
+    assert n == 6 and slope == 0.0
+    assert icpt == pytest.approx(np.median(e))

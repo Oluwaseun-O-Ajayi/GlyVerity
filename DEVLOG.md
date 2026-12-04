@@ -1220,3 +1220,18 @@
   2.95 -> 2.60, 30-50 0.94 -> 1.04; TV diff +0.056 unchanged). Others unchanged.
 * census_run now lists the anchors (mass, RT, charges, error before and after), to see which
   anchors set the IgG ctr slope.
+
+## 2026-12-04 (9): anchor check (jobs 50794710 split, 50794711 merged, IgG RFMS ctr)
+
+* Observed: merged run has 8 anchors, split run 6. The two missing are 2135.7815 (22.606 min,
+  raw -8.00 ppm) and 2426.8768 (26.577 min, -7.11 ppm). They co-elute with G2F 2097.8304
+  (22.606) and G2FS1 2388.9275 (26.574) and sit +37.9511 and +37.9493 Da above them (K - H
+  37.9559). They are K adduct ions that matched other compositions within 10 ppm; the split
+  absorbs them into their parents, which is correct.
+* The six remaining anchors (raw +1.17, +2.20, +2.40, +2.25, +4.01, +1.19 ppm) gave a Theil-Sen
+  slope of +2.61 ppm/kDa. Leave-one-out on those six: offset-only mean |residual| 0.71 ppm,
+  linear 1.28 ppm (worst -4.21 ppm at 2883.10 Da). The slope is not supported by the anchors.
+* Fix: recalibrate adds a slope only if anchors span >= 1 kDa and the linear model has the lower
+  mean absolute leave-one-out residual; otherwise median offset. Test uses these six anchors
+  (slope must be 0). The 40-anchor drift test still recovers its slope. 121 pass.
+* Not yet observed: whether confident species in IgG ctr return to about 31 with this fix.

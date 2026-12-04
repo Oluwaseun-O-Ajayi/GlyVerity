@@ -96,21 +96,42 @@ def signed_errors(query: np.ndarray, library: np.ndarray) -> np.ndarray:
     return (q - near) / near * 1e6
 
 
+def _theil_sen(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
+    """Median of pairwise slopes (pairs closer than 0.05 in x skipped), then median intercept."""
+    i, j = np.triu_indices(len(x), 1)
+    dx = x[j] - x[i]
+    ok = np.abs(dx) > 0.05
+    slope = float(np.median((y[j] - y[i])[ok] / dx[ok])) if ok.any() else 0.0
+    return slope, float(np.median(y - slope * x))
+
+
+def _loo_error(x: np.ndarray, y: np.ndarray, with_slope: bool) -> float:
+    """Mean absolute leave-one-out residual of the offset-only or the linear model."""
+    res = []
+    for k in range(len(x)):
+        keep = np.arange(len(x)) != k
+        if with_slope:
+            s, c = _theil_sen(x[keep], y[keep])
+        else:
+            s, c = 0.0, float(np.median(y[keep]))
+        res.append(y[k] - (c + s * x[k]))
+    return float(np.mean(np.abs(res)))
+
+
 def recalibrate(masses: np.ndarray, errors: np.ndarray, anchors: np.ndarray,
                 min_anchors: int = 5,
                 min_span_kda: float = 1.0) -> tuple[np.ndarray, float, float, int]:
-    """Remove a systematic mass error, linear in mass, fitted on anchor species.
+    """Remove a systematic mass error, offset or linear in mass, fitted on anchor species.
 
-    Theil-Sen fit (median of pairwise slopes, then median intercept) of signed ppm error against
-    mass over the anchors; with fewer than 5 anchors only the median offset is removed. Returns
-    corrected masses, the slope (ppm per kDa), the intercept at 2 kDa (ppm) and the anchor count.
     With fewer than ``min_anchors`` anchors nothing is corrected: one or two anchors would set
     the correction from the very species being scored, and that species would then match its
-    own correction exactly.
-    A slope is fitted only when the anchors span at least ``min_span_kda``; over a narrower
-    range a few tenths of a ppm of scatter give a slope of several ppm per kDa, which then
-    shifts every species outside that range. Otherwise only the median offset is removed.
-    The same correction is applied to every query mass, so targets and decoys are scored alike.
+    own correction exactly. Otherwise the median offset is removed, and a Theil-Sen slope
+    (median of pairwise slopes) is added only when the anchors span at least ``min_span_kda``
+    and the linear model predicts left-out anchors better than the offset alone (mean absolute
+    leave-one-out residual). A slope from a few anchors can otherwise shift every species
+    outside their range. Returns corrected masses, the slope (ppm per kDa), the intercept at
+    2 kDa (ppm) and the anchor count. The same correction is applied to every query mass, so
+    targets and decoys are scored alike.
     """
     m = np.asarray(masses, float)
     e = np.asarray(errors, float)
@@ -120,14 +141,9 @@ def recalibrate(masses: np.ndarray, errors: np.ndarray, anchors: np.ndarray,
         return m.copy(), 0.0, 0.0, n
     x = m[a] / 1000.0 - 2.0
     y = e[a]
-    if x.max() - x.min() >= min_span_kda:
-        i, j = np.triu_indices(n, 1)
-        dx = x[j] - x[i]
-        ok = np.abs(dx) > 0.05
-        slope = float(np.median((y[j] - y[i])[ok] / dx[ok])) if ok.any() else 0.0
-    else:
-        slope = 0.0
-    icpt = float(np.median(y - slope * x))
+    slope, icpt = 0.0, float(np.median(y))
+    if x.max() - x.min() >= min_span_kda and _loo_error(x, y, True) < _loo_error(x, y, False):
+        slope, icpt = _theil_sen(x, y)
     corr = icpt + slope * (m / 1000.0 - 2.0)
     return m * (1 - corr * 1e-6), slope, icpt, n
 
