@@ -1145,3 +1145,23 @@
 * Reading: the 15-30 band contains real near-miss species (unlisted chemistry), so it cannot
   test decoys. The excess there does not show that decoys under-sample chance matches.
   census_run now also prints exchangeability in 30-50 ppm, where the profile is at chance level.
+
+## 2026-12-04 (5): exchangeability in 30-50 ppm (jobs 50793331-37, odd-H)
+
+| Run | 15-30 ppm | 30-50 ppm: target / decoy mean / ratio |
+|---|---|---|
+| Fetuin 2-AB | 1.42 | 8 / 9.1 / 0.88 |
+| IFN-b 2-AB | 0.31 | 0 / 1.0 / 0.00 |
+| IFN-b ProA a | 3.13 | 4 / 3.6 / 1.12 |
+| IFN-b ProA b | 2.95 | 4 / 4.2 / 0.94 |
+| IgG RFMS ctr | 1.53 | 24 / 14.9 / 1.61 |
+| IgG RFMS Ring14 | 2.04 | 16 / 7.9 / 2.02 |
+| PXD078897 RFMS | 1.93 | 12 / 6.3 / 1.89 |
+
+* 2-AB and ProA pooled (labs 1 and 2): 16 / 17.9 = 0.89 (95% CI 0.51-1.45). Decoys match chance
+  where the band is free of real species; the 15-30 excess there was real near-miss species.
+* RFMS pooled (labs 3 and 4): 52 / 29.1 = 1.79 (1.33-2.34). The excess persists to 50 ppm in
+  all three RFMS runs, from two labs. Label-specific; IgG profiles show spikes at fixed ppm,
+  so real species may reach this band too. Composition q-values in RFMS runs: exchangeability
+  not shown.
+* scripts/near_miss.py lists 10-50 ppm species with their offset in mDa, to find shared offsets.
