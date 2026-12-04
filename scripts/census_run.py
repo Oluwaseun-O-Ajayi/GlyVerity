@@ -217,7 +217,9 @@ def main(argv=None) -> int:
     if n_anc < 5:
         print(f"\nmass recalibration skipped: {n_anc} anchor species (5 needed)")
     else:
-        print(f"\nmass recalibration on {n_anc} anchor species (2+ charge states, target "
+        span = np.ptp(smass_raw[anchors]) / 1000.0
+        print(f"\nmass recalibration on {n_anc} anchor species spanning {span:.2f} kDa "
+              f"(slope fitted only over >= 1 kDa; 2+ charge states, target "
               f"within {args.ppm:g} ppm): offset {icpt:+.2f} ppm at 2 kDa, slope {slope:+.2f} "
               f"ppm/kDa; anchor error median|abs| {np.median(np.abs(se_raw[anchors])):.2f} -> "
               f"{np.median(np.abs(se[anchors])):.2f} ppm")

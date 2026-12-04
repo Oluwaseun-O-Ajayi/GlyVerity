@@ -121,3 +121,13 @@ def test_lattice_decoys_exchangeable_where_odd_h_decoys_are_not():
     lattice, _ = lattice_decoy_libraries(targets, nominal, ppm=10)
     assert ratio(odd_h) > 1.4
     assert 0.85 < ratio(lattice) < 1.2
+
+
+def test_recalibrate_no_slope_from_narrow_anchor_span():
+    from glyverity.fdr import recalibrate
+    rng = np.random.default_rng(3)
+    m = rng.uniform(1770, 2100, 6)  # anchors within 0.33 kDa
+    e = 1.7 + rng.normal(0, 0.6, 6)  # constant offset plus scatter
+    _, slope, icpt, n = recalibrate(m, e, np.ones(6, bool))
+    assert n == 6 and slope == 0.0
+    assert icpt == pytest.approx(np.median(e))

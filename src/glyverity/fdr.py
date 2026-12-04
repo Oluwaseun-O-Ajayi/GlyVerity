@@ -97,7 +97,8 @@ def signed_errors(query: np.ndarray, library: np.ndarray) -> np.ndarray:
 
 
 def recalibrate(masses: np.ndarray, errors: np.ndarray, anchors: np.ndarray,
-                min_anchors: int = 5) -> tuple[np.ndarray, float, float, int]:
+                min_anchors: int = 5,
+                min_span_kda: float = 1.0) -> tuple[np.ndarray, float, float, int]:
     """Remove a systematic mass error, linear in mass, fitted on anchor species.
 
     Theil-Sen fit (median of pairwise slopes, then median intercept) of signed ppm error against
@@ -106,6 +107,9 @@ def recalibrate(masses: np.ndarray, errors: np.ndarray, anchors: np.ndarray,
     With fewer than ``min_anchors`` anchors nothing is corrected: one or two anchors would set
     the correction from the very species being scored, and that species would then match its
     own correction exactly.
+    A slope is fitted only when the anchors span at least ``min_span_kda``; over a narrower
+    range a few tenths of a ppm of scatter give a slope of several ppm per kDa, which then
+    shifts every species outside that range. Otherwise only the median offset is removed.
     The same correction is applied to every query mass, so targets and decoys are scored alike.
     """
     m = np.asarray(masses, float)
@@ -116,7 +120,7 @@ def recalibrate(masses: np.ndarray, errors: np.ndarray, anchors: np.ndarray,
         return m.copy(), 0.0, 0.0, n
     x = m[a] / 1000.0 - 2.0
     y = e[a]
-    if n >= 5:
+    if x.max() - x.min() >= min_span_kda:
         i, j = np.triu_indices(n, 1)
         dx = x[j] - x[i]
         ok = np.abs(dx) > 0.05
