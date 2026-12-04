@@ -239,7 +239,7 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     return [s for s in species if s.species_id not in absorbed]
 
 
-FAMILIES = ("adduct", "isotope", "isf_sia", "isf_other", "dimer", "reread")
+FAMILIES = ("adduct", "adduct_multi", "isotope", "isf_sia", "isf_other", "dimer", "reread")
 SIALIC_LOSSES = ("NeuAc", "NeuGc", "2NeuAc", "Hex+NeuAc", "NeuAc+H2O")
 
 
@@ -258,7 +258,12 @@ def relation_family(form: str) -> str:
         return "dimer"
     if form.startswith("isotope+"):
         return "isotope"
-    return "adduct"
+    # one cation in place of one proton (Na, K, NH4, ...) is common and has few offsets, so it
+    # gets its own cutoff; mixtures and adducts with an isotope error have many offsets and
+    # draw most of the chance matches
+    if " M+" not in form and "+" not in form and form.startswith("1"):
+        return "adduct"
+    return "adduct_multi"
 
 
 def family_cutoffs(target: Sequence[tuple[str, float]],

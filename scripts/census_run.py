@@ -165,7 +165,7 @@ def main(argv=None) -> int:
             tn = tgt[f"n:{fam}"]
             dm = float(np.mean([sum(1 for f, _ in r if f == fam) for r in drecs]))
             share = f"{dm / tn:6.1%}" if tn else "     -"
-            print(f"      {fam:<9} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
+            print(f"      {fam:<12} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
                   f"({cut[fam] * args.ppm:.1f} ppm, {cut[fam] * args.rt_tol:.3f} min)")
         rec = []
         species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, family_cut=cut,

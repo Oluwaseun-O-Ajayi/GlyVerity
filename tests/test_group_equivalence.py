@@ -59,7 +59,17 @@ def _summary(species):
 def test_same_species_and_records(seed, kw):
     feats = _features(seed)
     r_new, r_ref = [], []
-    new = group_species(feats, record=r_new, **kw)
-    ref = group_species_reference(feats, record=r_ref, **kw)
+    # adducts are now two families (single-cation "adduct", "adduct_multi"); the reference
+    # imports relation_family from the current code, so both runs get the same settings
+    kw_new = dict(kw)
+    if "decoy_families" in kw:
+        kw_new["decoy_families"] = [*kw["decoy_families"], "adduct_multi"]
+    if "family_cut" in kw:
+        kw_new["family_cut"] = {**kw["family_cut"], "adduct_multi": kw["family_cut"]["adduct"]}
+    new = group_species(feats, record=r_new, **kw_new)
+    ref = group_species_reference(feats, record=r_ref, **kw_new)
     assert _summary(new) == _summary(ref)
-    assert sorted(r_new) == pytest.approx(sorted(r_ref))
+    # the reference imports relation_family from the current code, so map both record lists
+    r_new = sorted(("adduct" if f == "adduct_multi" else f, v) for f, v in r_new)
+    r_ref = sorted(("adduct" if f == "adduct_multi" else f, v) for f, v in r_ref)
+    assert r_new == pytest.approx(r_ref)

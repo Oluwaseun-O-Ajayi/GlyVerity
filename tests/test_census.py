@@ -269,6 +269,11 @@ def test_isf_families_split_by_loss():
     assert relation_family("isf:-Hex") == "isf_other"
     assert relation_family("isf:-H2O M+2") == "isf_other"
     assert relation_family("isf:-NeuAc (read as 2+)") == "reread"
+    assert relation_family("1K") == "adduct"
+    assert relation_family("1Na") == "adduct"
+    assert relation_family("2Na") == "adduct_multi"
+    assert relation_family("1Na+1K") == "adduct_multi"
+    assert relation_family("1Na M+1") == "adduct_multi"
 
 
 def test_single_family_decoy_keeps_real_adducts():

@@ -1165,3 +1165,22 @@
   so real species may reach this band too. Composition q-values in RFMS runs: exchangeability
   not shown.
 * scripts/near_miss.py lists 10-50 ppm species with their offset in mDa, to find shared offsets.
+
+## 2026-12-04 (6): RFMS near-misses are ungrouped adduct ions; adduct family split
+
+* near_miss.py on the band3050 tables. In both IgG runs the strongest 10-50 ppm species
+  co-elute with the major glycans (G0F 16.43-16.46 min, G1F 19.52-20.03, G2F 22.61-22.64).
+  Mass differences to the co-eluting glycan:
+  +37.952 Da (K - H, calc. 37.956; -1.8 to -2.4 ppm): ctr 1811.6738, 1973.7282; Ring14
+  1811.6734, 1973.7252, 1973.7258, 2135.7786. +21.982 (Na - H): ctr 1998.7846.
+  +83.953 Da (five species, both runs; 3 Na - 3 H + H2O fits within 2 ppm, not identified),
+  +52.912, +143.033 and +135.92 Da (not identified).
+* So in RFMS IgG, real K and Na adduct ions were left as separate species and landed 10-12 ppm
+  from unrelated targets. Cause: the pooled adduct family. Its chance share was 15-21% in these
+  runs (many Na/K/NH4 mixtures), giving cutoffs of 0.000 (ctr) and 0.152 (1.5 ppm, Ring14), so
+  K adducts at about -2 ppm were not absorbed.
+* ProA a near-misses cluster at +60 mDa (9 of 34; the 2955-3683 Da family, different RTs).
+  PXD078897 near-misses cluster at -55 to -50 mDa and +52 to +55 mDa (not identified).
+* Change: relation_family splits adducts into "adduct" (one cation for one proton, no isotope
+  error) and "adduct_multi" (mixtures, isotope errors), each with its own decoy-calibrated
+  cutoff. Equivalence test updated (same groups when both get the old settings). 119 pass.
