@@ -336,3 +336,19 @@ settings (DEVLOG 2026-12-04 (17); figure docs/figures/fig_fld_validation):
 * Condition 3 is unchanged: RFMS composition q-values still carry "exchangeability not shown".
 
 Recommendation unchanged: GO with the narrower claim.
+
+## Update, Dec 4 (late): two rounds of offset discovery (default from commit 8e4af15)
+
+Round 2 runs discovery on the decoy-calibrated grouping; composition changes of up to three
+residues and ions of ions are excluded (DEVLOG 2026-12-04 (22)-(28)). FLD tables are unchanged in
+all six runs, so the FLD figure stands. Changes are confined to the GPST000705 IgG runs:
+
+| Run | confident (1 round -> 2) | 30-50 ppm ratio | without systematic families |
+|---|---|---|---|
+| IgG RFMS control | 33 -> 31 | 1.62 -> 1.13 | 1.58 -> 0.97 |
+| IgG RFMS Ring14 | 33 -> 32 | 2.34 -> 1.92 | 1.54 -> 1.25 |
+| PXD078897 RFMS | 90 -> 90 | 1.89 -> 1.89 | 1.63 -> 1.63 |
+
+* Condition 3 (exchangeability): in GPST000705 the 30-50 ppm excess was mostly unlearned glycan
+  ion forms; with them grouped, the control passes after the family filter and Ring14 is close.
+  PXD078897 is unchanged and still open.
