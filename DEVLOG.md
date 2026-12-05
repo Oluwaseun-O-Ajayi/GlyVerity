@@ -1438,3 +1438,19 @@
 * Next: discovery now prints its 15 strongest candidate offsets with parent counts, to see why
   +126.09 (4 parents) was not learned at k = 4; scripts/slurm/offset_diag.sbatch reruns the two
   IgG runs with it.
+
+## 2026-12-04 (21): why +126.09 was not learned (job 50811843; data/results/offset_diag/)
+
+* Same results as the report runs (ctr 15 band species, ratio 1.62; Ring14 14, 2.34).
+* The 15 strongest candidate offsets in discovery go down to single-parent offsets, and neither
+  +126.09 nor +102.08 is among them (ctr; Ring14 likewise). So discovery saw no pair at these
+  offsets at all, although the final species list has four +126.09 pairs per run.
+* Not a known offset: no Na/K/NH4 mixture (0-6 each, 0-2 13C) within 10 ppm gives +126.09,
+  +102.08 or +135.92.
+* Hypothesis (untested): discovery runs on the first grouping, which applies every relation at
+  full tolerance before decoy calibration. There these ions were absorbed into some species
+  (e.g. as a reread or adduct_multi relation, whose calibrated cutoffs later fall to 0 and
+  release them), so they were never separate species to pair. Test: --offset-diag reruns
+  discovery on charge-state species only (all pass-2 cutoffs 0) and, for candidates found only
+  there, prints how the first grouping had read the ion. Smoke-tested on synthetic data; test
+  added for zero cutoffs (129 pass). Job: scripts/slurm/offset_diag.sbatch (output offset_diag2).

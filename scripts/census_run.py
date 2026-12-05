@@ -97,6 +97,10 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--offset-diag", action="store_true",
+                    help="diagnostic: also run offset discovery on charge-state species only "
+                         "(no pass-2 absorption) and show, for each candidate found only there, "
+                         "how the first grouping had read the candidate ion")
     ap.add_argument("--offsets", choices=("report", "absorb", "off"), default="report",
                     help="offsets recurring between co-eluting glycans, found with time-shift "
                          "decoys: 'report' groups their ions with the glycan (decoy-calibrated "
@@ -181,6 +185,34 @@ def main(argv=None) -> int:
             print(f"  learned offset {o.delta:+.4f} Da on {o.n_parents} parents (e.g. {ex})")
         print("  strongest candidate offsets (target parents; for checking what was not learned): "
               + ", ".join(f"{d:+.4f} ({n})" for d, n in info["top"]))
+        if args.offset_diag:
+            sp1 = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers,
+                                family_cut={f: 0.0 for f in FAMILIES})
+            m1 = np.array([s.neutral_mass for s in sp1])
+            j1 = np.clip(np.searchsorted(lib, m1), 1, lib.size - 1)
+            ok1 = np.minimum(np.abs(m1 - lib[j1 - 1]), np.abs(m1 - lib[j1])) <= m1 * args.ppm * 1e-6
+            _, info1 = discover_offsets(m1, [s.rt for s in sp1], [s.intensity for s in sp1],
+                                             known_offsets(args.carriers), parent_ok=ok1)
+            print(f"  diagnostic, charge-state species only ({len(sp1)} species, {int(ok1.sum())} "
+                  f"parents): threshold k = {info1['threshold']}; candidates: "
+                  + ", ".join(f"{d:+.4f} ({n})" for d, n in info1["top"]))
+            form_of = {f.feature_id: (s.species_id, form) for s in species for f, form in s.members}
+            by_id = {s.species_id: s for s in species}
+            seen = [o.delta for o in found]
+            for d, n in info1["top"]:
+                if n < 2 or any(abs(d - x) <= 0.005 for x in seen):
+                    continue
+                notes = []
+                for i in np.flatnonzero(ok1):
+                    hit = [s for s in sp1 if abs(s.neutral_mass - m1[i] - d) <= 0.005
+                           and abs(s.rt - sp1[i].rt) <= 0.08]
+                    for s in hit:
+                        f0 = max((f for f, _ in s.members), key=lambda f: f.intensity)
+                        sid, form = form_of[f0.feature_id]
+                        host = by_id[sid]
+                        notes.append(f"{s.neutral_mass:.4f}@{s.rt:.2f} -> first grouping: "
+                                     f"'{form}' of {host.neutral_mass:.4f}")
+                print(f"    {d:+.4f} ({n} parents): " + ("; ".join(notes[:4]) or "no ion found"))
         learned = [(f"{o.delta:+.3f}", o.delta) for o in found]
         rec = []
         species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)

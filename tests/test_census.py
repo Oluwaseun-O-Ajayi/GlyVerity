@@ -363,3 +363,20 @@ def test_learned_ions_grouped_but_not_in_quantity():
     s = sp[0]
     assert s.intensity == pytest.approx(9.3e7)
     assert s.quant_intensity == pytest.approx(9.2e7)  # K adduct counted, learned ion not
+
+
+def test_zero_family_cutoffs_keep_charge_state_species_only():
+    """family_cut of 0 for every family leaves pass-2 relations unused (used by --offset-diag)."""
+    from glyverity import chemistry as ch
+    from glyverity.census import FAMILIES, group_species
+    from glyverity.features import MSFeature
+
+    P = ch.PROTON_MASS
+    m = 1773.7211
+    feats = [MSFeature(1, (m + 2 * P) / 2, 2, 16.40, 1e8, 3),
+             MSFeature(2, m + P, 1, 16.40, 1e6, 3),
+             MSFeature(3, (m + 21.98194 + 2 * P) / 2, 2, 16.40, 1e6, 3)]  # Na adduct
+    full = group_species(feats)
+    assert len(full) == 1
+    only = group_species(feats, family_cut={f: 0.0 for f in FAMILIES})
+    assert len(only) == 2 and sorted(len(s.members) for s in only) == [1, 2]
