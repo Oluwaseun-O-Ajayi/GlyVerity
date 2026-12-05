@@ -35,8 +35,8 @@ class ThermoChannels
                 {
                     raw.SelectInstrument(Device.MS, k);
                     var h = raw.RunHeaderEx;
-                    Console.WriteLine($"  MS {k}: scans {h.FirstSpectrum}-{h.LastSpectrum} ({h.SpectraCount} spectra), " +
-                                      $"time {h.StartTime:F2}-{h.EndTime:F2} min");
+                    string span = h.SpectraCount > 0 ? $"time {h.StartTime:F2}-{h.EndTime:F2} min" : "no spectra recorded";
+                    Console.WriteLine($"  MS {k}: scans {h.FirstSpectrum}-{h.LastSpectrum} ({h.SpectraCount} spectra), {span}");
                 }
                 continue;
             }
