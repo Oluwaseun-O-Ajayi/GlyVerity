@@ -1362,3 +1362,20 @@
   quantities use the glycan's other ions only. 'absorb' restores counting; 'off' skips.
 * Test: a glycan with a K adduct and a learned +83.953 ion: one species, intensity 9.3e7,
   quantity 9.2e7. 127 tests pass.
+
+## 2026-12-04 (17): report mode on the seven runs (jobs 50809844-50, default settings)
+
+| Run | learned offsets | confident (q <= 0.05) | FLD glycans / peaks | TV(prot) - TV(all) | 30-50 ratio |
+|---|---|---|---|---|---|
+| Fetuin 2-AB | none | 56 | 22 / 13 | +0.037 (+0.002, +0.085) | 0.88 |
+| IFN-b 2-AB | none | 35 | 9 / 9 | +0.082 (-0.096, +0.204) | 0.00 |
+| ProA a | +45.0547 (4) | 69 | 53 / 38 | +0.066 (+0.027, +0.111) | 1.26 |
+| ProA b | +45.0544 (5) | 91 | 53 / 35 | +0.056 (+0.025, +0.101) | 1.12 |
+| IgG RFMS ctr | 8 offsets | 33 (16 with offsets off) | 26 / 23 (12 peaks off) | -0.001 (-0.014, +0.023) | 1.62 |
+| IgG RFMS Ring14 | 6 offsets | 33 (29 off) | 24 / 21 | +0.001 (-0.017, +0.017) | 2.34 |
+| PXD078897 | none | 90 | n/a | n/a | 1.89 |
+
+* Report mode leaves the 2-AB, ProA and PXD078897 results unchanged, recovers confident species
+  in IgG (16 -> 33 ctr, 29 -> 33 Ring14; ctr FLD peaks 12 -> 23), and keeps the IgG TV
+  differences near zero (absorb mode gave -0.027 and -0.040).
+* RFMS exchangeability still above 1 (1.62, 2.34, 1.89): open.
