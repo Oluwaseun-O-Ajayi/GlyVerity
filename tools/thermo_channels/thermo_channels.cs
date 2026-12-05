@@ -28,7 +28,18 @@ class ThermoChannels
         {
             int n = raw.GetInstrumentCountOfType(kind);
             Console.WriteLine($"{kind}: {n} device(s)");
-            if (kind == Device.MS) continue;
+            if (kind == Device.MS)
+            {
+                // MS devices are listed with their scan range only; the spectra go through ThermoRawFileParser
+                for (int k = 1; k <= n; k++)
+                {
+                    raw.SelectInstrument(Device.MS, k);
+                    var h = raw.RunHeaderEx;
+                    Console.WriteLine($"  MS {k}: scans {h.FirstSpectrum}-{h.LastSpectrum} ({h.SpectraCount} spectra), " +
+                                      $"time {h.StartTime:F2}-{h.EndTime:F2} min");
+                }
+                continue;
+            }
             for (int k = 1; k <= n; k++)
             {
                 raw.SelectInstrument(kind, k);
