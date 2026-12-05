@@ -1331,3 +1331,25 @@
   decoys alike); known offsets in both signs; offsets below 2.5 Da excluded. Test added: a
   44.0262 Da ladder among non-glycan ions is found without the parent limit and not with it.
   126 tests pass.
+
+## 2026-12-04 (15): offset discovery with glycan-matched parents (jobs 50809562-68)
+
+* No offset learned in fetuin 2-AB, IFN-b 2-AB or PXD078897; their results are unchanged.
+* ProA a/b: +45.0547 (4 parents) and +45.0544 (5); 4 and 6 absorptions; FLD unchanged
+  (+0.065, +0.054); 30-50 ratio 1.26 and 1.12.
+* IgG RFMS, offsets learned in both runs independently (ctr parents / Ring14 parents):
+  +45.0579 / +45.0577 (18 / 11), +73.0900 / +73.0891 (4 / 7), +236.0464 / +236.0458 (7 / 7),
+  +83.9528 / +83.9516 (4 / 4), +153.1115 / +153.1109 (5 / 4), +344.1007 / +344.0996 (3 / 4).
+  Ctr only: +52.9123 (5), +190.0391 (4). Parents are the main IgG glycans.
+* Formula search (CHNO + Na, K, S, P; within 1.5 mDa): +45.0579 = C2H7N (0.05 mDa);
+  +73.0895 = C4H11N (0.35 mDa; the only CHNO formula). RapiFluor-MS carries a
+  2-(diethylamino)ethyl group (CAS 1429047-69-7), so C4H11N fits diethylamine from the tag.
+  Mass-based only, not identified. Other offsets have no convincing formula.
+* Effect of absorbing them: absorbed intensity 3.6% -> 23.2% (ctr), 5.7% -> 23.9% (Ring14).
+  TV diff -0.005 -> -0.027 (-0.065, +0.013) and +0.001 -> -0.040 (-0.088, +0.001): MS moves
+  away from FLD. 30-50 ratio 2.04 -> 1.62 and 1.98 -> 2.34; pooled RFMS 41 / 21.5 = 1.91 vs
+  53 / 26.7 = 1.99 before. Absorption does not fix RFMS exchangeability.
+* Reading: discovery finds real, reproducible glycan ion forms and nothing in clean runs. Summing
+  them into their parents makes quantity worse, as with C2H8N before, so their formation is not
+  proportional to glycan amount. Proposed: learned offsets reported (annotation and share of
+  signal), not absorbed, by default.
