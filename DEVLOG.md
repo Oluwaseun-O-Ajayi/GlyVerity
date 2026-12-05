@@ -1609,3 +1609,17 @@
   not removed; multi-cation adduct species and reagent-derived compounds (m/z 313.1659, the RFMS
   tag formula, 3.0e9) crowd the glycan mass range. Possible test in the same deposit: MS110
   SPE_ED (3 files) vs noSPE (2 files); their sample and label are not yet confirmed.
+
+## 2026-12-04 (30): PXD078897 SPE test, setup
+
+* PRIDE sample processing protocol (harvested metadata): RFMS-labelled glycans are cleaned on an
+  in-house microSPE column (5 mg Spe-ed NH2 aminopropyl sorbent; wash 1% FA in 90% ACN; elute
+  200 mM ammonium acetate pH 7 in 5% ACN; recovery about 60%). So "SPE_ED" in MS110 file names
+  most likely means this Spe-ed cleanup, and MS113 "noSPE" means it was skipped. Per-file
+  descriptions are in DataDescription.xlsx in the deposit (not yet read).
+* Test planned: MS110_SPE_ED_1uguL_01 vs MS110_noSPE_1uguL_01 (same sample series), census with
+  identical settings, compare the 15-30 and 30-50 ppm exchangeability. Prediction if the noSPE
+  hypothesis holds: excess in noSPE, near 1 with SPE.
+* scripts/pride_fetch.py (PRIDE API file list and download with size check; not testable from
+  here, the API is blocked in this sandbox) and scripts/slurm/convert_raw.sbatch
+  (ThermoRawFileParser, indexed centroided mzML).
