@@ -1591,3 +1591,21 @@
   removes is a free-end reading co-eluting exactly with a major glycan at a recurring offset.
   Open: Ring14 still 1.92 before the family filter (+45.06 and +102.08 x2 in the band), and the
   two edge species above.
+
+## 2026-12-04 (29): PXD078897 30-50 ppm band (fix3 band list)
+
+* 12 band species, 9 co-eluting with a confident glycan, no recurring mass difference. The two
+  strongest (2701.0810, 2.6e7; 1625.5758, 2.5e7, both at 22.4 min) carry Na/K/NH4 adduct ions of
+  their own but their protonated mass is 38.7 and -32.6 ppm from the nearest target.
+* Offsets from the nearest target cluster near -53 to -55 mDa (1625.58, 1787.63) and +53 to +54 mDa
+  (1769.69, 1730.71), and near +78 to +81 mDa (2200.90, 2078.86, 1972.79, 2054.85); not identified.
+* Mass-only search (any library composition x end group, 0-3 Na/K/NH4 exchanges up to 4, +/- H2O,
+  NH3, CO2 or HCOOH, 0-2 13C): every one of the 12 fits something within 3 ppm, mostly within
+  1 ppm. The search space is too large for these fits to mean anything; no identification claimed.
+* Poisson tail of the target count against the decoy mean: 30-50 ppm 12 vs 6.3, P = 0.028;
+  15-30 ppm 25 vs 13.0, P = 0.002. For comparison after two rounds: IgG ctr 30-50 7 vs 6.2,
+  P = 0.43; Ring14 8 vs 4.2, P = 0.064.
+* Hypothesis (untested): the file is a no-SPE sample (name "noSPE"), so salts and reagent are
+  not removed; multi-cation adduct species and reagent-derived compounds (m/z 313.1659, the RFMS
+  tag formula, 3.0e9) crowd the glycan mass range. Possible test in the same deposit: MS110
+  SPE_ED (3 files) vs noSPE (2 files); their sample and label are not yet confirmed.
