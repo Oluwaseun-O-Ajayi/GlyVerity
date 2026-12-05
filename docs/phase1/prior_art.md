@@ -78,3 +78,27 @@ nQuant, GlyGen and GlyCosmos analysis tools. These go on the Phase 1 task list b
 * Not found yet: a report of 1-amino-1-deoxy-glycitols formed during PNGase F release
   followed by 2-AB reductive amination (glycosylamine reduced by NaCNBH3 before hydrolysis).
   Quick search only; search further before any novelty claim.
+
+## 2026-12-04: offset discovery and RFMS amine adducts (web search, three queries)
+
+Found (overlap with GlyVerity's offset discovery):
+* Discovery of unknown adducts from m/z differences among co-varying ions in metabolomics:
+  mzAdan (Anal Bioanal Chem, doi:10.1007/s00216-020-03019-3; found Ca adducts).
+* Target-decoy FDR for discovered adducts already exists: "Discovering Matrix Adducts for
+  Enhanced Metabolite Profiling with Stable Isotope-Labeled MALDI-MSI" (bioRxiv
+  10.1101/2023.06.28.546946) estimates FDR with a decoy matrix and a decoy distribution of m/z
+  shifts. NetID (bioRxiv 10.1101/2021.01.06.425569) uses target-decoy FDR for global
+  annotation. METASPACE uses decoy adducts for FDR-controlled annotation.
+* RFMS and amines: Waters patent US11035832B2 (ESI of glycans with amphipathic, strongly basic
+  labels, i.e. RFMS) uses volatile amines (ammonia, diethylamine, triethylamine) in solution.
+  Waters best-practice white paper lists metal and formate adducts of RFMS glycans; no amine
+  adducts seen there.
+
+Not found: amine adducts (+C2H7N, +C4H11N) of RFMS-labelled glycans reported as ions in released
+glycan LC-MS; a time-shift (co-elution) decoy for offset discovery in LC-MS; a demonstration,
+against fluorescence, that summing such discovered ions into glycan quantity worsens it.
+
+Consequence: "FDR-controlled adduct discovery" is not novel by itself. Candidate novel points:
+(1) co-elution time-shift decoys for LC-MS offset discovery; (2) the quantitative test against
+FLD showing discovered ion forms should be reported, not summed; (3) the RFMS amine adduct
+series, if a fuller search confirms it is unreported.
