@@ -1536,3 +1536,23 @@
 * --offset-rounds 2 band lists (band3050_fix.txt): IgG ctr 7 band species, no recurring
   difference (rounds2 before the fixes: 6); Ring14 8, recurring +45.06 and +102.08 (x2 each)
   (before: 10). Logs of the fix2 jobs not yet received (upload limit 20 files).
+
+## 2026-12-04 (26): --offset-rounds 2 after the fixes (fix2, jobs 50815449-55)
+
+| Run | round-2 offsets | confident (1 round -> 2) | q <= 0.01 | 30-50 ratio | without families |
+|---|---|---|---|---|---|
+| Fetuin, IFN-b 2-AB, ProA a, ProA b | none | unchanged | unchanged | unchanged | unchanged |
+| IgG ctr | 8 | 33 -> 31 | 15 -> 15 | 1.62 -> 1.13 | 1.58 -> 0.97 |
+| IgG Ring14 | 5 | 33 -> 32 | 19 -> 19 | 2.34 -> 1.92 | 1.54 -> 1.25 |
+| PXD078897 | 1 (+187.0845) | 90 -> 84 | 83 -> 71 | 1.89 -> 1.89 | 1.63 -> 1.69 |
+
+* IgG ctr round 2 learned +126.0926 (6), +143.0322 (4), +100.9427, +144.9795, +188.0826,
+  +212.9713, +226.0184, +234.0496 (3 each); the composites +125.0758 and +133.1067 and the
+  residue swap +57.0205 are gone, as intended. Ring14: +190.0360 (6), +126.0922 (5), +188.0832 (4),
+  +100.9434, +135.9206 (3 each). FLD unchanged everywhere.
+* PXD078897: +187.0845 on 3 parents (1545.6072, 1221.5026, 1383.5556). HexNAc + dHex - Hex =
+  187.0845 exactly: a two-step residue change, so possibly biosynthetic neighbours again (not
+  covered by the single-swap exclusion). Cost: 6 confident species, 12 at q <= 0.01. Not checked
+  which species were lost.
+* Decision: default stays one round. Next: compare_confident on PXD078897 (1 vs 2 rounds) to see
+  whether the lost species are glycans at +187.0845.
