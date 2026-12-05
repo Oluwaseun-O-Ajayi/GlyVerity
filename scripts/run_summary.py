@@ -3,7 +3,8 @@
 Used to choose a census retention-time window (void and wash excluded) before a run is
 processed, and to check that two runs meant to be compared were acquired the same way.
 
-Usage: python scripts/run_summary.py run1.mzML [run2.mzML ...] [--bin 1.0]
+Usage: python scripts/run_summary.py run1.mzML [run2.mzML | folder ...] [--bin 1.0]
+(a folder stands for every .mzML file in it)
 """
 
 from __future__ import annotations
@@ -52,7 +53,15 @@ def main() -> int:
     ap.add_argument("mzml", nargs="+")
     ap.add_argument("--bin", type=float, default=1.0, help="TIC bin width in minutes")
     args = ap.parse_args()
+    from pathlib import Path
+
+    paths = []
     for p in args.mzml:
+        paths += sorted(str(x) for x in Path(p).glob("*.mzML")) if Path(p).is_dir() else [p]
+    if not paths:
+        print("no mzML files found")
+        return 1
+    for p in paths:
         summarize(p, args.bin)
     return 0
 

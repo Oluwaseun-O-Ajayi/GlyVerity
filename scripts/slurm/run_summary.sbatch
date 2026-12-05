@@ -7,7 +7,7 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=%x.%j.out
 # Acquisition summary (time range, scan counts, MS1 TIC per minute) of the mzML files given.
-# Usage (from the repository folder): sbatch scripts/slurm/run_summary.sbatch OUTFILE run1.mzML [run2.mzML ...]
+# Usage (from the repository folder): sbatch scripts/slurm/run_summary.sbatch OUTFILE run1.mzML|FOLDER [...]
 set -euo pipefail
 source "$HOME/venvs/lcms/bin/activate"
 cd "$SLURM_SUBMIT_DIR"
