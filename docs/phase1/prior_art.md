@@ -102,3 +102,40 @@ Consequence: "FDR-controlled adduct discovery" is not novel by itself. Candidate
 (1) co-elution time-shift decoys for LC-MS offset discovery; (2) the quantitative test against
 FLD showing discovered ion forms should be reported, not summed; (3) the RFMS amine adduct
 series, if a fuller search confirms it is unreported.
+
+## 2026-12-04 (b): fuller novelty search (offset discovery, RFMS amine ions)
+
+Read in full (publisher text via fetch, or package manual):
+* GlobalStd / paired mass distance (PMD): Yu M, Olkowicz M, Pawliszyn J. Anal. Chim. Acta 2019,
+  doi:10.1016/j.aca.2018.10.062 (not read in full; read the R package `pmd` manual). Finds
+  frequent mass differences within retention-time clusters in LC-MS data, including ones not
+  on a known list. The manual describes a frequency cutoff (default: a PMD present in 20% of RT
+  clusters, `ng`) and no decoy, permutation or FDR option. Follow-up: Yu M, Petrick L. Commun.
+  Chem. 2020, doi:10.1038/s42004-020-00403-z (correction published, doi:10.1038/s42004-021-00479-1;
+  not read in full).
+* PeakDecoder: Bilbao A et al. Nat. Commun. 2023, doi:10.1038/s41467-023-37031-9. Decoys swap
+  40-60% of fragment m/z values between targets at least 3 min apart; precursor, RT and CCS
+  are kept. No RT-shifted decoys; no offset discovery.
+* Waters patent US11035832B2 (RFMS-type labels): amines (ammonia, diethylamine,
+  triethylamine) named as volatile solution components; in-source fragments reported only as
+  glycan residue losses; no amine adduct ions and no +45 or +73 Da offsets.
+
+Abstract only (not read in full; not relied on):
+* ISFrag, Guo et al. Anal. Chem. 2021, doi:10.1021/acs.analchem.1c01644: de novo ISF
+  recognition from co-elution and MS2.
+* Ma, Gandhi, Reilly, Molecules 2021, doi:10.3390/molecules26216481: aldehyde impurities in
+  trialkylamines form Schiff-base adducts on peptides (+26 Da shown). Different masses from ours.
+
+Consequence for novelty (replaces the 2026-12-04 list above where they differ):
+* Data-driven discovery of unexpected mass offsets among co-eluting LC-MS ions is NOT novel
+  (GlobalStd 2018/2019; mzAdan 2020). Do not claim it.
+* Still not found: an error rate for each discovered offset from a time-shift (co-elution)
+  null. GlobalStd uses a fixed frequency cutoff; PeakDecoder shifts fragment m/z, not time.
+  Claim only this, and cite GlobalStd as the closest precedent.
+* Still not found: amine ions (+C2H7N 45.058, +C4H11N 73.089) of RFMS- or ProA-labelled
+  glycans. Hypothesis, not tested: both labels carry a 2-(diethylamino)ethyl group, and
+  +45.05 was learned in RFMS IgG and in both ProA runs. Test before any claim: MS2 of the
+  +73.089 and +45.058 ions (neutral loss of the added amine back to the protonated glycan) and
+  the mobile-phase composition of GPST000705 and PXD077477.
+* Still not found: an FLD test showing that discovered ion forms should be reported, not
+  summed.

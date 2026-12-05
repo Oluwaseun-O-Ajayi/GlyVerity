@@ -1382,3 +1382,11 @@
 * Figure fig_fld_validation rebuilt from the report-mode tables (only igg_rfms_ctr.tsv changed:
   12 -> 23 peaks). Panel G values match the census logs above. Panel G labels now use true minus
   signs.
+
+## 2026-12-04 (18): novelty search, offset discovery and RFMS amine ions
+
+* Closest precedent found: GlobalStd (Yu, Olkowicz, Pawliszyn, Anal. Chim. Acta 2019) discovers
+  frequent mass differences within RT clusters with a frequency cutoff, no decoy. Our offset
+  discovery is not new as such; the time-shift null with a per-offset error rate is the claim.
+* No report found of +C2H7N or +C4H11N ions of RFMS or ProA glycans. Hypothesis and test written
+  in docs/phase1/prior_art.md.
