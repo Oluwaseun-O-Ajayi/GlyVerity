@@ -8,6 +8,8 @@ assigned to exactly one class.
 
 from __future__ import annotations
 
+import itertools
+
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
@@ -265,11 +267,13 @@ def known_offsets(carriers: Sequence[str] = DEFAULT_EXCHANGE, max_adducts: int =
         out += [off + n * ISOTOPE_SPACING for n in range(5)]
     for m in NEUTRAL_LOSSES.values():
         out += [-m + n * ISOTOPE_SPACING for n in range(3)]
+    # composition changes of up to three residues (added, removed or swapped, e.g. HexNAc for
+    # dHex +57.0215, or HexNAc + dHex - Hex +187.0845): biosynthetic neighbours that can
+    # co-elute are different glycans, not ion forms of one
     res = list(ch.RESIDUE_MASS.values())
-    out += res + [a + b for i, a in enumerate(res) for b in res[i:]]
-    # one residue in place of another (e.g. HexNAc for dHex, +57.0215): biosynthetic neighbours
-    # that can co-elute are different glycans, not ion forms of one
-    out += [abs(a - b) for i, a in enumerate(res) for b in res[i + 1:]]
+    for counts in itertools.product(range(-3, 4), repeat=len(res)):
+        if 0 < sum(abs(c) for c in counts) <= 3:
+            out.append(abs(sum(c * m for c, m in zip(counts, res))))
     # both signs: the weaker ion of a pair can be the protonated one (a strong Na adduct gives
     # -21.98 Da), and a residue difference can go either way
     return sorted(set(out) | {-x for x in out})

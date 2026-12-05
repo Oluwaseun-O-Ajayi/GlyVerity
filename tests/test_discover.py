@@ -87,5 +87,14 @@ def test_composite_offset_on_ion_parents_is_not_learned():
 def test_residue_swap_is_a_known_offset():
     from glyverity.census import known_offsets
     kn = np.array(known_offsets())
-    for d in (57.0215, -57.0215, 15.9949, 41.0265, 129.0426):  # HexNAc-dHex, Hex-dHex, ...
+    # HexNAc-dHex, Hex-dHex, HexNAc-Hex, NeuAc-Hex, and HexNAc+dHex-Hex (two-step change)
+    for d in (57.0215, -57.0215, 15.9949, 41.0265, 129.0426, 187.0845, -187.0845):
         assert np.min(np.abs(kn - d)) < 1e-3
+
+
+def test_real_ion_forms_are_not_residue_changes():
+    """Offsets learned as ion forms in the IgG runs stay out of the residue-change list."""
+    from glyverity.census import known_offsets
+    kn = np.array(known_offsets())
+    for d in (45.0579, 73.0891, 126.0926, 236.0464, 190.0391, 100.9427, 144.9795, 234.0496):
+        assert np.min(np.abs(kn - d)) > 0.005

@@ -1556,3 +1556,18 @@
   which species were lost.
 * Decision: default stays one round. Next: compare_confident on PXD078897 (1 vs 2 rounds) to see
   whether the lost species are glycans at +187.0845.
+
+## 2026-12-04 (27): PXD078897 losses are two-step residue changes; exclusion widened
+
+* compare_confident (fix1 vs fix2, PXD078897): all 6 lost species became learned:+187.085 ion
+  forms: 1732.6910 Hex4HexNAc3dHex1 and 1570.6394/1570.6400 Hex3HexNAc3dHex1 (q 0.0000-0.0087),
+  2592.0052, 3539.3293, and 2883.0986. 1732.69 - 187.0845 = 1545.61 (Hex5HexNAc2) and
+  1570.64 - 187.0845 = 1383.56 (Hex4HexNAc2): HexNAc + dHex - Hex, biosynthetic neighbours.
+* Fix: known_offsets now excludes every composition change of up to three residues (counts -3..3
+  over Hex, HexNAc, dHex, NeuAc, NeuGc; 90 offsets in 2.5-400 Da), replacing the separate
+  one-residue, two-residue and swap lists. Checked against all ion forms learned in the IgG and
+  ProA runs: nearest residue change 24.3 mDa (+234.0496) and 58.0 mDa (+144.9795), all others
+  > 0.9 Da, so none is excluded (tol 5 mDa). Tests added (132 pass); synthetic end-to-end output
+  unchanged.
+* scripts/slurm/collect.sh TAG [BASE]: logs, FLD tables, band lists and confident-species
+  comparisons in one archive.
