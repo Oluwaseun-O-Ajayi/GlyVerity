@@ -1427,8 +1427,8 @@
   +126.09 x4. IgG Ring14: +126.09 x4, +45.06 x2, +102.08 x2, +135.92 x2. Also in both IgG runs:
   +427.03 (on G0F) and -312.10 (on FA2G2S1), each once per run; +103.08 (ctr) and +127.10
   (Ring14), 1.00 Da above +102.08 and +126.09 (13C read as monoisotopic, not checked).
-* +126.09 sits on G1F, G2F, 1976.80 and 2138.86 in both runs; it was not among the learned
-  offsets. Formula search (C, H, N, O, Na, K, S, P; within 1.5 mDa): no convincing formula for
+* +126.09 partners: ctr G2F, G1F (20.03 min), 1976.80, 2138.86; Ring14 G2F, G1F (19.52 and
+  20.02 min, two isomers), 1976.80. It was not among the learned offsets. Formula search (C, H, N, O, Na, K, S, P; within 1.5 mDa): no convincing formula for
   +126.0926, +102.0781 or +135.9226; +427.034 has 118 fits.
 * The strongest band species in both IgG runs (2928.16, 1.4-2.0e6) is +45.058 above 2883.10, the
   learned C2H7N offset, yet stands as its own species. Not explained yet.
