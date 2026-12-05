@@ -25,7 +25,8 @@ for f in "$DIR"/*.raw; do
   out="${f%.raw}.mzML"
   if [ -s "$out" ]; then echo "present: $out"; continue; fi
   echo "converting $(basename "$f")"
-  "$TRFP" -i="$f" -o="$DIR" -f=2 -m=0
-  ls -lh "$out"
+  "$TRFP" -i="$f" -o="$DIR" -f=2 -m=0 || true
+  if [ -s "$out" ]; then ls -lh "$out"; else echo "NO mzML for $(basename "$f")"; fail=1; fi
 done
 echo "finished $(date)"
+exit "${fail:-0}"
