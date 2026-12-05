@@ -1623,3 +1623,18 @@
 * scripts/pride_fetch.py (PRIDE API file list and download with size check; not testable from
   here, the API is blocked in this sandbox) and scripts/slurm/convert_raw.sbatch
   (ThermoRawFileParser, indexed centroided mzML).
+
+## 2026-12-04 (31): PXD078897 MS110 holds no MS spectra
+
+* pride_fetch: the project lists 455 files; 6 match 'MS110_|DataDescription'. Downloaded
+  MS110_SPE_ED_1uguL_01.raw (25,224,565 bytes) and MS110_noSPE_1uguL_01.raw (25,293,817 bytes),
+  both matching PRIDE. DataDescription.xlsx (764,440 bytes) came over FTP after HTTPS refused;
+  pride_fetch now retries HTTPS then FTP and keeps a file only on a size match.
+* DataDescription.xlsx is an index of file names per figure (as images): MS110 sits under
+  "Tests of glycan SPE recovery"; MS113 (the run used so far) under "Fig. 5F, S5, S6: Column
+  temperature in labeled glycan HILIC separations". No sample, label or gradient is given for MS110.
+* ThermoRawFileParser: "Empty RAW file, no output will be produced". thermo_channels: both MS110
+  files have one MS device with 0 spectra (scans 1-0), a Vanquish pump pressure channel and a
+  Dionex FLD-3400RS Emission_1 trace (27,001 points, 0-45 min). SPE recovery was measured by FLD
+  only, so MS110 cannot test whether skipping SPE explains the MS113 ppm-band excess.
+* convert_raw.sbatch now continues past a failed file and reports it.
