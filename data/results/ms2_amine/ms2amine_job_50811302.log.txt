@@ -1,0 +1,11 @@
+job 50811302 on c4-18, Fri Dec  4 20:25:13 EST 2026; commit d0b4c80
+-rw-r--r-- 1 ooa97459 rsplab 53M Nov 27 20:35 /home/ooa97459/glyverity_data/raw/GPST000705/23_C014_IgG_CTR.mzML
+-rw-r--r-- 1 ooa97459 rsplab 53M Nov 27 20:36 /home/ooa97459/glyverity_data/raw/GPST000705/12_P163_IgG_Ring14.mzML
+   88 /home/ooa97459/glyverity_data/results/ms2_amine/12_P163_IgG_Ring14_parents.txt
+  105 /home/ooa97459/glyverity_data/results/ms2_amine/12_P163_IgG_Ring14_plus45.txt
+   15 /home/ooa97459/glyverity_data/results/ms2_amine/12_P163_IgG_Ring14_plus73.txt
+  135 /home/ooa97459/glyverity_data/results/ms2_amine/23_C014_IgG_CTR_parents.txt
+   83 /home/ooa97459/glyverity_data/results/ms2_amine/23_C014_IgG_CTR_plus45.txt
+   15 /home/ooa97459/glyverity_data/results/ms2_amine/23_C014_IgG_CTR_plus73.txt
+  441 total
+finished Fri Dec  4 20:25:24 EST 2026
