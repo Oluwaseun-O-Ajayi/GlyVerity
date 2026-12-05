@@ -1477,3 +1477,26 @@
 * Expected on the real IgG runs (from the band lists, not yet run): +126.09 on 4 calibrated
   pairs per run, all within 0.05 min. Next: the seven runs with --offset-rounds 2 against the
   report-mode baseline (confident species, FLD TV, 30-50 ppm ratio) before changing the default.
+
+## 2026-12-04 (23): --offset-rounds 2 on the seven runs (jobs 50814493-99, commit 72d482b)
+
+* Round 2 learned nothing in fetuin 2-AB, IFN-b 2-AB, ProA a, ProA b and PXD078897; their results
+  are unchanged (all six FLD tables byte-identical to the report-mode tables).
+* IgG Ring14: round 2 learned +190.0360 (6 parents), +126.0922 (5), +188.0832 (4). 30-50 ppm
+  ratio 2.34 -> 2.32 (target 14 -> 10, decoy 6.0 -> 4.3); without systematic families 1.54 ->
+  1.07. Confident species 33 (unchanged); FLD unchanged.
+* IgG ctr: round 2 learned 11 offsets at k = 3: +126.0926 (6), +143.0322 (4), +57.0205,
+  +100.9427, +125.0758, +133.1067, +144.9795, +188.0826, +212.9713, +226.0184, +234.0496 (3
+  each). 30-50 ppm ratio 1.62 -> 0.99 (target 15 -> 6, decoy 9.2 -> 6.1); 15-30 2.20 -> 2.42.
+  Species 413 -> 375. Confident species 33 -> 27 (q <= 0.01: 15 -> 5); FLD unchanged (26 glycans
+  in 23 peaks, TV diff -0.001).
+* Problem seen: two of the ctr offsets are composites learned from ion forms acting as parents.
+  +125.0758 and +133.1067 have parents 1874.6631, 2036.7192, 2198.7739, which are G0F, G1F and
+  G2F + 100.94 (the learned +100.9427 ion), and 100.9427 + 125.0758 = 226.0185 (learned
+  +226.0184), 100.9427 + 133.1067 = 234.0494 (learned +234.0496). Round 2 excludes known and
+  earlier learned offsets but not sums of offsets learned in the same round.
+* Not explained: the drop in ctr confident species (33 -> 27, q <= 0.01 15 -> 5).
+* Side note: the figure script gave shuffle p 0.1258 for IFN-b 2-AB, the census log gives 0.1228
+  from a byte-identical table (other runs agree). Likely rounding in the TSV; not checked.
+* Decision: default stays --offset-rounds 1 until the composite offsets and the ctr q drop are
+  understood.
