@@ -1,0 +1,24 @@
+
+/home/ooa97459/glyverity_data/results/fld_set_rounds2/igg_rfms_ctr/census/census_features.tsv: 6 species at 30-50 ppm; 5 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2928.1576  +45.9   29.991     1964769  H,learned:+   +45.0576  2883.1000@29.99  [unassigned] 
+   1909.6444  -46.1   16.457      363044  H            +135.9234  1773.7210@16.46  [unassigned] 
+   1876.8018  +42.4   16.493      336120  H            +103.0808  1773.7210@16.46  [unassigned] 
+   2200.7564  -32.8   16.417      255494  H            +427.0354  1773.7210@16.46  [unassigned] 
+   2076.8276  +47.1   26.574      164794  H            -312.0998  2388.9274@26.57  [unassigned] 
+   2238.8816  +44.1   28.421       94631  H                    -  -  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none
+
+/home/ooa97459/glyverity_data/results/fld_set_rounds2/igg_rfms_ring14/census/census_features.tsv: 10 species at 30-50 ppm; 10 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2928.1586  +47.1   30.189     1417341  H,learned:+   +45.0578  2883.1008@30.19  [unassigned] 
+   2037.8512  +48.1   19.445      556919  H            +102.0784  1935.7728@19.52  [unassigned] 
+   2491.0022  +40.1   26.712      513513  H            +102.0776  2388.9246@26.75  [unassigned] 
+   1876.8040  +44.5   16.612      242343  H             +46.0616  1830.7424@16.61  [unassigned] 
+   2199.9054  +45.1   22.249      184479  H             +45.0572  2154.8482@22.29  [unassigned] 
+   1909.6424  -46.3   16.430      177903  H            +135.9206  1773.7218@16.43  [unassigned] 
+   2076.8266  +47.5   26.789      174388  H            -312.0980  2388.9246@26.75  [unassigned] 
+   2200.7550  -32.6   16.430      161540  H            +427.0332  1773.7218@16.43  [unassigned] 
+   2265.9540  +39.5   20.401      127209  H            +127.0986  2138.8554@20.36  [unassigned] 
+   2071.6958  -42.5   19.518      125919  H            +135.9230  1935.7728@19.52  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): +45.06 Da x2, +102.08 Da x2, +135.92 Da x2

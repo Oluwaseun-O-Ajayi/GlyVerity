@@ -59,7 +59,33 @@ def test_ladder_of_non_glycan_parents_is_not_learned():
     t = np.r_[rt, lad_t]
     w = np.r_[inten, lad_w]
     ok = np.r_[glycan, np.zeros(len(lad_m), bool)]
-    found_all, _ = discover_offsets(m, t, w, known=[])
-    assert any(abs(o.delta - 44.0262) < 0.003 for o in found_all)
+    # the ladder step is the strongest candidate when any species may be a parent (its rungs
+    # are ions of ions, so the composite rule then also keeps it from being learned)
+    _, info_all = discover_offsets(m, t, w, known=[])
+    assert abs(info_all["top"][0][0] - 44.0262) < 0.003
     found_glycan, _ = discover_offsets(m, t, w, known=[], parent_ok=ok)
     assert found_glycan == []
+
+
+def test_composite_offset_on_ion_parents_is_not_learned():
+    """An ion of an ion (parents are themselves ions at another learned offset) is dropped,
+    the direct offsets from the glycans are kept."""
+    rng = np.random.default_rng(3)
+    mass, rt, inten = _background(rng)
+    parents = rng.choice(len(mass), 8, replace=False)
+    a = 100.9427  # first ion form, 10% of the glycan
+    b = 125.0758  # second ion form, formed on the first ion (sum 226.0185), 1% of the glycan
+    m2 = np.r_[mass[parents] + a, mass[parents] + a + b]
+    t2 = np.r_[rt[parents], rt[parents]]
+    w2 = np.r_[inten[parents] * 0.1, inten[parents] * 0.01]
+    found, _ = discover_offsets(np.r_[mass, m2], np.r_[rt, t2], np.r_[inten, w2], known=[])
+    deltas = sorted(round(o.delta, 2) for o in found)
+    assert 100.94 in deltas and 226.02 in deltas
+    assert 125.08 not in deltas
+
+
+def test_residue_swap_is_a_known_offset():
+    from glyverity.census import known_offsets
+    kn = np.array(known_offsets())
+    for d in (57.0215, -57.0215, 15.9949, 41.0265, 129.0426):  # HexNAc-dHex, Hex-dHex, ...
+        assert np.min(np.abs(kn - d)) < 1e-3

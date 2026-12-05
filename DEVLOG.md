@@ -1500,3 +1500,27 @@
   from a byte-identical table (other runs agree). Likely rounding in the TSV; not checked.
 * Decision: default stays --offset-rounds 1 until the composite offsets and the ctr q drop are
   understood.
+
+## 2026-12-04 (24): the ctr confident-species drop, and two fixes to discovery
+
+* compare_confident.py (report vs rounds2, IgG ctr): all 6 species confident only in report mode
+  became learned ion forms in round 2; none was lost otherwise (the reverse list is empty).
+  - 4 via +57.0205: 1830.7434 Hex3HexNAc5, 1992.7970 Hex4HexNAc5, 2445.9478 Hex5HexNAc5NeuAc1,
+    2737.0422 Hex5HexNAc5NeuAc2 (RFMS). +57.0215 is HexNAc minus dHex (1.0 mDa from the learned
+    value): these are biosynthetic neighbours of FA2, FA2G1, FA2G2S1 and FA2G2S2, read as ion
+    forms. known_offsets excluded one and two residues but not one residue in place of another,
+    contrary to discover.py's stated intent.
+  - 2 via +100.9427: 2198.7738 and 2036.7192, read before as free-end Hex7HexNAc3dHex1NeuAc1 and
+    Hex6HexNAc3dHex1NeuAc1 with Na isobar flags, co-eluting with G2F and G1F to 0.000 min. Ion
+    forms by this evidence; not identified.
+* Band after round 2 (ctr): 6 species, no recurring difference; Ring14: 10, recurring +45.06,
+  +102.08, +135.92 (x2 each).
+* Fix 1: known_offsets adds residue swaps (|a - b| for the five residues, both signs:
+  15.9949, 41.0265, 57.0215, 88.0160, 104.0110, 129.0426, 145.0375, 161.0324). Test added.
+* Fix 2 (composite offsets, entry 23): an accepted offset loses the parents that are children at
+  another accepted offset (ions of ions), repeated until stable; offsets left below the
+  threshold are dropped. Synthetic test: ions at +100.94 and on them +125.08 give +100.94 and
+  +226.02, not +125.08. Effect on the polymer-ladder control: its step is no longer learned even
+  without the glycan restriction (rungs are ions of ions); the test now checks it is the top
+  candidate. 131 pass; synthetic end-to-end output unchanged except timing lines.
+* Both fixes also apply to round 1, so all seven runs need rerunning (default and --offset-rounds 2).

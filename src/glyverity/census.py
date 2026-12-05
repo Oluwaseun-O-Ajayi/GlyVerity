@@ -267,6 +267,9 @@ def known_offsets(carriers: Sequence[str] = DEFAULT_EXCHANGE, max_adducts: int =
         out += [-m + n * ISOTOPE_SPACING for n in range(3)]
     res = list(ch.RESIDUE_MASS.values())
     out += res + [a + b for i, a in enumerate(res) for b in res[i:]]
+    # one residue in place of another (e.g. HexNAc for dHex, +57.0215): biosynthetic neighbours
+    # that can co-elute are different glycans, not ion forms of one
+    out += [abs(a - b) for i, a in enumerate(res) for b in res[i + 1:]]
     # both signs: the weaker ion of a pair can be the protonated one (a strong Na adduct gives
     # -21.98 Da), and a residue difference can go either way
     return sorted(set(out) | {-x for x in out})

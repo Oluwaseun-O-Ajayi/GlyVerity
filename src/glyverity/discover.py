@@ -29,12 +29,13 @@ class Offset:
 
 
 def _pairs(mass: np.ndarray, rt: np.ndarray, inten: np.ndarray, rt_tol: float, shift: float,
-           lo: float, hi: float, parent_ok: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+           lo: float, hi: float, parent_ok: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(delta, parent index) for species pairs within ``rt_tol`` after shifting the partner's
-    time by ``shift``; the stronger of the two is the parent, delta = weaker minus stronger."""
+    time by ``shift``; the stronger of the two is the parent, delta = weaker minus stronger.
+    Also returns the child (weaker) index of each pair."""
     order = np.argsort(rt)
     rts = rt[order]
-    deltas, parents = [], []
+    deltas, parents, children = [], [], []
     for i in range(len(mass)):
         a = np.searchsorted(rts, rt[i] + shift - rt_tol, side="left")
         b = np.searchsorted(rts, rt[i] + shift + rt_tol, side="right")
@@ -51,21 +52,25 @@ def _pairs(mass: np.ndarray, rt: np.ndarray, inten: np.ndarray, rt_tol: float, s
             if lo <= abs(d) <= hi:
                 deltas.append(d)
                 parents.append(p)
-    return np.asarray(deltas), np.asarray(parents, int)
+                children.append(c)
+    return np.asarray(deltas), np.asarray(parents, int), np.asarray(children, int)
 
 
-def _clusters(deltas: np.ndarray, parents: np.ndarray, tol: float) -> list[tuple[float, set]]:
+def _clusters(deltas: np.ndarray, parents: np.ndarray, tol: float,
+              children: np.ndarray | None = None) -> list[tuple[float, set, set]]:
     """Group sorted deltas into windows no wider than 2 * ``tol`` Da (greedy from the lowest);
-    returns (median delta, set of parents) per window. A pair seen from both partners counts
-    once, because parents are kept as a set."""
+    returns (median delta, set of parents, set of children) per window. A pair seen from both
+    partners counts once, because parents are kept as a set."""
     if deltas.size == 0:
         return []
     o = np.argsort(deltas)
     d, p = deltas[o], parents[o]
+    c = children[o] if children is not None else np.full(d.size, -1)
     out, start = [], 0
     for k in range(1, d.size + 1):
         if k == d.size or d[k] - d[start] > 2 * tol:
-            out.append((float(np.median(d[start:k])), set(p[start:k].tolist())))
+            out.append((float(np.median(d[start:k])), set(p[start:k].tolist()),
+                        set(c[start:k].tolist())))
             start = k
     return out
 
@@ -93,18 +98,18 @@ def discover_offsets(mass: Sequence[float], rt: Sequence[float], inten: Sequence
     ok = np.ones(m.size, bool) if parent_ok is None else np.asarray(parent_ok, bool)
 
     def offsets(shift: float) -> list[tuple[float, set]]:
-        d, p = _pairs(m, t, w, rt_tol, shift, lo, hi, ok)
+        d, p, c = _pairs(m, t, w, rt_tol, shift, lo, hi, ok)
         if kn.size and d.size:
             i = np.clip(np.searchsorted(kn, d), 1, kn.size - 1) if kn.size > 1 else np.zeros(d.size, int)
             near = np.minimum(np.abs(d - kn[np.maximum(i - 1, 0)]), np.abs(d - kn[i]))
             keep = near > tol
-            d, p = d[keep], p[keep]
-        return _clusters(d, p, tol)
+            d, p, c = d[keep], p[keep], c[keep]
+        return _clusters(d, p, tol, c)
 
     target = offsets(0.0)
     decoys = [offsets(s) for s in shifts]
-    t_counts = np.array([len(ps) for _, ps in target])
-    d_counts = [np.array([len(ps) for _, ps in dc]) for dc in decoys]
+    t_counts = np.array([len(ps) for _, ps, _ in target])
+    d_counts = [np.array([len(ps) for _, ps, _ in dc]) for dc in decoys]
     max_k = int(t_counts.max()) if t_counts.size else 0
     threshold, share_at = None, {}
     for k in range(min_parents, max_k + 1):
@@ -115,10 +120,21 @@ def discover_offsets(mass: Sequence[float], rt: Sequence[float], inten: Sequence
             threshold = k
     accepted = []
     if threshold is not None:
-        for delta, ps in target:
-            if len(ps) >= threshold:
-                top = sorted(ps, key=lambda i: -w[i])[:5]
-                accepted.append(Offset(delta, len(ps), [(float(m[i]), float(t[i])) for i in top]))
+        kept = [(delta, set(ps), cs) for delta, ps, cs in target if len(ps) >= threshold]
+        # an offset whose parents are themselves ions at another accepted offset (a composite,
+        # e.g. an ion of an ion) loses those parents; drop offsets left below the threshold and
+        # repeat until stable
+        while True:
+            child_of_other = [set().union(*(cs for j, (_, _, cs) in enumerate(kept) if j != i))
+                              for i in range(len(kept))]
+            nxt = [(delta, ps - child_of_other[i], cs) for i, (delta, ps, cs) in enumerate(kept)]
+            nxt = [x for x in nxt if len(x[1]) >= threshold]
+            if len(nxt) == len(kept) and all(len(a[1]) == len(b[1]) for a, b in zip(nxt, kept)):
+                break
+            kept = nxt
+        for delta, ps, _ in kept:
+            top = sorted(ps, key=lambda i: -w[i])[:5]
+            accepted.append(Offset(delta, len(ps), [(float(m[i]), float(t[i])) for i in top]))
     accepted.sort(key=lambda o: -o.n_parents)
-    top = sorted(((delta, len(ps)) for delta, ps in target), key=lambda x: -x[1])[:15]
+    top = sorted(((delta, len(ps)) for delta, ps, _ in target), key=lambda x: -x[1])[:15]
     return accepted, {"threshold": threshold, "counts": share_at, "top": top}
