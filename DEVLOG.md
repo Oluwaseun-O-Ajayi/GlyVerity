@@ -1323,7 +1323,7 @@
   - Known relations in reverse sign: -21.9807 (Na; IFN-b 2-AB), -45.0580 (Ring14), because
     known_offsets held one sign only.
   - Artefact: -0.5011 Da on 8 PXD078897 parents (half a 13C step; charge or isotope pick).
-  - Ring14: 75 offsets accepted at k >= 3 (target 104, decoy 1.0); species 310 -> 82, confident
+  - Ring14: 104 offsets accepted at k >= 3 (target 104, decoy 1.0); species 310 -> 82, confident
     29 -> 13, 30-50 ratio 3.47. IgG ctr: threshold k >= 16, 14 offsets, species 479 -> 299,
     confident 16 -> 33, 30-50 ratio 1.51, TV diff -0.025 (-0.060, +0.011).
   - 2-AB and ProA FLD results essentially unchanged (+0.037; +0.064; +0.065; +0.054).
