@@ -97,6 +97,11 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--offset-rounds", type=int, default=1,
+                    help="rounds of offset discovery: round 1 runs on the first grouping; each "
+                         "further round runs on the decoy-calibrated grouping (where chance "
+                         "adduct-mixture readings are released) and, if it learns new offsets, "
+                         "repeats the calibration (default 1)")
     ap.add_argument("--offset-diag", action="store_true",
                     help="diagnostic: also run offset discovery on charge-state species only "
                          "(no pass-2 absorption) and show, for each candidate found only there, "
@@ -221,7 +226,13 @@ def main(argv=None) -> int:
     print(f"adduct carriers: H+ plus {', '.join(args.carriers)}")
     total = sum(f.intensity for f in feats)
     shifts = [float(x) for x in args.decoy_shifts.split(",") if x.strip()]
-    if shifts:
+
+    def calibrate(learned):
+        """Decoy-calibrate the relation families with the given learned offsets; returns the
+        calibrated species and the cutoffs."""
+        rec = []
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers,
+                                extra_relations=learned, record=rec)
         tgt = absorption_stats(species)
         # one decoy family at a time, the other families real (same candidate pool as target)
         drecs = [[] for _ in shifts]
@@ -269,6 +280,36 @@ def main(argv=None) -> int:
         print(f"after family tolerances: {len(species)} species; {nt} absorptions "
               f"({100 * tgt['intensity'] / total:.1f}% of intensity), decoy sum over families "
               f"{nd_fam:.1f} -> estimated chance share {nd_fam / max(nt, 1):.1%}")
+        return species, cut
+
+    def discover_on(species, known):
+        lib = np.sort([m for m, _, _ in target_table(comps, groups)])
+        m0 = np.array([s.neutral_mass for s in species])
+        ii = np.clip(np.searchsorted(lib, m0), 1, lib.size - 1)
+        ok = np.minimum(np.abs(m0 - lib[ii - 1]), np.abs(m0 - lib[ii])) <= m0 * args.ppm * 1e-6
+        found, info = discover_offsets(m0, [s.rt for s in species], [s.intensity for s in species],
+                                       known, parent_ok=ok)
+        return found, info, int(ok.sum())
+
+    if shifts:
+        species, cut = calibrate(learned)
+        for rnd in range(2, max(args.offset_rounds, 1) + 1):
+            if args.offsets == "off":
+                break
+            known = sorted(set(known_offsets(args.carriers)) | {d for _, d in learned}
+                           | {-d for _, d in learned})
+            new, info_r, n_par = discover_on(species, known)
+            print(f"offset discovery round {rnd} on the calibrated grouping ({len(species)} species, "
+                  f"{n_par} parents): threshold k = {info_r['threshold']}; candidates: "
+                  + ", ".join(f"{d:+.4f} ({n})" for d, n in info_r["top"][:10]))
+            for o in new:
+                ex = "; ".join(f"{m:.4f}@{t:.2f}" for m, t in o.examples)
+                print(f"  learned offset {o.delta:+.4f} Da on {o.n_parents} parents (e.g. {ex})")
+            if not new:
+                print("  no new offset; calibration kept")
+                break
+            learned = learned + [(f"{o.delta:+.3f}", o.delta) for o in new]
+            species, cut = calibrate(learned)
 
     stage("grouping done; assigning compositions")
     asg = assign_species(species, comps, groups, ppm=args.ppm)

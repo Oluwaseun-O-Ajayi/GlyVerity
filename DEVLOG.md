@@ -1454,3 +1454,26 @@
   discovery on charge-state species only (all pass-2 cutoffs 0) and, for candidates found only
   there, prints how the first grouping had read the ion. Smoke-tested on synthetic data; test
   added for zero cutoffs (129 pass). Job: scripts/slurm/offset_diag.sbatch (output offset_diag2).
+
+## 2026-12-04 (22): +126.09 hidden by a chance adduct-mixture reading (job 50812186)
+
+* --offset-diag (discovery on charge-state species only) finds +126.09 on 6 parents (ctr) and 5
+  (Ring14). In the first grouping, every one of these ions had been absorbed as '2Na+2NH4 M+3'
+  of the glycan's +C2H7N ion (e.g. 1899.8134 into 1818.7797 = G0F + 45.058; ctr and Ring14
+  alike). Arithmetic: 2 x 21.98194 + 2 x 17.02655 + 3 x 1.00335 = 81.0270 Da against an observed
+  81.0337 (6.7 mDa, 3.5 ppm at 1900 Da), inside the 10 ppm first-pass tolerance. The
+  adduct_multi family has a 17-24% chance share in these runs, and its calibrated cutoff (0.000
+  and 0.034) later releases these ions, which is how they reach the 30-50 ppm band as separate
+  species. Hypothesis of (21) confirmed.
+* Charge-state-only discovery is not the fix: it also returns differences between two ion forms
+  of one glycan (e.g. Ring14 +51.1085 and synthetic +51.1072 = +73.0891 - 21.9819, +88.1401 =
+  +126.09 - 37.95 K), because nothing is grouped there.
+* Change (option, default unchanged): --offset-rounds N. Round 1 as before; each later round runs
+  discovery on the decoy-calibrated grouping (known offsets and already learned offsets excluded,
+  both signs) and, if it learns new offsets, repeats the calibration. The calibration block is
+  now a function; with --offset-rounds 1 the synthetic end-to-end run gives byte-identical stdout
+  and census_features.tsv to the previous code. Synthetic run with 3 rounds: round 2 found no new
+  offset (there the +126 ions stay absorbed, as adduct_multi keeps a nonzero cutoff), no error.
+* Expected on the real IgG runs (from the band lists, not yet run): +126.09 on 4 calibrated
+  pairs per run, all within 0.05 min. Next: the seven runs with --offset-rounds 2 against the
+  report-mode baseline (confident species, FLD TV, 30-50 ppm ratio) before changing the default.
