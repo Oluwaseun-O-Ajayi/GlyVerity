@@ -107,12 +107,18 @@ series, if a fuller search confirms it is unreported.
 
 Read in full (publisher text via fetch, or package manual):
 * GlobalStd / paired mass distance (PMD): Yu M, Olkowicz M, Pawliszyn J. Anal. Chim. Acta 2019,
-  doi:10.1016/j.aca.2018.10.062 (not read in full; read the R package `pmd` manual). Finds
-  frequent mass differences within retention-time clusters in LC-MS data, including ones not
-  on a known list. The manual describes a frequency cutoff (default: a PMD present in 20% of RT
-  clusters, `ng`) and no decoy, permutation or FDR option. Follow-up: Yu M, Petrick L. Commun.
-  Chem. 2020, doi:10.1038/s42004-020-00403-z (correction published, doi:10.1038/s42004-021-00479-1;
-  not read in full).
+  doi:10.1016/j.aca.2018.10.062. Read in full (accepted manuscript, UWSpace). Method: RT
+  hierarchical clustering (cutoff 10 s), then paired mass distances within each RT group; a PMD
+  is kept if it appears in at least a set number of RT groups (10 in the paper; a user parameter).
+  No decoy, permutation or error rate. Reported unknown PMDs include 45.06 Da (C2H7N) and
+  66.01 Da, in fish in vivo SPME extracts (PFP column, 0.1% formic acid, Waters Xevo G2-S QTof);
+  median intensity correlation of kept pairs 0.88. Validation by PCA and an F test among
+  replicates, not against an independent quantity. Cites Mahieu and Patti 2017 for revealing
+  unknown adducts by frequent-relationship analysis.
+* Mahieu NG, Patti GJ. Anal. Chem. 2017, doi:10.1021/acs.analchem.7b02380 (not read in full).
+  Earlier data-driven discovery of unknown adducts/background PMDs (e.g. 23.0760 Da, per Yu 2019).
+* Follow-up: Yu M, Petrick L. Commun. Chem. 2020, doi:10.1038/s42004-020-00403-z (correction
+  published, doi:10.1038/s42004-021-00479-1; not read in full).
 * PeakDecoder: Bilbao A et al. Nat. Commun. 2023, doi:10.1038/s41467-023-37031-9. Decoys swap
   40-60% of fragment m/z values between targets at least 3 min apart; precursor, RT and CCS
   are kept. No RT-shifted decoys; no offset discovery.
@@ -128,14 +134,19 @@ Abstract only (not read in full; not relied on):
 
 Consequence for novelty (replaces the 2026-12-04 list above where they differ):
 * Data-driven discovery of unexpected mass offsets among co-eluting LC-MS ions is NOT novel
-  (GlobalStd 2018/2019; mzAdan 2020). Do not claim it.
+  (Mahieu and Patti 2017; GlobalStd 2019; mzAdan 2020). Do not claim it.
 * Still not found: an error rate for each discovered offset from a time-shift (co-elution)
-  null. GlobalStd uses a fixed frequency cutoff; PeakDecoder shifts fragment m/z, not time.
-  Claim only this, and cite GlobalStd as the closest precedent.
-* Still not found: amine ions (+C2H7N 45.058, +C4H11N 73.089) of RFMS- or ProA-labelled
-  glycans. Hypothesis, not tested: both labels carry a 2-(diethylamino)ethyl group, and
-  +45.05 was learned in RFMS IgG and in both ProA runs. Test before any claim: MS2 of the
-  +73.089 and +45.058 ions (neutral loss of the added amine back to the protonated glycan) and
-  the mobile-phase composition of GPST000705 and PXD077477.
+  null. GlobalStd uses a fixed count of RT groups; PeakDecoder shifts fragment m/z, not time.
+  Claim only this, and cite Mahieu and Patti and GlobalStd as the closest precedents.
+* +C2H7N (45.058): NOT a candidate novel RFMS finding. GlobalStd reported the same PMD (45.06,
+  C2H7N) as an unknown adduct in fish extracts with no glycan label. In our runs it was learned
+  only in GPST000705 (IgG ctr 20 parents; Ring14), not in the other RFMS lab (PXD078897). ProA
+  learned +45.0547/+45.0544, 3 mDa from C2H7N, so possibly a different species. Treat +C2H7N as
+  a system or lab background adduct unless shown otherwise.
+* +C4H11N (73.089, the only CHNO formula within 1.5 mDa): no report found. Seen only in
+  GPST000705 (4 and 7 parents). Hypothesis, not tested: diethylamine, matching the
+  2-(diethylamino)ethyl group of RFMS. Test before any claim: MS2 of the adduct ion (neutral loss
+  of 73.089 to the protonated glycan) and the GPST000705 mobile phase. One lab only, so at most a
+  case report.
 * Still not found: an FLD test showing that discovered ion forms should be reported, not
   summed.

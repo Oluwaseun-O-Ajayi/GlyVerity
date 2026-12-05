@@ -1390,3 +1390,7 @@
   discovery is not new as such; the time-shift null with a per-offset error rate is the claim.
 * No report found of +C2H7N or +C4H11N ions of RFMS or ProA glycans. Hypothesis and test written
   in docs/phase1/prior_art.md.
+* GlobalStd paper read in full (accepted manuscript). It already reports PMD 45.06 (C2H7N) as an
+  unknown adduct in unlabeled fish extracts, so +C2H7N is dropped as an RFMS finding. Earlier
+  line in prior_art.md linking it to ProA corrected: ProA offsets are 3 mDa off C2H7N (see
+  2026-12-04 (15)). +C4H11N remains unreported, one lab only.
