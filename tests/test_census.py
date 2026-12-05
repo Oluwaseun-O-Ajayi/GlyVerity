@@ -352,3 +352,14 @@ def test_learned_relation_absorbs_and_has_its_own_family():
     k = known_offsets()
     assert min(abs(x - 37.9559) for x in k) < 1e-3  # K exchange is known
     assert min(abs(x - 83.9529) for x in k) > 0.01  # the learned offset is not
+
+
+def test_learned_ions_grouped_but_not_in_quantity():
+    m = ch.glycan_neutral_mass({"Hex": 3, "HexNAc": 4, "dHex": 1}, "RFMS")
+    feats = [_f(0, m, 2, 16.43, 9.0e7), _f(1, m + 83.9529, 2, 16.43, 1.0e6),
+             _f(2, m, 2, 16.43, 2.0e6, {"H+": 1, "K+": 1})]
+    sp = group_species(feats, extra_relations=[("+83.953", 83.9529)])
+    assert len(sp) == 1
+    s = sp[0]
+    assert s.intensity == pytest.approx(9.3e7)
+    assert s.quant_intensity == pytest.approx(9.2e7)  # K adduct counted, learned ion not

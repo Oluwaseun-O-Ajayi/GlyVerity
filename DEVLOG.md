@@ -1353,3 +1353,12 @@
   them into their parents makes quantity worse, as with C2H8N before, so their formation is not
   proportional to glycan amount. Proposed: learned offsets reported (annotation and share of
   signal), not absorbed, by default.
+
+## 2026-12-04 (16): offsets reported, not counted in quantity (--offsets, default report)
+
+* census_run --offsets {report, absorb, off}; default report. Discovery runs on every census;
+  learned ions are grouped with their glycan (decoy-calibrated "learned" family, feature class
+  "learned ion form") but Species.quant_intensity leaves them out, so the FLD comparison and
+  quantities use the glycan's other ions only. 'absorb' restores counting; 'off' skips.
+* Test: a glycan with a K adduct and a learned +83.953 ion: one species, intensity 9.3e7,
+  quantity 9.2e7. 127 tests pass.

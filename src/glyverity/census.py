@@ -47,6 +47,12 @@ class Species:
         return float(sum(f.intensity for f, _ in self.members))
 
     @property
+    def quant_intensity(self) -> float:
+        """Intensity for quantity: all member ions except learned ion forms, whose yield is not
+        proportional to the molecule's amount (see glyverity.discover)."""
+        return float(sum(f.intensity for f, form in self.members if "learned:" not in form))
+
+    @property
     def protonated_intensity(self) -> float:
         return float(sum(f.intensity for f, form in self.members if form == "H"))
 
@@ -438,7 +444,8 @@ def reclassify_oxonium(assignments: Sequence[Assignment], classes: dict[int, str
 
 
 CLASSES = ("labelled glycan", "other end group", "side-product series", "in-source fragment",
-           "adduct/isotope", "adduct ion of a species", "dimer ion", "ambiguous", "unassigned")
+           "adduct/isotope", "adduct ion of a species", "learned ion form", "dimer ion", "ambiguous",
+           "unassigned")
 ADDUCT_ION = "adduct ion of a species"  # adduct, salt or isotope-error ion of a stronger species
 
 
@@ -496,6 +503,8 @@ def classify(assignments: Sequence[Assignment], label: str) -> dict[int, str]:
                 out[f.feature_id] = "in-source fragment"
             elif form.startswith("dimer:"):
                 out[f.feature_id] = "dimer ion"
+            elif "learned:" in form:
+                out[f.feature_id] = "learned ion form"
             else:
                 out[f.feature_id] = ADDUCT_ION
     return out

@@ -97,9 +97,11 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
-    ap.add_argument("--learn-offsets", action="store_true",
-                    help="discover recurring offsets between co-eluting species (time-shift "
-                         "decoys) and add them as a decoy-calibrated relation family")
+    ap.add_argument("--offsets", choices=("report", "absorb", "off"), default="report",
+                    help="offsets recurring between co-eluting glycans, found with time-shift "
+                         "decoys: 'report' groups their ions with the glycan (decoy-calibrated "
+                         "family) but leaves them out of its quantity (default); 'absorb' also "
+                         "counts them in quantity; 'off' skips discovery")
     ap.add_argument("--merge-adducts", action="store_true",
                     help="one decoy-calibrated adduct family (single cations and mixtures), as "
                          "before 2026-12-04; default splits them")
@@ -154,7 +156,7 @@ def main(argv=None) -> int:
     rec: list = []
     learned: list[tuple[str, float]] = []
     species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
-    if args.learn_offsets:
+    if args.offsets != "off":
         # parents must match a glycan composition within args.ppm (before recalibration), so
         # ladders of background ions are not learned as glycan ion forms
         lib = np.sort([m for m, _, _ in target_table(comps, groups)])
@@ -452,8 +454,12 @@ def validate_fld(asg, species, sp_cls, q_of, trace, args, dec_species=()) -> Non
         for dsp in dec_species:  # intensity of the decoy-grouped species holding the same ion
             hold = next((x for x in dsp if any(f.feature_id == anchor.feature_id
                                                 for f, _ in x.members)), None)
-            dec.append(hold.intensity if hold is not None else anchor.intensity)
-        rows.append((s, live[0], sum(prot), max(prot), s.intensity,
+            if hold is None:
+                dec.append(anchor.intensity)
+            else:
+                dec.append(hold.intensity if args.offsets == "absorb" else hold.quant_intensity)
+        quant = s.intensity if args.offsets == "absorb" else s.quant_intensity
+        rows.append((s, live[0], sum(prot), max(prot), quant,
                      float(np.mean(dec)) if dec else float("nan")))
     if len(rows) < 3:
         print("\nFLD validation: fewer than 3 confident labelled glycans, skipped")
