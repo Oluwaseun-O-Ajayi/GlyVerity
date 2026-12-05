@@ -1,0 +1,61 @@
+"""Acquisition summary of mzML runs: time range, scan counts, m/z range and the MS1 TIC per minute.
+
+Used to choose a census retention-time window (void and wash excluded) before a run is
+processed, and to check that two runs meant to be compared were acquired the same way.
+
+Usage: python scripts/run_summary.py run1.mzML [run2.mzML ...] [--bin 1.0]
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+
+import numpy as np
+
+
+def summarize(path: str, bin_min: float) -> None:
+    import pyopenms as oms
+
+    exp = oms.MSExperiment()
+    oms.MzMLFile().load(path, exp)
+    levels: Counter = Counter()
+    rt1, tic1, lo, hi = [], [], np.inf, -np.inf
+    for s in exp:
+        levels[s.getMSLevel()] += 1
+        if s.getMSLevel() != 1:
+            continue
+        mz, it = s.get_peaks()
+        rt1.append(s.getRT() / 60.0)
+        tic1.append(float(it.sum()) if len(it) else 0.0)
+        if len(mz):
+            lo, hi = min(lo, float(mz.min())), max(hi, float(mz.max()))
+    rt1, tic1 = np.asarray(rt1), np.asarray(tic1)
+    print(f"== {path}")
+    print("scans by MS level: " + ", ".join(f"MS{k} {v}" for k, v in sorted(levels.items())))
+    if not len(rt1):
+        print("no MS1 scans")
+        return
+    print(f"MS1 time {rt1.min():.2f} to {rt1.max():.2f} min; m/z {lo:.1f} to {hi:.1f}; "
+          f"median MS1 spacing {np.median(np.diff(rt1)) * 60:.2f} s")
+    edges = np.arange(np.floor(rt1.min()), rt1.max() + bin_min, bin_min)
+    idx = np.digitize(rt1, edges) - 1
+    total = tic1.sum()
+    print(f"MS1 TIC per {bin_min:g} min (share of run total):")
+    for i in range(len(edges) - 1):
+        share = tic1[idx == i].sum() / total if total else 0.0
+        print(f"  {edges[i]:6.1f}  {share * 100:5.1f}%  {'#' * int(round(share * 200))}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("mzml", nargs="+")
+    ap.add_argument("--bin", type=float, default=1.0, help="TIC bin width in minutes")
+    args = ap.parse_args()
+    for p in args.mzml:
+        summarize(p, args.bin)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
