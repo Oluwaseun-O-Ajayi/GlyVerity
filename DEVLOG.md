@@ -1524,3 +1524,15 @@
   without the glycan restriction (rungs are ions of ions); the test now checks it is the top
   candidate. 131 pass; synthetic end-to-end output unchanged except timing lines.
 * Both fixes also apply to round 1, so all seven runs need rerunning (default and --offset-rounds 2).
+
+## 2026-12-04 (25): fixes on the seven runs, default (fix1, jobs 50815442-48, commit cfa0afa)
+
+* All six FLD tables, default and --offset-rounds 2, are byte-identical to the report-mode tables.
+* Default (one round): every run gives the same learned offsets, confident species and 30-50 ppm
+  ratios as before the fixes (fetuin 56 / 0.88, IFN-b 2-AB 35 / 0.00, ProA a 69 / 1.26, ProA b
+  91 / 1.12, IgG ctr 33 / 1.62, Ring14 33 / 2.34, PXD078897 90 / 1.89). One change: in Ring14
+  the decoy count at k >= 3 fell from 0.3 to 0.0, so the threshold moved from k = 4 to k = 3;
+  the same six offsets were learned.
+* --offset-rounds 2 band lists (band3050_fix.txt): IgG ctr 7 band species, no recurring
+  difference (rounds2 before the fixes: 6); Ring14 8, recurring +45.06 and +102.08 (x2 each)
+  (before: 10). Logs of the fix2 jobs not yet received (upload limit 20 files).
