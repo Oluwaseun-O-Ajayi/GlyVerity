@@ -1571,3 +1571,23 @@
   unchanged.
 * scripts/slurm/collect.sh TAG [BASE]: logs, FLD tables, band lists and confident-species
   comparisons in one archive.
+
+## 2026-12-04 (28): --offset-rounds 2 after the residue-change exclusion (fix3, jobs 50816266-72, commit 8c2dbd2); default set to 2
+
+* FLD tables byte-identical in all six runs. 2-AB, ProA and PXD078897 unchanged against one round
+  (PXD078897 90 confident, 83 at q <= 0.01; +187.0845 no longer learned).
+* IgG ctr: round 2 learns the same 8 offsets as fix2. Confident 33 -> 31; q <= 0.01 15 -> 15;
+  30-50 ppm ratio 1.62 -> 1.13; without systematic families 1.58 -> 0.97. The 2 species lost are
+  2198.7738 and 2036.7192 (read before as free-end Hex7HexNAc3dHex1NeuAc1 / Hex6HexNAc3dHex1NeuAc1
+  with 2Na isobar flags), now +100.943 ion forms of G2F and G1F, co-eluting to 0.000 min.
+* IgG Ring14: round 2 learns +190.0360, +126.0922, +188.0832, +100.9434, +135.9206. Confident
+  33 -> 32; ratio 2.34 -> 1.92; without families 1.54 -> 1.25. Lost 3: the same +100.943 free-end
+  readings (2036.7168, 1874.6650, 2198.7704). Gained 2 at the q edge with large errors:
+  2007.7716 Hex7HexNAc4(C3H9N-RA) -3.73 ppm q 0.0425 and 2305.8812 Hex3HexNAc6NeuAc2(NH3-RA)
+  +4.52 ppm q 0.0496 (q 0.085 and 0.102 with one round), co-eluting with G0F and G2F. Their
+  q moved because the species set changed; they are not checked as real.
+* Decision: --offset-rounds default 2. Grounds: no change outside the IgG runs, FLD unchanged,
+  the IgG band excess largely explained (family-filtered 0.97 and 1.25), and every species it
+  removes is a free-end reading co-eluting exactly with a major glycan at a recurring offset.
+  Open: Ring14 still 1.92 before the family filter (+45.06 and +102.08 x2 in the band), and the
+  two edge species above.

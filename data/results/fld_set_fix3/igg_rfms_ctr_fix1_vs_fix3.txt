@@ -1,0 +1,4 @@
+confident species: A 33, B 31
+A only (strongest protonated feature; what B did with it):
+   2198.7738  22.606 min z=2      400898 ppm  -1.25 q 0.0314  Hex7HexNAc3dHex1NeuAc1(free)[isobar:2xNa | B: form learned:+100.943, class learned ion form, ppm 0.47, q 0.0177
+   2036.7192  19.595 min z=2      361208 ppm  -2.11 q 0.0361  Hex6HexNAc3dHex1NeuAc1(free)[isobar:2xNa | B: form learned:+100.943, class learned ion form, ppm 0.17, q 0.0094

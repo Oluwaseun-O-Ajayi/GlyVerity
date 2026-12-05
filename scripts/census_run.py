@@ -97,11 +97,11 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
-    ap.add_argument("--offset-rounds", type=int, default=1,
+    ap.add_argument("--offset-rounds", type=int, default=2,
                     help="rounds of offset discovery: round 1 runs on the first grouping; each "
                          "further round runs on the decoy-calibrated grouping (where chance "
                          "adduct-mixture readings are released) and, if it learns new offsets, "
-                         "repeats the calibration (default 1)")
+                         "repeats the calibration (default 2)")
     ap.add_argument("--offset-diag", action="store_true",
                     help="diagnostic: also run offset discovery on charge-state species only "
                          "(no pass-2 absorption) and show, for each candidate found only there, "

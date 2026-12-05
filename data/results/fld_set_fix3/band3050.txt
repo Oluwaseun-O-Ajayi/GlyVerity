@@ -1,0 +1,39 @@
+
+/home/ooa97459/glyverity_data/results/fld_set_fix3/igg_rfms_ctr/census/census_features.tsv: 7 species at 30-50 ppm; 6 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2928.1576  +45.9   29.991     1964769  H,learned:+   +45.0576  2883.1000@29.99  [unassigned] 
+   2037.8546  +48.9   19.553      430525  H            +102.0782  1935.7764@19.59  [unassigned] 
+   1909.6444  -46.1   16.457      363044  H            +135.9234  1773.7210@16.46  [unassigned] 
+   1876.8018  +42.4   16.493      336120  H            +103.0808  1773.7210@16.46  [unassigned] 
+   2200.7564  -32.8   16.417      255494  H            +427.0354  1773.7210@16.46  [unassigned] 
+   2076.8276  +47.1   26.574      164794  H            -312.0998  2388.9274@26.57  [unassigned] 
+   2238.8816  +44.1   28.421       94631  H                    -  -  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none
+
+/home/ooa97459/glyverity_data/results/fld_set_fix3/igg_rfms_ring14/census/census_features.tsv: 8 species at 30-50 ppm; 8 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2928.1586  +47.1   30.189     1417341  H,learned:+   +45.0578  2883.1008@30.19  [unassigned] 
+   2037.8512  +48.1   19.445      556919  H            +102.0784  1935.7728@19.52  [unassigned] 
+   2491.0022  +40.1   26.712      513513  H            +102.0776  2388.9246@26.75  [unassigned] 
+   1876.8040  +44.5   16.612      242343  H             +46.0616  1830.7424@16.61  [unassigned] 
+   2199.9054  +45.1   22.249      184479  H             +45.0572  2154.8482@22.29  [unassigned] 
+   2076.8266  +47.5   26.789      174388  H            -312.0980  2388.9246@26.75  [unassigned] 
+   2200.7550  -32.6   16.430      161540  H            +427.0332  1773.7218@16.43  [unassigned] 
+   2265.9540  +39.5   20.401      127209  H            +127.0986  2138.8554@20.36  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): +45.06 Da x2, +102.08 Da x2
+
+/home/ooa97459/glyverity_data/results/fld_set_fix3/pxd078897_ms113/census/census_features.tsv: 12 species at 30-50 ppm; 9 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2701.0810  +38.7   22.360    25657641  1K,1Na,1Na   +474.2107  2226.8702@22.33  [unassigned] 
+   1625.5758  -32.6   22.493    24629497  1K,1NH4,1Na  -164.1402  1789.7160@22.45  [unassigned] 
+   2029.6500  -41.9   26.595     6558729  1K,1Na,H    -1322.5962  3352.2463@26.67  [unassigned] 
+   1787.6274  -30.5   33.113     3295559  H                    -  -  [unassigned] 
+   1769.6886  +30.4   18.548     2187627  H,isotope+2          -  -  [unassigned] 
+   2200.9042  +36.2   18.932     1211047  H,isf:-dHex  +630.2642  1570.6400@18.99  [unassigned] 
+   2078.8558  +37.5   22.396     1090713  1K+2NH4 M+2  -148.0144  2226.8702@22.33  [unassigned] 
+   2822.0950  +36.3   24.685      774262  H            +272.1376  2549.9574@24.66  [unassigned] 
+   1873.7356  +47.8   19.790      754365  H            +344.1214  1529.6142@19.86  [unassigned] 
+   1972.7944  +40.4   19.806      392145  H            +443.1802  1529.6142@19.86  [unassigned] 
+   2054.8474  +39.2   18.307      211859  H                    -  -  [unassigned] 
+   1730.7136  +30.8   19.798       93488  H            +201.0994  1529.6142@19.86  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none

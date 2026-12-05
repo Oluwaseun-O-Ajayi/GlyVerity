@@ -1,0 +1,4 @@
+confident species: A 32, B 33
+A only (strongest protonated feature; what B did with it):
+   2007.7716  16.430 min z=2       98694 ppm  -3.73 q 0.0425  Hex7HexNAc4(C3H9N-RA)                    | B: form H, class other end group, ppm -3.73, q 0.0848
+   2305.8812  22.677 min z=2       97398 ppm   4.52 q 0.0496  Hex3HexNAc6NeuAc2(NH3-RA)                | B: form H, class other end group, ppm 4.52, q 0.1017
