@@ -1,0 +1,8 @@
+
+/home/ooa97459/glyverity_data/results/fld_set_report/ifnb_proa_b/census/census_features.tsv: 4 species at 30-50 ppm; 3 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2135.8682  +31.9   30.393       52813  H                    -  -  [unassigned] 
+   2784.1250  +40.7   43.730       39158  H            +122.0750  2662.0500@43.76  [unassigned] 
+   2136.7360  -39.5   44.914       33737  H             +57.9569  2078.7791@44.95  [unassigned] 
+   2003.8102  +50.0   31.103       22033  H              -2.0152  2005.8254@31.07  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none

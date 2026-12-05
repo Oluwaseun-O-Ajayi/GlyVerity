@@ -1,0 +1,16 @@
+run                                               0-5   5-10  10-15  15-20  20-25  25-30  30-35  35-40  40-45  45-50   (species per |ppm| bin)
+fld_set_report/fetuin_2ab                          82     15      7     10      5      2      4      2      2      0
+  median species intensity                      6e+04  3e+04  1e+04  1e+04  1e+04  1e+04  7e+03  2e+04  1e+04    nan
+fld_set_report/ifnb_2ab                            35     10      1      0      1      0      0      0      0      0
+  median species intensity                      8e+04  6e+04  4e+04    nan  1e+05    nan    nan    nan    nan    nan
+fld_set_report/ifnb_proa_a                         71     12      6     14      8      2      2      2      0      0
+  median species intensity                      2e+05  5e+04  4e+04  1e+05  8e+04  3e+05  5e+04  3e+04    nan    nan
+fld_set_report/ifnb_proa_b                         92      8      5     13      6      3      1      1      1      1
+  median species intensity                      2e+05  9e+04  4e+04  2e+05  8e+04  2e+05  5e+04  3e+04  4e+04  2e+04
+fld_set_report/igg_rfms_ctr                        37      5      4      3      2     10      3      0      3      9
+  median species intensity                      8e+05  2e+05  3e+05  1e+05  2e+05  2e+05  2e+05    nan  9e+04  3e+05
+fld_set_report/igg_rfms_ring14                     36      3      2      2      1      9      1      1      3      9
+  median species intensity                      7e+05  9e+04  2e+05  1e+05  1e+05  2e+05  2e+05  1e+05  2e+05  3e+05
+fld_set_report/pxd078897_ms113                     91      7      4     11     10      4      4      5      2      1
+  median species intensity                      9e+06  4e+06  9e+05  2e+06  1e+06  2e+06  3e+06  1e+06  3e+06  8e+05
+pooled                                            444     60     29     53     33     30     15     11     11     20

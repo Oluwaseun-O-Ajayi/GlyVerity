@@ -1415,3 +1415,26 @@
   not checked). Assumes the isolation window excludes [M+2H]2+, 22.5 m/z below the adduct
   precursor; isolation width not read from the mzML.
 * Consequence: supports reporting +C2H7N ions with their glycan (report mode), not as species.
+
+## 2026-12-04 (20): what fills the 30-50 ppm band (job 50811642; data/results/band3050_report/)
+
+* scripts/band_species.py: species at 30-50 ppm with the strongest confident species (q <= 0.05)
+  eluting within 0.1 min and the mass difference to it.
+* Counts (co-eluting / in band): fetuin 6/8, IFN-b 2-AB 0/0, ProA a 0/4, ProA b 3/4, IgG ctr
+  14/15, IgG Ring14 14/14, PXD078897 9/12. Co-elution alone does not separate the runs (fetuin
+  6/8); recurring differences do.
+* Recurring differences (0.01 Da bins, >1): none in fetuin, ProA a/b, PXD078897. IgG ctr:
+  +126.09 x4. IgG Ring14: +126.09 x4, +45.06 x2, +102.08 x2, +135.92 x2. Also in both IgG runs:
+  +427.03 (on G0F) and -312.10 (on FA2G2S1), each once per run; +103.08 (ctr) and +127.10
+  (Ring14), 1.00 Da above +102.08 and +126.09 (13C read as monoisotopic, not checked).
+* +126.09 sits on G1F, G2F, 1976.80 and 2138.86 in both runs; it was not among the learned
+  offsets. Formula search (C, H, N, O, Na, K, S, P; within 1.5 mDa): no convincing formula for
+  +126.0926, +102.0781 or +135.9226; +427.034 has 118 fits.
+* The strongest band species in both IgG runs (2928.16, 1.4-2.0e6) is +45.058 above 2883.10, the
+  learned C2H7N offset, yet stands as its own species. Not explained yet.
+* Reading: in GPST000705 the band holds glycan ion forms with recurring offsets that discovery
+  did not learn, so the 30-50 ppm excess there is real ions, not biased decoys. PXD078897 shows
+  no recurrence; its band species are mostly multi-cation adduct species (not resolved here).
+* Next: discovery now prints its 15 strongest candidate offsets with parent counts, to see why
+  +126.09 (4 parents) was not learned at k = 4; scripts/slurm/offset_diag.sbatch reruns the two
+  IgG runs with it.

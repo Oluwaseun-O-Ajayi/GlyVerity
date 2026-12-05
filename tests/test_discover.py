@@ -23,6 +23,7 @@ def test_finds_planted_offset_and_nothing_else():
     assert info["threshold"] is not None
     assert len(found) == 1
     assert abs(found[0].delta - 83.9529) < 0.003 and found[0].n_parents == 8
+    assert abs(info["top"][0][0] - 83.9529) < 0.003 and info["top"][0][1] == 8
 
 
 def test_no_offset_without_planted_relation():

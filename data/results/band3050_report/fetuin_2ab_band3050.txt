@@ -1,0 +1,12 @@
+
+/home/ooa97459/glyverity_data/results/fld_set_report/fetuin_2ab/census/census_features.tsv: 8 species at 30-50 ppm; 6 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   1585.5677  -36.4   45.708       25521  H,dimer:2M+ -1778.6443  3364.2121@45.65  [unassigned] 
+   2642.8672  -31.5   36.331       14283  H            +345.0134  2297.8538@36.28  [unassigned] 
+   2491.7884  -39.5   26.793       14148  H             +74.8978  2416.8906@26.79  [unassigned] 
+   2957.9316  -42.6   44.601       11333  H                    -  -  [unassigned] 
+   1626.5806  -43.9   26.846       11008  H            -790.3100  2416.8906@26.79  [unassigned] 
+   2933.9575  -30.4   44.492        8263  H            -237.1881  3171.1456@44.49  [unassigned] 
+   2678.8792  -34.6   35.956        5370  H            +729.1420  1949.7372@35.91  [unassigned] 
+   3358.1170  -33.0   39.303        3402  H                    -  -  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none

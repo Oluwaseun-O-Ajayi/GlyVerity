@@ -179,6 +179,8 @@ def main(argv=None) -> int:
         for o in found:
             ex = "; ".join(f"{m:.4f}@{t:.2f}" for m, t in o.examples)
             print(f"  learned offset {o.delta:+.4f} Da on {o.n_parents} parents (e.g. {ex})")
+        print("  strongest candidate offsets (target parents; for checking what was not learned): "
+              + ", ".join(f"{d:+.4f} ({n})" for d, n in info["top"]))
         learned = [(f"{o.delta:+.3f}", o.delta) for o in found]
         rec = []
         species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)

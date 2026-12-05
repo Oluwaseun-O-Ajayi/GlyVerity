@@ -120,4 +120,5 @@ def discover_offsets(mass: Sequence[float], rt: Sequence[float], inten: Sequence
                 top = sorted(ps, key=lambda i: -w[i])[:5]
                 accepted.append(Offset(delta, len(ps), [(float(m[i]), float(t[i])) for i in top]))
     accepted.sort(key=lambda o: -o.n_parents)
-    return accepted, {"threshold": threshold, "counts": share_at}
+    top = sorted(((delta, len(ps)) for delta, ps in target), key=lambda x: -x[1])[:15]
+    return accepted, {"threshold": threshold, "counts": share_at, "top": top}

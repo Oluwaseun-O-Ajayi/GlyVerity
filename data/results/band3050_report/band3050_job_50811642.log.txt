@@ -1,0 +1,11 @@
+job 50811642 on c4-15, Fri Dec  4 20:37:04 EST 2026; commit 46d034e
+  16 /home/ooa97459/glyverity_data/results/band3050_report/band_profile.txt
+  12 /home/ooa97459/glyverity_data/results/band3050_report/fetuin_2ab_band3050.txt
+   4 /home/ooa97459/glyverity_data/results/band3050_report/ifnb_2ab_band3050.txt
+   8 /home/ooa97459/glyverity_data/results/band3050_report/ifnb_proa_a_band3050.txt
+   8 /home/ooa97459/glyverity_data/results/band3050_report/ifnb_proa_b_band3050.txt
+  19 /home/ooa97459/glyverity_data/results/band3050_report/igg_rfms_ctr_band3050.txt
+  18 /home/ooa97459/glyverity_data/results/band3050_report/igg_rfms_ring14_band3050.txt
+  16 /home/ooa97459/glyverity_data/results/band3050_report/pxd078897_ms113_band3050.txt
+ 101 total
+finished Fri Dec  4 20:37:05 EST 2026
