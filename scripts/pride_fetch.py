@@ -11,6 +11,7 @@ import argparse
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -90,12 +91,33 @@ def main(argv=None) -> int:
             print(f"no link for {r['fileName']}", file=sys.stderr)
             continue
         print(f"downloading {r['fileName']} ...", flush=True)
-        urllib.request.urlretrieve(url, dst)
-        ok = size == 0 or dst.stat().st_size == size
-        print(f"  {dst.stat().st_size:,d} bytes ({'size matches PRIDE' if ok else 'SIZE MISMATCH'})")
-        if not ok:
+        if not fetch(url, dst, size):
             return 1
     return 0
+
+
+def fetch(url: str, dst: Path, size: int, waits=(5, 20, 60)) -> bool:
+    """Download to a .part file, retrying over HTTPS and then FTP; keep it only if the size matches."""
+    part = dst.with_name(dst.name + ".part")
+    urls = [url, url.replace("https://", "ftp://", 1)]
+    for attempt in range(len(waits) + 1):
+        for u in urls:
+            try:
+                urllib.request.urlretrieve(u, part)
+            except OSError as err:  # URLError and socket errors are OSError
+                print(f"  attempt {attempt + 1} via {u.split(':')[0]}: {err}", flush=True)
+                continue
+            got = part.stat().st_size
+            if size == 0 or got == size:
+                part.replace(dst)
+                print(f"  {got:,d} bytes (size matches PRIDE)")
+                return True
+            print(f"  {got:,d} bytes, PRIDE lists {size:,d}: SIZE MISMATCH", flush=True)
+        if attempt < len(waits):
+            time.sleep(waits[attempt])
+    part.unlink(missing_ok=True)
+    print(f"  gave up on {dst.name}", file=sys.stderr)
+    return False
 
 
 if __name__ == "__main__":
