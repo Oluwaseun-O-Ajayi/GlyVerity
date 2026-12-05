@@ -146,7 +146,12 @@ Consequence for novelty (replaces the 2026-12-04 list above where they differ):
 * +C4H11N (73.089, the only CHNO formula within 1.5 mDa): no report found. Seen only in
   GPST000705 (4 and 7 parents). Hypothesis, not tested: diethylamine, matching the
   2-(diethylamino)ethyl group of RFMS. Test before any claim: MS2 of the adduct ion (neutral loss
-  of 73.089 to the protonated glycan) and the GPST000705 mobile phase. One lab only, so at most a
-  case report.
+  of 73.089 to the protonated glycan). One lab only, so at most a case report.
+* GPST000705 methods checked (Messina et al., Biomolecules 2026, doi:10.3390/biom16060760, read in
+  full): mobile phase A 200 mM ammonium formate pH 4.4 (Waters glycan solution), B acetonitrile;
+  no amine additive named. Other amine named in the workflow: Tris-HCl (1 M, pH 9) to neutralise
+  the Protein G eluate, before glycan release (Tris is C4H11NO3, not C4H11N). So the stated
+  solvents do not explain +C4H11N or +C2H7N. The paper describes no MS2 acquisition settings,
+  though it mentions ESI MS/MS in the results.
 * Still not found: an FLD test showing that discovered ion forms should be reported, not
   summed.

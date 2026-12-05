@@ -1394,3 +1394,5 @@
   unknown adduct in unlabeled fish extracts, so +C2H7N is dropped as an RFMS finding. Earlier
   line in prior_art.md linking it to ProA corrected: ProA offsets are 3 mDa off C2H7N (see
   2026-12-04 (15)). +C4H11N remains unreported, one lab only.
+* GPST000705 paper read: mobile phase A 200 mM ammonium formate pH 4.4, B acetonitrile; no amine
+  additive. Stated solvents do not explain +C4H11N or +C2H7N. Catalog row updated.
