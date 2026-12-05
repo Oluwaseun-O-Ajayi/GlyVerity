@@ -143,6 +143,9 @@ Consequence for novelty (replaces the 2026-12-04 list above where they differ):
   only in GPST000705 (IgG ctr 20 parents; Ring14), not in the other RFMS lab (PXD078897). ProA
   learned +45.0547/+45.0544, 3 mDa from C2H7N, so possibly a different species. Treat +C2H7N as
   a system or lab background adduct unless shown otherwise.
+  MS2 (DEVLOG 2026-12-04 (19)): the +C2H7N ions of four IgG glycans give the protonated glycan
+  [M+2H]2+ as a product in 126 of 148 spectra (two runs), consistent with a loosely bound amine
+  adduct. +C4H11N: no MS2 acquired.
 * +C4H11N (73.089, the only CHNO formula within 1.5 mDa): no report found. Seen only in
   GPST000705 (4 and 7 parents). Hypothesis, not tested: diethylamine, matching the
   2-(diethylamino)ethyl group of RFMS. Test before any claim: MS2 of the adduct ion (neutral loss

@@ -1,0 +1,15 @@
+6669 MS2 spectra with a precursor
+
+neutral mass 1846.8102
+  no MS2 spectrum selected this precursor
+
+neutral mass 2008.8656
+  no MS2 spectrum selected this precursor
+
+neutral mass 2170.9195
+  no MS2 spectrum selected this precursor
+
+neutral mass 2462.0166
+  no MS2 spectrum selected this precursor
+
+ions: 1774.7284; 887.8678; 1936.7838; 968.8955; 2098.8377; 1049.9225; 2389.9348; 1195.4710; 74.0964; 46.0651; 204.0867 HexNAc oxonium; 366.1395 HexHexNAc oxonium

@@ -1396,3 +1396,22 @@
   2026-12-04 (15)). +C4H11N remains unreported, one lab only.
 * GPST000705 paper read: mobile phase A 200 mM ammonium formate pH 4.4, B acetonitrile; no amine
   additive. Stated solvents do not explain +C4H11N or +C2H7N. Catalog row updated.
+
+## 2026-12-04 (19): MS2 of the amine ions (job 50811302; data/results/ms2_amine/)
+
+* +C4H11N (+73.089): no MS2 spectrum selected any of the four adduct precursors in either run.
+  Untested; stays a hypothesis.
+* +C2H7N (+45.058), four IgG glycans (FA2, FA2G1, FA2G2, FA2G2S1), both runs, 8-40 min only
+  (three 3+ matches at 2.6-2.8 min, in the void, dropped). In MS2 of the adduct ion
+  ([M+2H+C2H7N]2+), the protonated glycan [M+2H]2+ appears as a product (fragment within 20 ppm):
+  ctr 15/21, 24/27, 12/12, 5/5 spectra; Ring14 19/25, 25/30, 19/21, 7/7 (126 of 148).
+  Median intensity relative to base peak, adduct vs the parent's own MS2 (where [M+2H]2+ is the
+  unfragmented precursor): ctr 0.019 vs 0.000, 0.065 vs 0.012, 0.097 vs 0.049, 0.887 vs 0.745;
+  Ring14 0.018 vs 0.000, 0.061 vs 0.012, 0.155 vs 0.046, 0.864 vs 0.549. Adduct and parent MS2
+  share HexNAc/HexHexNAc oxonium ions and RT ranges.
+* Reading: the +45 ions lose exactly C2H7N and return to the protonated glycan, as a loosely
+  bound amine adduct would. Dimethylamine and ethylamine cannot be told apart here. Protonated
+  amine ions (46.065, 74.096) were not seen in any spectrum (may be below the MS2 scan range;
+  not checked). Assumes the isolation window excludes [M+2H]2+, 22.5 m/z below the adduct
+  precursor; isolation width not read from the mzML.
+* Consequence: supports reporting +C2H7N ions with their glycan (report mode), not as species.
