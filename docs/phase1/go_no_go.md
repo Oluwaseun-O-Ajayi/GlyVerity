@@ -314,3 +314,25 @@ in 15-30 ppm against 19, 13, 13, 23 in 30-50 ppm), so the check moved to 30-50 p
 
 Open before v0.1: identify the RFMS near-miss offsets; report q-values with the
 exchangeability status per run.
+
+## Update, Dec 4: offsets in report mode (default)
+
+Offset discovery (time-shift decoys, glycan-matched parents) learns ion forms per run. In report
+mode, learned ions are grouped with their species but left out of quantity. Seven runs, default
+settings (DEVLOG 2026-12-04 (17); figure docs/figures/fig_fld_validation):
+
+| Run | learned offsets | confident (q <= 0.05) | FLD peaks | TV(prot) - TV(all), 95% CI | shuffle p | 30-50 ppm ratio |
+|---|---|---|---|---|---|---|
+| Fetuin 2-AB | none | 56 | 13 | +0.037 (+0.002, +0.085) | 0.0002 | 0.88 |
+| IFN-beta 2-AB | none | 35 | 9 | +0.082 (-0.096, +0.204) | 0.126 | 0.00 |
+| ProA (a) | 1 | 69 | 38 | +0.066 (+0.027, +0.111) | 0.003 | 1.26 |
+| ProA (b) | 1 | 91 | 35 | +0.056 (+0.025, +0.101) | 0.018 | 1.12 |
+| IgG RFMS control | 8 | 33 | 23 | -0.001 (-0.014, +0.023) | 0.126 | 1.62 |
+| IgG RFMS Ring14 | 6 | 33 | 21 | +0.001 (-0.017, +0.017) | 0.156 | 2.34 |
+| PXD078897 RFMS | none | 90 | n/a | n/a | n/a | 1.89 |
+
+* Condition 2 holds as before: cleaning moves MS shares toward FLD in fetuin and both ProA runs,
+  and does nothing in RFMS IgG, where it no longer costs confident species (control 16 -> 33).
+* Condition 3 is unchanged: RFMS composition q-values still carry "exchangeability not shown".
+
+Recommendation unchanged: GO with the narrower claim.

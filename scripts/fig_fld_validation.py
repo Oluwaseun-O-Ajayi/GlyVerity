@@ -113,7 +113,8 @@ def main() -> int:
         ax.scatter([diff], [yy], s=28, color=BLUE, edgecolors="#fcfcfb", linewidths=0.8,
                    zorder=3)
         ptxt = "p < 0.001" if pval < 0.001 else f"p = {pval:.3f}"
-        ax.text(1.02, yy, f"{diff:+.3f}  [{lo:+.3f}, {hi:+.3f}]   shuffle {ptxt}",
+        lab = f"{diff:+.3f}  [{lo:+.3f}, {hi:+.3f}]   shuffle {ptxt}".replace("-", "\u2212")
+        ax.text(1.02, yy, lab,
                 va="center", fontsize=6, color=INK2,
                 transform=mpl.transforms.blended_transform_factory(ax.transAxes, ax.transData))
     ax.axvline(0, color=INK2, lw=0.7, ls=(0, (3, 2)))

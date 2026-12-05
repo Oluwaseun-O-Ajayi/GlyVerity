@@ -1379,3 +1379,6 @@
   in IgG (16 -> 33 ctr, 29 -> 33 Ring14; ctr FLD peaks 12 -> 23), and keeps the IgG TV
   differences near zero (absorb mode gave -0.027 and -0.040).
 * RFMS exchangeability still above 1 (1.62, 2.34, 1.89): open.
+* Figure fig_fld_validation rebuilt from the report-mode tables (only igg_rfms_ctr.tsv changed:
+  12 -> 23 peaks). Panel G values match the census logs above. Panel G labels now use true minus
+  signs.
