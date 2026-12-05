@@ -14,31 +14,45 @@ import sys
 import urllib.request
 from pathlib import Path
 
-APIS = (
-    "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/{acc}/files?pageSize=1000",
-    "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession={acc}",
-)
+V3 = "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/{acc}/files?page={page}&pageSize={size}"
+V2 = "https://www.ebi.ac.uk/pride/ws/archive/v2/files/byProject?accession={acc}"
 
 
-def file_list(acc: str) -> list[dict]:
-    last = None
-    for url in APIS:
-        try:
-            with urllib.request.urlopen(url.format(acc=acc), timeout=60) as r:
-                data = json.load(r)
-            if isinstance(data, dict):
-                for key in ("_embedded", "list", "files", "content"):
-                    if key in data:
-                        data = data[key]
-                        if isinstance(data, dict):
-                            data = data.get("files", [])
-                        break
-            if isinstance(data, list) and data and "fileName" in data[0]:
-                return data
-            last = f"unexpected response shape from {url.format(acc=acc)}: {str(data)[:300]}"
-        except Exception as e:  # report and try the next API version
-            last = e
-    raise SystemExit(f"could not get the file list for {acc}: {last}")
+def _records(data) -> list[dict]:
+    if isinstance(data, dict):
+        for key in ("_embedded", "list", "files", "content"):
+            if key in data:
+                data = data[key]
+                if isinstance(data, dict):
+                    data = data.get("files", [])
+                break
+    return data if isinstance(data, list) and (not data or "fileName" in data[0]) else []
+
+
+def _get(url: str):
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return json.load(r)
+
+
+def file_list(acc: str, size: int = 100) -> list[dict]:
+    """All file records of a project: v3 page by page until a short or empty page, else v2."""
+    out: dict[str, dict] = {}
+    try:
+        for page in range(200):
+            recs = _records(_get(V3.format(acc=acc, page=page, size=size)))
+            for r in recs:
+                out.setdefault(r["fileName"], r)
+            if len(recs) < size:
+                break
+    except Exception as e:
+        print(f"v3 file list failed ({e}); trying v2", file=sys.stderr)
+    if not out:
+        for r in _records(_get(V2.format(acc=acc))):
+            out.setdefault(r["fileName"], r)
+    if not out:
+        raise SystemExit(f"could not get the file list for {acc}")
+    print(f"{len(out)} files in {acc}")
+    return list(out.values())
 
 
 def link(rec: dict) -> str | None:
