@@ -40,9 +40,10 @@ def file_list(acc: str, size: int = 100) -> list[dict]:
     try:
         for page in range(200):
             recs = _records(_get(V3.format(acc=acc, page=page, size=size)))
+            before = len(out)
             for r in recs:
                 out.setdefault(r["fileName"], r)
-            if len(recs) < size:
+            if len(recs) < size or len(out) == before:  # last page, or paging not honoured
                 break
     except Exception as e:
         print(f"v3 file list failed ({e}); trying v2", file=sys.stderr)
