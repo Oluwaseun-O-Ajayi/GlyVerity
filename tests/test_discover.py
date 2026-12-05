@@ -41,3 +41,24 @@ def test_known_offsets_are_excluded():
     found, _ = discover_offsets(np.r_[mass, m2], np.r_[rt, rt[parents]],
                                 np.r_[inten, inten[parents] * 0.01], known=[37.9559])
     assert found == []
+
+
+def test_ladder_of_non_glycan_parents_is_not_learned():
+    rng = np.random.default_rng(2)
+    mass, rt, inten = _background(rng)
+    glycan = np.ones(mass.size, bool)
+    # a polymer ladder: 12 ions 44.0262 Da apart at each of 8 retention times, strongest first
+    lad_m, lad_t, lad_w = [], [], []
+    for t in rng.uniform(10, 40, 8):
+        for k in range(12):
+            lad_m.append(700.0 + 44.0262 * k)
+            lad_t.append(t)
+            lad_w.append(1e6 * 0.8 ** k)
+    m = np.r_[mass, lad_m]
+    t = np.r_[rt, lad_t]
+    w = np.r_[inten, lad_w]
+    ok = np.r_[glycan, np.zeros(len(lad_m), bool)]
+    found_all, _ = discover_offsets(m, t, w, known=[])
+    assert any(abs(o.delta - 44.0262) < 0.003 for o in found_all)
+    found_glycan, _ = discover_offsets(m, t, w, known=[], parent_ok=ok)
+    assert found_glycan == []

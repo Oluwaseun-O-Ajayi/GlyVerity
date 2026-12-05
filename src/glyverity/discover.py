@@ -29,7 +29,7 @@ class Offset:
 
 
 def _pairs(mass: np.ndarray, rt: np.ndarray, inten: np.ndarray, rt_tol: float, shift: float,
-           lo: float, hi: float) -> tuple[np.ndarray, np.ndarray]:
+           lo: float, hi: float, parent_ok: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """(delta, parent index) for species pairs within ``rt_tol`` after shifting the partner's
     time by ``shift``; the stronger of the two is the parent, delta = weaker minus stronger."""
     order = np.argsort(rt)
@@ -45,6 +45,8 @@ def _pairs(mass: np.ndarray, rt: np.ndarray, inten: np.ndarray, rt_tol: float, s
                 p, c = i, j
             else:
                 p, c = j, i
+            if not parent_ok[p]:
+                continue
             d = mass[c] - mass[p]
             if lo <= abs(d) <= hi:
                 deltas.append(d)
@@ -70,23 +72,28 @@ def _clusters(deltas: np.ndarray, parents: np.ndarray, tol: float) -> list[tuple
 
 def discover_offsets(mass: Sequence[float], rt: Sequence[float], inten: Sequence[float],
                      known: Sequence[float], rt_tol: float = 0.08, tol: float = 0.005,
-                     lo: float = 0.5, hi: float = 400.0,
+                     lo: float = 2.5, hi: float = 400.0,
                      shifts: Sequence[float] = (-3.0, -2.0, -1.0, 1.0, 2.0, 3.0),
-                     fdr: float = 0.05, min_parents: int = 3) -> tuple[list[Offset], dict]:
+                     fdr: float = 0.05, min_parents: int = 3,
+                     parent_ok: Sequence[bool] | None = None) -> tuple[list[Offset], dict]:
     """Offsets between co-eluting species that recur on enough distinct parents to pass ``fdr``.
 
     For each count k >= ``min_parents``, the chance share is the mean number of decoy offsets
     with k or more parents over the number of target offsets with k or more parents; the
-    smallest k with chance share <= ``fdr`` is the threshold. Returns the accepted offsets
-    (largest parent count first) and a summary dict.
+    smallest k with chance share <= ``fdr`` is the threshold. ``parent_ok`` limits which species
+    may be parents (e.g. those matching a glycan composition), in target and decoys alike, so
+    ladders of background ions (polymer repeat units) are not learned as glycan ion forms.
+    Offsets below ``lo`` (isotope and charge artefacts) are not considered. Returns the
+    accepted offsets (largest parent count first) and a summary dict.
     """
     m = np.asarray(mass, float)
     t = np.asarray(rt, float)
     w = np.asarray(inten, float)
     kn = np.asarray(sorted(known), float)
+    ok = np.ones(m.size, bool) if parent_ok is None else np.asarray(parent_ok, bool)
 
     def offsets(shift: float) -> list[tuple[float, set]]:
-        d, p = _pairs(m, t, w, rt_tol, shift, lo, hi)
+        d, p = _pairs(m, t, w, rt_tol, shift, lo, hi, ok)
         if kn.size and d.size:
             i = np.clip(np.searchsorted(kn, d), 1, kn.size - 1) if kn.size > 1 else np.zeros(d.size, int)
             near = np.minimum(np.abs(d - kn[np.maximum(i - 1, 0)]), np.abs(d - kn[i]))

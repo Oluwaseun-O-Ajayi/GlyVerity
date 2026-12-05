@@ -248,11 +248,11 @@ SIALIC_LOSSES = ("NeuAc", "NeuGc", "2NeuAc", "Hex+NeuAc", "NeuAc+H2O")
 
 
 def known_offsets(carriers: Sequence[str] = DEFAULT_EXCHANGE, max_adducts: int = 4) -> list[float]:
-    """Mass offsets the grouping already explains, plus sugar residue differences.
+    """Mass offsets the grouping already explains, plus sugar residue differences, both signs.
 
     Used to exclude these from offset discovery: adduct exchanges with 0-4 13C steps, isotope
-    steps, in-source losses with 0-2 13C steps, and one or two residues up or down (different
-    glycans, not ion forms of one).
+    steps, in-source losses with 0-2 13C steps, and one or two residues (different glycans,
+    not ion forms of one).
     """
     out = [n * ISOTOPE_SPACING for n in range(1, 5)]
     for _, off in exchange_combos(max_adducts, carriers):
@@ -260,9 +260,10 @@ def known_offsets(carriers: Sequence[str] = DEFAULT_EXCHANGE, max_adducts: int =
     for m in NEUTRAL_LOSSES.values():
         out += [-m + n * ISOTOPE_SPACING for n in range(3)]
     res = list(ch.RESIDUE_MASS.values())
-    sums = res + [a + b for i, a in enumerate(res) for b in res[i:]]
-    out += sums + [-x for x in sums]
-    return sorted(out)
+    out += res + [a + b for i, a in enumerate(res) for b in res[i:]]
+    # both signs: the weaker ion of a pair can be the protonated one (a strong Na adduct gives
+    # -21.98 Da), and a residue difference can go either way
+    return sorted(set(out) | {-x for x in out})
 
 
 def relation_family(form: str) -> str:

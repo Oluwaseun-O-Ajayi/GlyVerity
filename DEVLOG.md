@@ -1309,3 +1309,25 @@
 * group_species(extra_relations=...) adds learned offsets as family "learned", decoy-calibrated
   like the others. census_run --learn-offsets: discover after the first grouping, regroup.
   125 tests pass. Off by default until tested on the seven runs.
+
+## 2026-12-04 (14): first real-data run of offset discovery (jobs 50796056-62)
+
+* Glycan-related offsets found: +45.0579 Da (C2H7N, calc. 45.0578) on 20 IgG ctr parents and
+  14 Ring14 parents (G0F, G1F, G2F, G2FS1, ...); +83.9516 on 4 Ring14 glycans; in ProA a/b
+  +45.0547 and +45.0544 (4 and 5 parents; 3 mDa from C2H7N, so possibly another species).
+* Problems:
+  - Polymer ladders: +44.0263 Da (C2H4O, calc. 44.0262) on 78 IgG ctr parents with multiples
+    (+88.05, +132.08, +176.11, +220.13, +264.16) and cross-offsets between ladder ions
+    (703.51, 747.54, 791.56 ... z=1, present at many retention times). Real relations, but among
+    background ions, not glycan ion forms. IFN-b 2-AB also gave +44.0259 (4 parents, 70.7 min).
+  - Known relations in reverse sign: -21.9807 (Na; IFN-b 2-AB), -45.0580 (Ring14), because
+    known_offsets held one sign only.
+  - Artefact: -0.5011 Da on 8 PXD078897 parents (half a 13C step; charge or isotope pick).
+  - Ring14: 75 offsets accepted at k >= 3 (target 104, decoy 1.0); species 310 -> 82, confident
+    29 -> 13, 30-50 ratio 3.47. IgG ctr: threshold k >= 16, 14 offsets, species 479 -> 299,
+    confident 16 -> 33, 30-50 ratio 1.51, TV diff -0.025 (-0.060, +0.011).
+  - 2-AB and ProA FLD results essentially unchanged (+0.037; +0.064; +0.065; +0.054).
+* Not usable as run. Fixes: parents must match a glycan composition within 10 ppm (target and
+  decoys alike); known offsets in both signs; offsets below 2.5 Da excluded. Test added: a
+  44.0262 Da ladder among non-glycan ions is found without the parent limit and not with it.
+  126 tests pass.

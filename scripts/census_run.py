@@ -146,14 +146,32 @@ def main(argv=None) -> int:
     stage(f"feature finding done: {len(feats)} features")
     n_raw = len(feats)
     feats, n_fix = repair_charges(feats, ppm=args.ppm)
+    groups = {args.label: ch.LABELS[args.label].added_mass, "free": 0.0, "C3H9N-RA": TAG_C3H9N,
+              "NH3-RA": NH3_RA}
+    comps = [c for c in an.enumerate_compositions(SEARCH)
+             if c.get("HexNAc", 0) >= 2 and c.get("Hex", 0) >= 3
+             and c.get("NeuAc", 0) + c.get("NeuGc", 0) <= c["HexNAc"] - 1]
     rec: list = []
     learned: list[tuple[str, float]] = []
     species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
     if args.learn_offsets:
-        found, info = discover_offsets([s.neutral_mass for s in species], [s.rt for s in species],
-                                       [s.intensity for s in species], known_offsets(args.carriers))
-        print("offset discovery among co-eluting species (time-shift decoys, +/-1-3 min): "
-              + ", ".join(f"k>={k}: target {nt}, decoy {nd:.1f}" for k, (nt, nd) in info["counts"].items()))
+        # parents must match a glycan composition within args.ppm (before recalibration), so
+        # ladders of background ions are not learned as glycan ion forms
+        lib = np.sort([m for m, _, _ in target_table(comps, groups)])
+        smass0 = np.array([s.neutral_mass for s in species])
+        ii = np.clip(np.searchsorted(lib, smass0), 1, lib.size - 1)
+        near = np.minimum(np.abs(smass0 - lib[ii - 1]), np.abs(smass0 - lib[ii]))
+        is_glycan = near <= smass0 * args.ppm * 1e-6
+        found, info = discover_offsets(smass0, [s.rt for s in species],
+                                       [s.intensity for s in species], known_offsets(args.carriers),
+                                       parent_ok=is_glycan)
+        print(f"  parents limited to {int(is_glycan.sum())} of {len(species)} species within "
+              f"{args.ppm:g} ppm of a composition")
+        shown = [k for k in info["counts"] if info["threshold"] is None or k <= info["threshold"]]
+        print("offset discovery among co-eluting species (time-shift decoys, +/-1-3 min; offsets "
+              "recurring on >= k parents): " + ", ".join(
+                  f"k>={k}: target {info['counts'][k][0]}, decoy {info['counts'][k][1]:.1f}"
+                  for k in shown[:8]) + f"; threshold k = {info['threshold']}")
         if info["threshold"] is None:
             print("  no offset passes 5% chance")
         for o in found:
@@ -216,11 +234,6 @@ def main(argv=None) -> int:
               f"({100 * tgt['intensity'] / total:.1f}% of intensity), decoy sum over families "
               f"{nd_fam:.1f} -> estimated chance share {nd_fam / max(nt, 1):.1%}")
 
-    groups = {args.label: ch.LABELS[args.label].added_mass, "free": 0.0, "C3H9N-RA": TAG_C3H9N,
-              "NH3-RA": NH3_RA}
-    comps = [c for c in an.enumerate_compositions(SEARCH)
-             if c.get("HexNAc", 0) >= 2 and c.get("Hex", 0) >= 3
-             and c.get("NeuAc", 0) + c.get("NeuGc", 0) <= c["HexNAc"] - 1]
     stage("grouping done; assigning compositions")
     asg = assign_species(species, comps, groups, ppm=args.ppm)
 
