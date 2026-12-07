@@ -26,6 +26,8 @@ for a in AmAc AmDFA FA DFA AmF; do
   fi
 done
 cp "$HOME/glyverity_data/raw/PXD078897_DD033/RFMS_Glycans_PrecursorDatabase.xlsx" "$S/" 2>/dev/null
+python scripts/db_overlap.py data/catalog/pxd078897_rfms_glycan_db.tsv "164 mammalian N-glycans" \
+  $(for a in AmAc AmDFA FA DFA AmF; do echo "$IN/$a/census/census_features.tsv"; done) > "$S/db_overlap.txt"
 cp "$SLURM_SUBMIT_DIR/dd033_gather.$SLURM_JOB_ID.out" "$S/" 2>/dev/null
 tar -czf "$R/dd033_${TAG}_send.tar.gz" -C "$R" "dd033_${TAG}_send"
 ls "$S"; ls -lh "$R/dd033_${TAG}_send.tar.gz"

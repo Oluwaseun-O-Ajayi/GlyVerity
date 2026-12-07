@@ -1664,3 +1664,18 @@
 * dd033_set.sh: census of the five runs with one window (6-46 min; MS starts at 6 min), RFMS,
   noise 3000, max shift 10 (as MS113), --lag auto with the FLD trace; dd033_gather.sbatch runs
   after all five and packs logs, FLD tables and 15-30 / 30-50 ppm band lists into one archive.
+
+## 2026-12-07 (34): the lab's RFMS glycan list (PXD078897)
+
+* RFMS_Glycans_PrecursorDatabase.xlsx: two sheets, "164 mammalian N-glycans" (492 rows) and
+  "71 bovine plasma N-glycans" (213 rows); each composition at [M+H]+, [M+2H]2+ and [M+3H]3+
+  only, with no Na, K, NH4 or other carrier forms. Converted to
+  data/catalog/pxd078897_rfms_glycan_db.tsv (Fuc written as dHex).
+* Their m/z values sit a constant 3.24 mDa (median, range 3.19-3.30) below ours in neutral mass
+  at every charge, so 0.6-6.2 ppm low (largest at small m/z). Ours follow from C17H21N5O net
+  for RFMS (HexNAc1 [M+H]+ 533.2718 vs their 533.2686); the cause of their offset is not known.
+* Inside the census search space (Hex 3-9, HexNAc 2-6, dHex 0-1, NeuAc 0-4, NeuGc 0-1):
+  106 of 164 mammalian compositions; outside: HexNAc > 6 (45), Hex > 9 (10), Hex < 3 (8),
+  HexNAc < 2 (2). Bovine: 60 of 71 inside; outside Hex < 3 (6), HexNAc < 2 (2), NeuAc > 4 (3),
+  NeuGc > 1 (2).
+* scripts/db_overlap.py compares confident species with the list; dd033_gather runs it.

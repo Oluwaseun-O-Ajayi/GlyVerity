@@ -1,0 +1,706 @@
+sheet	name	composition	charge	precursor_mz
+164 mammalian N-glycans	HexNAc(1)	HexNAc1	3	178.4277
+164 mammalian N-glycans	HexNAc(1)	HexNAc1	2	267.1379
+164 mammalian N-glycans	HexNAc(1)	HexNAc1	1	533.2686
+164 mammalian N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	3	227.1137
+164 mammalian N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	2	340.1669
+164 mammalian N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	1	679.3265
+164 mammalian N-glycans	HexNAc(10)Hex(10)Fuc(1)	Hex10HexNAc10dHex1	3	1376.5279
+164 mammalian N-glycans	HexNAc(10)Hex(10)Fuc(1)	Hex10HexNAc10dHex1	2	2064.2882
+164 mammalian N-glycans	HexNAc(10)Hex(10)Fuc(1)	Hex10HexNAc10dHex1	1	4127.5691
+164 mammalian N-glycans	HexNAc(10)Hex(7)	Hex7HexNAc10	3	1165.7891
+164 mammalian N-glycans	HexNAc(10)Hex(7)	Hex7HexNAc10	2	1748.1800
+164 mammalian N-glycans	HexNAc(10)Hex(7)	Hex7HexNAc10	1	3495.3527
+164 mammalian N-glycans	HexNAc(11)Hex(11)NeuAc(1)	Hex11HexNAc11NeuAc1	3	1546.5844
+164 mammalian N-glycans	HexNAc(11)Hex(11)NeuAc(1)	Hex11HexNAc11NeuAc1	2	2319.3730
+164 mammalian N-glycans	HexNAc(11)Hex(11)NeuAc(1)	Hex11HexNAc11NeuAc1	1	4637.7388
+164 mammalian N-glycans	HexNAc(2)	HexNAc2	3	246.1208
+164 mammalian N-glycans	HexNAc(2)	HexNAc2	2	368.6776
+164 mammalian N-glycans	HexNAc(2)	HexNAc2	1	736.3479
+164 mammalian N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	3	294.8068
+164 mammalian N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	2	441.7066
+164 mammalian N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	1	882.4059
+164 mammalian N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	3	300.1384
+164 mammalian N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	2	449.7040
+164 mammalian N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	1	898.4008
+164 mammalian N-glycans	HexNAc(2)Hex(1)Fuc(1)	Hex1HexNAc2dHex1	3	348.8244
+164 mammalian N-glycans	HexNAc(2)Hex(1)Fuc(1)	Hex1HexNAc2dHex1	2	522.7330
+164 mammalian N-glycans	HexNAc(2)Hex(1)Fuc(1)	Hex1HexNAc2dHex1	1	1044.4587
+164 mammalian N-glycans	HexNAc(2)Hex(10)	Hex10HexNAc2	3	786.2969
+164 mammalian N-glycans	HexNAc(2)Hex(10)	Hex10HexNAc2	2	1178.9417
+164 mammalian N-glycans	HexNAc(2)Hex(10)	Hex10HexNAc2	1	2356.8762
+164 mammalian N-glycans	HexNAc(2)Hex(11)	Hex11HexNAc2	3	840.3145
+164 mammalian N-glycans	HexNAc(2)Hex(11)	Hex11HexNAc2	2	1259.9681
+164 mammalian N-glycans	HexNAc(2)Hex(11)	Hex11HexNAc2	1	2518.9290
+164 mammalian N-glycans	HexNAc(2)Hex(12)	Hex12HexNAc2	3	894.3321
+164 mammalian N-glycans	HexNAc(2)Hex(12)	Hex12HexNAc2	2	1340.9946
+164 mammalian N-glycans	HexNAc(2)Hex(12)	Hex12HexNAc2	1	2680.9818
+164 mammalian N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	3	354.1561
+164 mammalian N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	2	530.7304
+164 mammalian N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	1	1060.4536
+164 mammalian N-glycans	HexNAc(2)Hex(2)Fuc(1)	Hex2HexNAc2dHex1	3	402.8420
+164 mammalian N-glycans	HexNAc(2)Hex(2)Fuc(1)	Hex2HexNAc2dHex1	2	603.7594
+164 mammalian N-glycans	HexNAc(2)Hex(2)Fuc(1)	Hex2HexNAc2dHex1	1	1206.5115
+164 mammalian N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	3	408.1737
+164 mammalian N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	2	611.7568
+164 mammalian N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	1	1222.5064
+164 mammalian N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	3	456.8596
+164 mammalian N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	2	684.7858
+164 mammalian N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	1	1368.5643
+164 mammalian N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	3	462.1913
+164 mammalian N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	2	692.7833
+164 mammalian N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	1	1384.5592
+164 mammalian N-glycans	HexNAc(2)Hex(4)Fuc(1)	Hex4HexNAc2dHex1	3	510.8772
+164 mammalian N-glycans	HexNAc(2)Hex(4)Fuc(1)	Hex4HexNAc2dHex1	2	765.8122
+164 mammalian N-glycans	HexNAc(2)Hex(4)Fuc(1)	Hex4HexNAc2dHex1	1	1530.6172
+164 mammalian N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	3	516.2089
+164 mammalian N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	2	773.8097
+164 mammalian N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	1	1546.6121
+164 mammalian N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	3	564.8948
+164 mammalian N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	2	846.8386
+164 mammalian N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	1	1692.6700
+164 mammalian N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	3	570.2265
+164 mammalian N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	2	854.8361
+164 mammalian N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	1	1708.6649
+164 mammalian N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	3	624.2441
+164 mammalian N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	2	935.8625
+164 mammalian N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	1	1870.7177
+164 mammalian N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	3	678.2617
+164 mammalian N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	2	1016.8889
+164 mammalian N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	1	2032.7705
+164 mammalian N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	3	732.2793
+164 mammalian N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	2	1097.9153
+164 mammalian N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	1	2194.8234
+164 mammalian N-glycans	HexNAc(3)Hex(3)	Hex3HexNAc3	3	475.8668
+164 mammalian N-glycans	HexNAc(3)Hex(3)	Hex3HexNAc3	2	713.2965
+164 mammalian N-glycans	HexNAc(3)Hex(3)	Hex3HexNAc3	1	1425.5858
+164 mammalian N-glycans	HexNAc(3)Hex(3)Fuc(1)	Hex3HexNAc3dHex1	3	524.5528
+164 mammalian N-glycans	HexNAc(3)Hex(3)Fuc(1)	Hex3HexNAc3dHex1	2	786.3255
+164 mammalian N-glycans	HexNAc(3)Hex(3)Fuc(1)	Hex3HexNAc3dHex1	1	1571.6437
+164 mammalian N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	3	529.8844
+164 mammalian N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	2	794.3229
+164 mammalian N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	1	1587.6386
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)	Hex4HexNAc3dHex1	3	578.5704
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)	Hex4HexNAc3dHex1	2	867.3519
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)	Hex4HexNAc3dHex1	1	1733.6965
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc3dHex1NeuAc1	3	675.6022
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc3dHex1NeuAc1	2	1012.8996
+164 mammalian N-glycans	HexNAc(3)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc3dHex1NeuAc1	1	2024.7919
+164 mammalian N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	3	626.9162
+164 mammalian N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	2	939.8707
+164 mammalian N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	1	1878.7340
+164 mammalian N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	3	583.9020
+164 mammalian N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	2	875.3494
+164 mammalian N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	1	1749.6914
+164 mammalian N-glycans	HexNAc(3)Hex(5)Fuc(1)	Hex5HexNAc3dHex1	3	632.5880
+164 mammalian N-glycans	HexNAc(3)Hex(5)Fuc(1)	Hex5HexNAc3dHex1	2	948.3783
+164 mammalian N-glycans	HexNAc(3)Hex(5)Fuc(1)	Hex5HexNAc3dHex1	1	1895.7494
+164 mammalian N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	3	680.9338
+164 mammalian N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	2	1020.8971
+164 mammalian N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	1	2040.7869
+164 mammalian N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	3	637.9196
+164 mammalian N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	2	956.3758
+164 mammalian N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	1	1911.7443
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)	Hex6HexNAc3dHex1	3	686.6056
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)	Hex6HexNAc3dHex1	2	1029.4047
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)	Hex6HexNAc3dHex1	1	2057.8022
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	3	783.6374
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	2	1174.9524
+164 mammalian N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	1	2348.8976
+164 mammalian N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	3	734.9514
+164 mammalian N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	2	1101.9235
+164 mammalian N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	1	2202.8397
+164 mammalian N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	3	543.5599
+164 mammalian N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	2	814.8362
+164 mammalian N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	1	1628.6652
+164 mammalian N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	3	592.2459
+164 mammalian N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	2	887.8652
+164 mammalian N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	1	1774.7231
+164 mammalian N-glycans	HexNAc(4)Hex(3)NeuAc(1)	Hex3HexNAc4NeuAc1	3	640.5917
+164 mammalian N-glycans	HexNAc(4)Hex(3)NeuAc(1)	Hex3HexNAc4NeuAc1	2	960.3839
+164 mammalian N-glycans	HexNAc(4)Hex(3)NeuAc(1)	Hex3HexNAc4NeuAc1	1	1919.7606
+164 mammalian N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	3	597.5775
+164 mammalian N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	2	895.8626
+164 mammalian N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	1	1790.7180
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	3	646.2635
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	2	968.8916
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	1	1936.7759
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc4dHex1NeuAc1	3	743.2953
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc4dHex1NeuAc1	2	1114.4393
+164 mammalian N-glycans	HexNAc(4)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc4dHex1NeuAc1	1	2227.8713
+164 mammalian N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	3	694.6093
+164 mammalian N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	2	1041.4103
+164 mammalian N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	1	2081.8134
+164 mammalian N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	3	651.5951
+164 mammalian N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	2	976.8890
+164 mammalian N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	1	1952.7708
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	3	700.2811
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	2	1049.9180
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	1	2098.8287
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	3	797.3129
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	2	1195.4657
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	1	2389.9241
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	3	894.3447
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	2	1341.0134
+164 mammalian N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	1	2681.0196
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	3	748.6269
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	2	1122.4368
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	1	2243.8662
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	3	845.6587
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	2	1267.9845
+164 mammalian N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	1	2534.9616
+164 mammalian N-glycans	HexNAc(4)Hex(6)	Hex6HexNAc4	3	705.6127
+164 mammalian N-glycans	HexNAc(4)Hex(6)	Hex6HexNAc4	2	1057.9155
+164 mammalian N-glycans	HexNAc(4)Hex(6)	Hex6HexNAc4	1	2114.8236
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)	Hex6HexNAc4dHex1	3	754.2987
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)	Hex6HexNAc4dHex1	2	1130.9444
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)	Hex6HexNAc4dHex1	1	2260.8815
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	3	851.3305
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	2	1276.4921
+164 mammalian N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	1	2551.9770
+164 mammalian N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	3	802.6445
+164 mammalian N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	2	1203.4632
+164 mammalian N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	1	2405.9191
+164 mammalian N-glycans	HexNAc(4)Hex(7)	Hex7HexNAc4	3	759.6303
+164 mammalian N-glycans	HexNAc(4)Hex(7)	Hex7HexNAc4	2	1138.9419
+164 mammalian N-glycans	HexNAc(4)Hex(7)	Hex7HexNAc4	1	2276.8765
+164 mammalian N-glycans	HexNAc(4)Hex(7)Fuc(1)	Hex7HexNAc4dHex1	3	808.3163
+164 mammalian N-glycans	HexNAc(4)Hex(7)Fuc(1)	Hex7HexNAc4dHex1	2	1211.9708
+164 mammalian N-glycans	HexNAc(4)Hex(7)Fuc(1)	Hex7HexNAc4dHex1	1	2422.9344
+164 mammalian N-glycans	HexNAc(4)Hex(7)NeuAc(1)	Hex7HexNAc4NeuAc1	3	856.6621
+164 mammalian N-glycans	HexNAc(4)Hex(7)NeuAc(1)	Hex7HexNAc4NeuAc1	2	1284.4896
+164 mammalian N-glycans	HexNAc(4)Hex(7)NeuAc(1)	Hex7HexNAc4NeuAc1	1	2567.9719
+164 mammalian N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	3	611.2530
+164 mammalian N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	2	916.3759
+164 mammalian N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	1	1831.7445
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)	Hex3HexNAc5dHex1	3	659.9390
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)	Hex3HexNAc5dHex1	2	989.4049
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)	Hex3HexNAc5dHex1	1	1977.8024
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc5dHex1NeuAc1	3	756.9708
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc5dHex1NeuAc1	2	1134.9526
+164 mammalian N-glycans	HexNAc(5)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc5dHex1NeuAc1	1	2268.8979
+164 mammalian N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	3	665.2706
+164 mammalian N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	2	997.4023
+164 mammalian N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	1	1993.7974
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)	Hex4HexNAc5dHex1	3	713.9566
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)	Hex4HexNAc5dHex1	2	1070.4313
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)	Hex4HexNAc5dHex1	1	2139.8553
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc5dHex1NeuAc1	3	810.9884
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc5dHex1NeuAc1	2	1215.9790
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(1)	Hex4HexNAc5dHex1NeuAc1	1	2430.9507
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(2)	Hex4HexNAc5dHex1NeuAc2	3	908.0202
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(2)	Hex4HexNAc5dHex1NeuAc2	2	1361.5267
+164 mammalian N-glycans	HexNAc(5)Hex(4)Fuc(1)NeuAc(2)	Hex4HexNAc5dHex1NeuAc2	1	2722.0461
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(1)	Hex4HexNAc5NeuAc1	3	762.3024
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(1)	Hex4HexNAc5NeuAc1	2	1142.9500
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(1)	Hex4HexNAc5NeuAc1	1	2284.8928
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(2)	Hex4HexNAc5NeuAc2	3	859.3343
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(2)	Hex4HexNAc5NeuAc2	2	1288.4977
+164 mammalian N-glycans	HexNAc(5)Hex(4)NeuAc(2)	Hex4HexNAc5NeuAc2	1	2575.9882
+164 mammalian N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	3	719.2882
+164 mammalian N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	2	1078.4287
+164 mammalian N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	1	2155.8502
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	3	767.9742
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	2	1151.4577
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	1	2301.9081
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc5dHex1NeuAc1	3	865.0060
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc5dHex1NeuAc1	2	1297.0054
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc5dHex1NeuAc1	1	2593.0035
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc5dHex1NeuAc2	3	962.0378
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc5dHex1NeuAc2	2	1442.5531
+164 mammalian N-glycans	HexNAc(5)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc5dHex1NeuAc2	1	2884.0989
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	3	816.3201
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	2	1223.9764
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	1	2446.9456
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(2)	Hex5HexNAc5NeuAc2	3	913.3519
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(2)	Hex5HexNAc5NeuAc2	2	1369.5241
+164 mammalian N-glycans	HexNAc(5)Hex(5)NeuAc(2)	Hex5HexNAc5NeuAc2	1	2738.0410
+164 mammalian N-glycans	HexNAc(5)Hex(6)	Hex6HexNAc5	3	773.3059
+164 mammalian N-glycans	HexNAc(5)Hex(6)	Hex6HexNAc5	2	1159.4551
+164 mammalian N-glycans	HexNAc(5)Hex(6)	Hex6HexNAc5	1	2317.9030
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)	Hex6HexNAc5dHex1	3	821.9918
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)	Hex6HexNAc5dHex1	2	1232.4841
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)	Hex6HexNAc5dHex1	1	2463.9609
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	3	919.0236
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	2	1378.0318
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	1	2755.0563
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	3	1016.0554
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	2	1523.5795
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	1	3046.1518
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	3	1113.0872
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	2	1669.1272
+164 mammalian N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	1	3337.2472
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	3	870.3377
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	2	1305.0029
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	1	2608.9984
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	3	967.3695
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	2	1450.5506
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	1	2900.0938
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	3	1064.4013
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	2	1596.0983
+164 mammalian N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	1	3191.1893
+164 mammalian N-glycans	HexNAc(5)Hex(7)	Hex7HexNAc5	3	827.3235
+164 mammalian N-glycans	HexNAc(5)Hex(7)	Hex7HexNAc5	2	1240.4816
+164 mammalian N-glycans	HexNAc(5)Hex(7)	Hex7HexNAc5	1	2479.9558
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)	Hex7HexNAc5dHex1	3	876.0094
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)	Hex7HexNAc5dHex1	2	1313.5105
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)	Hex7HexNAc5dHex1	1	2626.0137
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc5dHex1NeuAc1	3	973.0412
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc5dHex1NeuAc1	2	1459.0582
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc5dHex1NeuAc1	1	2917.1092
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc5dHex1NeuAc2	3	1070.0730
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc5dHex1NeuAc2	2	1604.6059
+164 mammalian N-glycans	HexNAc(5)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc5dHex1NeuAc2	1	3208.2046
+164 mammalian N-glycans	HexNAc(5)Hex(8)	Hex8HexNAc5	3	881.3411
+164 mammalian N-glycans	HexNAc(5)Hex(8)	Hex8HexNAc5	2	1321.5080
+164 mammalian N-glycans	HexNAc(5)Hex(8)	Hex8HexNAc5	1	2642.0087
+164 mammalian N-glycans	HexNAc(5)Hex(8)Fuc(1)	Hex8HexNAc5dHex1	3	930.0270
+164 mammalian N-glycans	HexNAc(5)Hex(8)Fuc(1)	Hex8HexNAc5dHex1	2	1394.5369
+164 mammalian N-glycans	HexNAc(5)Hex(8)Fuc(1)	Hex8HexNAc5dHex1	1	2788.0666
+164 mammalian N-glycans	HexNAc(5)Hex(9)Fuc(1)	Hex9HexNAc5dHex1	3	984.0446
+164 mammalian N-glycans	HexNAc(5)Hex(9)Fuc(1)	Hex9HexNAc5dHex1	2	1475.5633
+164 mammalian N-glycans	HexNAc(5)Hex(9)Fuc(1)	Hex9HexNAc5dHex1	1	2950.1194
+164 mammalian N-glycans	HexNAc(6)Hex(10)Fuc(1)NeuAc(1)	Hex10HexNAc6dHex1NeuAc1	3	1202.7872
+164 mammalian N-glycans	HexNAc(6)Hex(10)Fuc(1)NeuAc(1)	Hex10HexNAc6dHex1NeuAc1	2	1803.6771
+164 mammalian N-glycans	HexNAc(6)Hex(10)Fuc(1)NeuAc(1)	Hex10HexNAc6dHex1NeuAc1	1	3606.3470
+164 mammalian N-glycans	HexNAc(6)Hex(11)Fuc(1)	Hex11HexNAc6dHex1	3	1159.7730
+164 mammalian N-glycans	HexNAc(6)Hex(11)Fuc(1)	Hex11HexNAc6dHex1	2	1739.1558
+164 mammalian N-glycans	HexNAc(6)Hex(11)Fuc(1)	Hex11HexNAc6dHex1	1	3477.3044
+164 mammalian N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	3	678.9462
+164 mammalian N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	2	1017.9156
+164 mammalian N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	1	2034.8239
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	3	727.6321
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	2	1090.9445
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	1	2180.8818
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	3	824.6639
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	2	1236.4923
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	1	2471.9772
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	3	921.6957
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	2	1382.0400
+164 mammalian N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	1	2763.0727
+164 mammalian N-glycans	HexNAc(6)Hex(4)	Hex4HexNAc6	3	732.9638
+164 mammalian N-glycans	HexNAc(6)Hex(4)	Hex4HexNAc6	2	1098.9420
+164 mammalian N-glycans	HexNAc(6)Hex(4)	Hex4HexNAc6	1	2196.8767
+164 mammalian N-glycans	HexNAc(6)Hex(4)Fuc(1)	Hex4HexNAc6dHex1	3	781.6497
+164 mammalian N-glycans	HexNAc(6)Hex(4)Fuc(1)	Hex4HexNAc6dHex1	2	1171.9710
+164 mammalian N-glycans	HexNAc(6)Hex(4)Fuc(1)	Hex4HexNAc6dHex1	1	2342.9346
+164 mammalian N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	3	829.9956
+164 mammalian N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	2	1244.4897
+164 mammalian N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	1	2487.9722
+164 mammalian N-glycans	HexNAc(6)Hex(5)	Hex5HexNAc6	3	786.9814
+164 mammalian N-glycans	HexNAc(6)Hex(5)	Hex5HexNAc6	2	1179.9684
+164 mammalian N-glycans	HexNAc(6)Hex(5)	Hex5HexNAc6	1	2358.9296
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)	Hex5HexNAc6dHex1	3	835.6673
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)	Hex5HexNAc6dHex1	2	1252.9974
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)	Hex5HexNAc6dHex1	1	2504.9875
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc6dHex1NeuAc1	3	932.6991
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc6dHex1NeuAc1	2	1398.5451
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc6dHex1NeuAc1	1	2796.0829
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc6dHex1NeuAc2	3	1029.7310
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc6dHex1NeuAc2	2	1544.0928
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc6dHex1NeuAc2	1	3087.1783
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(3)	Hex5HexNAc6dHex1NeuAc3	3	1126.7628
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(3)	Hex5HexNAc6dHex1NeuAc3	2	1689.6405
+164 mammalian N-glycans	HexNAc(6)Hex(5)Fuc(1)NeuAc(3)	Hex5HexNAc6dHex1NeuAc3	1	3378.2737
+164 mammalian N-glycans	HexNAc(6)Hex(6)	Hex6HexNAc6	3	840.9990
+164 mammalian N-glycans	HexNAc(6)Hex(6)	Hex6HexNAc6	2	1260.9948
+164 mammalian N-glycans	HexNAc(6)Hex(6)	Hex6HexNAc6	1	2520.9824
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)	Hex6HexNAc6dHex1	3	889.6849
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)	Hex6HexNAc6dHex1	2	1334.0238
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)	Hex6HexNAc6dHex1	1	2667.0403
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc6dHex1NeuAc1	3	986.7168
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc6dHex1NeuAc1	2	1479.5715
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc6dHex1NeuAc1	1	2958.1357
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc6dHex1NeuAc2	3	1083.7486
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc6dHex1NeuAc2	2	1625.1192
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc6dHex1NeuAc2	1	3249.2311
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc6dHex1NeuAc3	3	1180.7804
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc6dHex1NeuAc3	2	1770.6669
+164 mammalian N-glycans	HexNAc(6)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc6dHex1NeuAc3	1	3540.3265
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(1)	Hex6HexNAc6NeuAc1	3	938.0308
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(1)	Hex6HexNAc6NeuAc1	2	1406.5425
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(1)	Hex6HexNAc6NeuAc1	1	2812.0778
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(2)	Hex6HexNAc6NeuAc2	3	1035.0626
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(2)	Hex6HexNAc6NeuAc2	2	1552.0902
+164 mammalian N-glycans	HexNAc(6)Hex(6)NeuAc(2)	Hex6HexNAc6NeuAc2	1	3103.1732
+164 mammalian N-glycans	HexNAc(6)Hex(7)	Hex7HexNAc6	3	895.0166
+164 mammalian N-glycans	HexNAc(6)Hex(7)	Hex7HexNAc6	2	1342.0212
+164 mammalian N-glycans	HexNAc(6)Hex(7)	Hex7HexNAc6	1	2683.0352
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)	Hex7HexNAc6dHex1	3	943.7026
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)	Hex7HexNAc6dHex1	2	1415.0502
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)	Hex7HexNAc6dHex1	1	2829.0931
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc6dHex1NeuAc1	3	1040.7344
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc6dHex1NeuAc1	2	1560.5979
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(1)	Hex7HexNAc6dHex1NeuAc1	1	3120.1885
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc6dHex1NeuAc2	3	1137.7662
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc6dHex1NeuAc2	2	1706.1456
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc6dHex1NeuAc2	1	3411.2840
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	3	1234.7980
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	2	1851.6933
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	1	3702.3794
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	3	1331.8298
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	2	1997.2410
+164 mammalian N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	1	3993.4748
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(1)	Hex7HexNAc6NeuAc1	3	992.0484
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(1)	Hex7HexNAc6NeuAc1	2	1487.5690
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(1)	Hex7HexNAc6NeuAc1	1	2974.1306
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(2)	Hex7HexNAc6NeuAc2	3	1089.0802
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(2)	Hex7HexNAc6NeuAc2	2	1633.1167
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(2)	Hex7HexNAc6NeuAc2	1	3265.2260
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	3	1186.1120
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	2	1778.6644
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	1	3556.3215
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	3	1283.1438
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	2	1924.2121
+164 mammalian N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	1	3847.4169
+164 mammalian N-glycans	HexNAc(6)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc6dHex1NeuAc1	3	1094.7520
+164 mammalian N-glycans	HexNAc(6)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc6dHex1NeuAc1	2	1641.6243
+164 mammalian N-glycans	HexNAc(6)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc6dHex1NeuAc1	1	3282.2414
+164 mammalian N-glycans	HexNAc(6)Hex(8)NeuAc(1)	Hex8HexNAc6NeuAc1	3	1046.0660
+164 mammalian N-glycans	HexNAc(6)Hex(8)NeuAc(1)	Hex8HexNAc6NeuAc1	2	1568.5954
+164 mammalian N-glycans	HexNAc(6)Hex(8)NeuAc(1)	Hex8HexNAc6NeuAc1	1	3136.1835
+164 mammalian N-glycans	HexNAc(6)Hex(9)	Hex9HexNAc6	3	1003.0518
+164 mammalian N-glycans	HexNAc(6)Hex(9)	Hex9HexNAc6	2	1504.0741
+164 mammalian N-glycans	HexNAc(6)Hex(9)	Hex9HexNAc6	1	3007.1409
+164 mammalian N-glycans	HexNAc(6)Hex(9)Fuc(1)NeuAc(2)	Hex9HexNAc6dHex1NeuAc2	3	1245.8014
+164 mammalian N-glycans	HexNAc(6)Hex(9)Fuc(1)NeuAc(2)	Hex9HexNAc6dHex1NeuAc2	2	1868.1984
+164 mammalian N-glycans	HexNAc(6)Hex(9)Fuc(1)NeuAc(2)	Hex9HexNAc6dHex1NeuAc2	1	3735.3896
+164 mammalian N-glycans	HexNAc(7)Hex(3)	Hex3HexNAc7	3	746.6393
+164 mammalian N-glycans	HexNAc(7)Hex(3)	Hex3HexNAc7	2	1119.4553
+164 mammalian N-glycans	HexNAc(7)Hex(3)	Hex3HexNAc7	1	2237.9033
+164 mammalian N-glycans	HexNAc(7)Hex(3)Fuc(1)	Hex3HexNAc7dHex1	3	795.3252
+164 mammalian N-glycans	HexNAc(7)Hex(3)Fuc(1)	Hex3HexNAc7dHex1	2	1192.4842
+164 mammalian N-glycans	HexNAc(7)Hex(3)Fuc(1)	Hex3HexNAc7dHex1	1	2383.9612
+164 mammalian N-glycans	HexNAc(7)Hex(4)	Hex4HexNAc7	3	800.6569
+164 mammalian N-glycans	HexNAc(7)Hex(4)	Hex4HexNAc7	2	1200.4817
+164 mammalian N-glycans	HexNAc(7)Hex(4)	Hex4HexNAc7	1	2399.9561
+164 mammalian N-glycans	HexNAc(7)Hex(4)Fuc(1)	Hex4HexNAc7dHex1	3	849.3429
+164 mammalian N-glycans	HexNAc(7)Hex(4)Fuc(1)	Hex4HexNAc7dHex1	2	1273.5106
+164 mammalian N-glycans	HexNAc(7)Hex(4)Fuc(1)	Hex4HexNAc7dHex1	1	2546.0140
+164 mammalian N-glycans	HexNAc(7)Hex(6)	Hex6HexNAc7	3	908.6921
+164 mammalian N-glycans	HexNAc(7)Hex(6)	Hex6HexNAc7	2	1362.5345
+164 mammalian N-glycans	HexNAc(7)Hex(6)	Hex6HexNAc7	1	2724.0618
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)	Hex6HexNAc7dHex1	3	957.3781
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)	Hex6HexNAc7dHex1	2	1435.5635
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)	Hex6HexNAc7dHex1	1	2870.1197
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc7dHex1NeuAc4	3	1345.5053
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc7dHex1NeuAc4	2	2017.7543
+164 mammalian N-glycans	HexNAc(7)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc7dHex1NeuAc4	1	4034.5013
+164 mammalian N-glycans	HexNAc(7)Hex(7)	Hex7HexNAc7	3	962.7097
+164 mammalian N-glycans	HexNAc(7)Hex(7)	Hex7HexNAc7	2	1443.5609
+164 mammalian N-glycans	HexNAc(7)Hex(7)	Hex7HexNAc7	1	2886.1146
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)	Hex7HexNAc7dHex1	3	1011.3957
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)	Hex7HexNAc7dHex1	2	1516.5899
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)	Hex7HexNAc7dHex1	1	3032.1725
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc7dHex1NeuAc2	3	1205.4593
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc7dHex1NeuAc2	2	1807.6853
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(2)	Hex7HexNAc7dHex1NeuAc2	1	3614.3633
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc7dHex1NeuAc3	3	1302.4911
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc7dHex1NeuAc3	2	1953.2330
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc7dHex1NeuAc3	1	3905.4587
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc7dHex1NeuAc4	3	1399.5229
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc7dHex1NeuAc4	2	2098.7807
+164 mammalian N-glycans	HexNAc(7)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc7dHex1NeuAc4	1	4196.5542
+164 mammalian N-glycans	HexNAc(7)Hex(8)	Hex8HexNAc7	3	1016.7273
+164 mammalian N-glycans	HexNAc(7)Hex(8)	Hex8HexNAc7	2	1524.5873
+164 mammalian N-glycans	HexNAc(7)Hex(8)	Hex8HexNAc7	1	3048.1674
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)	Hex8HexNAc7dHex1	3	1065.4133
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)	Hex8HexNAc7dHex1	2	1597.6163
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)	Hex8HexNAc7dHex1	1	3194.2253
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc7dHex1NeuAc1	3	1162.4451
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc7dHex1NeuAc1	2	1743.1640
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(1)	Hex8HexNAc7dHex1NeuAc1	1	3485.3207
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(2)	Hex8HexNAc7dHex1NeuAc2	3	1259.4769
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(2)	Hex8HexNAc7dHex1NeuAc2	2	1888.7117
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(2)	Hex8HexNAc7dHex1NeuAc2	1	3776.4161
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(3)	Hex8HexNAc7dHex1NeuAc3	3	1356.5087
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(3)	Hex8HexNAc7dHex1NeuAc3	2	2034.2594
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(3)	Hex8HexNAc7dHex1NeuAc3	1	4067.5116
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(4)	Hex8HexNAc7dHex1NeuAc4	3	1453.5405
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(4)	Hex8HexNAc7dHex1NeuAc4	2	2179.8071
+164 mammalian N-glycans	HexNAc(7)Hex(8)Fuc(1)NeuAc(4)	Hex8HexNAc7dHex1NeuAc4	1	4358.6070
+164 mammalian N-glycans	HexNAc(7)Hex(8)NeuAc(1)	Hex8HexNAc7NeuAc1	3	1113.7591
+164 mammalian N-glycans	HexNAc(7)Hex(8)NeuAc(1)	Hex8HexNAc7NeuAc1	2	1670.1350
+164 mammalian N-glycans	HexNAc(7)Hex(8)NeuAc(1)	Hex8HexNAc7NeuAc1	1	3339.2628
+164 mammalian N-glycans	HexNAc(8)Hex(3)	Hex3HexNAc8	3	814.3324
+164 mammalian N-glycans	HexNAc(8)Hex(3)	Hex3HexNAc8	2	1220.9950
+164 mammalian N-glycans	HexNAc(8)Hex(3)	Hex3HexNAc8	1	2440.9827
+164 mammalian N-glycans	HexNAc(8)Hex(3)Fuc(1)	Hex3HexNAc8dHex1	3	863.0184
+164 mammalian N-glycans	HexNAc(8)Hex(3)Fuc(1)	Hex3HexNAc8dHex1	2	1294.0239
+164 mammalian N-glycans	HexNAc(8)Hex(3)Fuc(1)	Hex3HexNAc8dHex1	1	2587.0406
+164 mammalian N-glycans	HexNAc(8)Hex(4)	Hex4HexNAc8	3	868.3500
+164 mammalian N-glycans	HexNAc(8)Hex(4)	Hex4HexNAc8	2	1302.0214
+164 mammalian N-glycans	HexNAc(8)Hex(4)	Hex4HexNAc8	1	2603.0355
+164 mammalian N-glycans	HexNAc(8)Hex(5)	Hex5HexNAc8	3	922.3676
+164 mammalian N-glycans	HexNAc(8)Hex(5)	Hex5HexNAc8	2	1383.0478
+164 mammalian N-glycans	HexNAc(8)Hex(5)	Hex5HexNAc8	1	2765.0883
+164 mammalian N-glycans	HexNAc(8)Hex(5)Fuc(1)	Hex5HexNAc8dHex1	3	971.0536
+164 mammalian N-glycans	HexNAc(8)Hex(5)Fuc(1)	Hex5HexNAc8dHex1	2	1456.0767
+164 mammalian N-glycans	HexNAc(8)Hex(5)Fuc(1)	Hex5HexNAc8dHex1	1	2911.1462
+164 mammalian N-glycans	HexNAc(8)Hex(6)	Hex6HexNAc8	3	976.3852
+164 mammalian N-glycans	HexNAc(8)Hex(6)	Hex6HexNAc8	2	1464.0742
+164 mammalian N-glycans	HexNAc(8)Hex(6)	Hex6HexNAc8	1	2927.1411
+164 mammalian N-glycans	HexNAc(8)Hex(7)	Hex7HexNAc8	3	1030.4028
+164 mammalian N-glycans	HexNAc(8)Hex(7)	Hex7HexNAc8	2	1545.1006
+164 mammalian N-glycans	HexNAc(8)Hex(7)	Hex7HexNAc8	1	3089.1940
+164 mammalian N-glycans	HexNAc(8)Hex(8)	Hex8HexNAc8	3	1084.4204
+164 mammalian N-glycans	HexNAc(8)Hex(8)	Hex8HexNAc8	2	1626.1270
+164 mammalian N-glycans	HexNAc(8)Hex(8)	Hex8HexNAc8	1	3251.2468
+164 mammalian N-glycans	HexNAc(8)Hex(8)Fuc(1)	Hex8HexNAc8dHex1	3	1133.1064
+164 mammalian N-glycans	HexNAc(8)Hex(8)Fuc(1)	Hex8HexNAc8dHex1	2	1699.1560
+164 mammalian N-glycans	HexNAc(8)Hex(8)Fuc(1)	Hex8HexNAc8dHex1	1	3397.3047
+164 mammalian N-glycans	HexNAc(8)Hex(9)	Hex9HexNAc8	3	1138.4381
+164 mammalian N-glycans	HexNAc(8)Hex(9)	Hex9HexNAc8	2	1707.1534
+164 mammalian N-glycans	HexNAc(8)Hex(9)	Hex9HexNAc8	1	3413.2996
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)	Hex9HexNAc8dHex1	3	1187.1240
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)	Hex9HexNAc8dHex1	2	1780.1824
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)	Hex9HexNAc8dHex1	1	3559.3575
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(3)	Hex9HexNAc8dHex1NeuAc3	3	1478.2194
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(3)	Hex9HexNAc8dHex1NeuAc3	2	2216.8255
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(3)	Hex9HexNAc8dHex1NeuAc3	1	4432.6438
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(4)	Hex9HexNAc8dHex1NeuAc4	3	1575.2512
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(4)	Hex9HexNAc8dHex1NeuAc4	2	2362.3732
+164 mammalian N-glycans	HexNAc(8)Hex(9)Fuc(1)NeuAc(4)	Hex9HexNAc8dHex1NeuAc4	1	4723.7392
+164 mammalian N-glycans	HexNAc(9)Hex(10)	Hex10HexNAc9	3	1260.1488
+164 mammalian N-glycans	HexNAc(9)Hex(10)	Hex10HexNAc9	2	1889.7195
+164 mammalian N-glycans	HexNAc(9)Hex(10)	Hex10HexNAc9	1	3778.4318
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)	Hex10HexNAc9dHex1	3	1308.8348
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)	Hex10HexNAc9dHex1	2	1962.7485
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)	Hex10HexNAc9dHex1	1	3924.4897
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)NeuAc(4)	Hex10HexNAc9dHex1NeuAc4	3	1696.9620
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)NeuAc(4)	Hex10HexNAc9dHex1NeuAc4	2	2544.9393
+164 mammalian N-glycans	HexNAc(9)Hex(10)Fuc(1)NeuAc(4)	Hex10HexNAc9dHex1NeuAc4	1	5088.8714
+164 mammalian N-glycans	HexNAc(9)Hex(3)	Hex3HexNAc9	3	882.0255
+164 mammalian N-glycans	HexNAc(9)Hex(3)	Hex3HexNAc9	2	1322.5347
+164 mammalian N-glycans	HexNAc(9)Hex(3)	Hex3HexNAc9	1	2644.0620
+164 mammalian N-glycans	HexNAc(9)Hex(3)Fuc(1)	Hex3HexNAc9dHex1	3	930.7115
+164 mammalian N-glycans	HexNAc(9)Hex(3)Fuc(1)	Hex3HexNAc9dHex1	2	1395.5636
+164 mammalian N-glycans	HexNAc(9)Hex(3)Fuc(1)	Hex3HexNAc9dHex1	1	2790.1199
+164 mammalian N-glycans	HexNAc(9)Hex(4)	Hex4HexNAc9	3	936.0431
+164 mammalian N-glycans	HexNAc(9)Hex(4)	Hex4HexNAc9	2	1403.5611
+164 mammalian N-glycans	HexNAc(9)Hex(4)	Hex4HexNAc9	1	2806.1149
+164 mammalian N-glycans	HexNAc(9)Hex(4)Fuc(1)	Hex4HexNAc9dHex1	3	984.7291
+164 mammalian N-glycans	HexNAc(9)Hex(4)Fuc(1)	Hex4HexNAc9dHex1	2	1476.5900
+164 mammalian N-glycans	HexNAc(9)Hex(4)Fuc(1)	Hex4HexNAc9dHex1	1	2952.1728
+164 mammalian N-glycans	HexNAc(9)Hex(6)	Hex6HexNAc9	3	1044.0784
+164 mammalian N-glycans	HexNAc(9)Hex(6)	Hex6HexNAc9	2	1565.6139
+164 mammalian N-glycans	HexNAc(9)Hex(6)	Hex6HexNAc9	1	3130.2205
+164 mammalian N-glycans	HexNAc(9)Hex(6)Fuc(1)	Hex6HexNAc9dHex1	3	1092.7643
+164 mammalian N-glycans	HexNAc(9)Hex(6)Fuc(1)	Hex6HexNAc9dHex1	2	1638.6428
+164 mammalian N-glycans	HexNAc(9)Hex(6)Fuc(1)	Hex6HexNAc9dHex1	1	3276.2784
+164 mammalian N-glycans	HexNAc(9)Hex(9)Fuc(1)	Hex9HexNAc9dHex1	3	1254.8171
+164 mammalian N-glycans	HexNAc(9)Hex(9)Fuc(1)	Hex9HexNAc9dHex1	2	1881.7221
+164 mammalian N-glycans	HexNAc(9)Hex(9)Fuc(1)	Hex9HexNAc9dHex1	1	3762.4369
+71 bovine plasma N-glycans	HexNAc(1)	HexNAc1	3	178.4277
+71 bovine plasma N-glycans	HexNAc(1)	HexNAc1	2	267.1379
+71 bovine plasma N-glycans	HexNAc(1)	HexNAc1	1	533.2686
+71 bovine plasma N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	3	227.1137
+71 bovine plasma N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	2	340.1669
+71 bovine plasma N-glycans	HexNAc(1)Fuc(1)	HexNAc1dHex1	1	679.3265
+71 bovine plasma N-glycans	HexNAc(2)	HexNAc2	3	246.1208
+71 bovine plasma N-glycans	HexNAc(2)	HexNAc2	2	368.6776
+71 bovine plasma N-glycans	HexNAc(2)	HexNAc2	1	736.3479
+71 bovine plasma N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	3	294.8068
+71 bovine plasma N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	2	441.7066
+71 bovine plasma N-glycans	HexNAc(2)Fuc(1)	HexNAc2dHex1	1	882.4059
+71 bovine plasma N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	3	300.1384
+71 bovine plasma N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	2	449.7040
+71 bovine plasma N-glycans	HexNAc(2)Hex(1)	Hex1HexNAc2	1	898.4008
+71 bovine plasma N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	3	354.1560
+71 bovine plasma N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	2	530.7304
+71 bovine plasma N-glycans	HexNAc(2)Hex(2)	Hex2HexNAc2	1	1060.4536
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	3	408.1737
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	2	611.7568
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)	Hex3HexNAc2	1	1222.5064
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	3	456.8596
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	2	684.7858
+71 bovine plasma N-glycans	HexNAc(2)Hex(3)Fuc(1)	Hex3HexNAc2dHex1	1	1368.5643
+71 bovine plasma N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	3	462.1913
+71 bovine plasma N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	2	692.7833
+71 bovine plasma N-glycans	HexNAc(2)Hex(4)	Hex4HexNAc2	1	1384.5592
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	3	516.2089
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	2	773.8097
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)	Hex5HexNAc2	1	1546.6121
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	3	564.8948
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	2	846.8386
+71 bovine plasma N-glycans	HexNAc(2)Hex(5)Fuc(1)	Hex5HexNAc2dHex1	1	1692.6700
+71 bovine plasma N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	3	570.2265
+71 bovine plasma N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	2	854.8361
+71 bovine plasma N-glycans	HexNAc(2)Hex(6)	Hex6HexNAc2	1	1708.6649
+71 bovine plasma N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	3	624.2441
+71 bovine plasma N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	2	935.8625
+71 bovine plasma N-glycans	HexNAc(2)Hex(7)	Hex7HexNAc2	1	1870.7177
+71 bovine plasma N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	3	678.2617
+71 bovine plasma N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	2	1016.8889
+71 bovine plasma N-glycans	HexNAc(2)Hex(8)	Hex8HexNAc2	1	2032.7705
+71 bovine plasma N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	3	732.2793
+71 bovine plasma N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	2	1097.9153
+71 bovine plasma N-glycans	HexNAc(2)Hex(9)	Hex9HexNAc2	1	2194.8234
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	3	529.8844
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	2	794.3229
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)	Hex4HexNAc3	1	1587.6386
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	3	626.9162
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	2	939.8707
+71 bovine plasma N-glycans	HexNAc(3)Hex(4)NeuAc(1)	Hex4HexNAc3NeuAc1	1	1878.7340
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	3	583.9020
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	2	875.3494
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)	Hex5HexNAc3	1	1749.6914
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	3	680.9338
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	2	1020.8971
+71 bovine plasma N-glycans	HexNAc(3)Hex(5)NeuAc(1)	Hex5HexNAc3NeuAc1	1	2040.7869
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	3	637.9196
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	2	956.3758
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)	Hex6HexNAc3	1	1911.7443
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	3	783.6374
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	2	1174.9524
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc3dHex1NeuAc1	1	2348.8976
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	3	734.9514
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	2	1101.9235
+71 bovine plasma N-glycans	HexNAc(3)Hex(6)NeuAc(1)	Hex6HexNAc3NeuAc1	1	2202.8397
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	3	543.5599
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	2	814.8362
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)	Hex3HexNAc4	1	1628.6652
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	3	592.2459
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	2	887.8652
+71 bovine plasma N-glycans	HexNAc(4)Hex(3)Fuc(1)	Hex3HexNAc4dHex1	1	1774.7231
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	3	597.5775
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	2	895.8626
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)	Hex4HexNAc4	1	1790.7180
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	3	646.2635
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	2	968.8916
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)Fuc(1)	Hex4HexNAc4dHex1	1	1936.7759
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	3	694.6093
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	2	1041.4103
+71 bovine plasma N-glycans	HexNAc(4)Hex(4)NeuAc(1)	Hex4HexNAc4NeuAc1	1	2081.8134
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	3	651.5951
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	2	976.8890
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)	Hex5HexNAc4	1	1952.7708
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	3	700.2811
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	2	1049.9180
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)	Hex5HexNAc4dHex1	1	2098.8287
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	3	797.3129
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	2	1195.4657
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(1)	Hex5HexNAc4dHex1NeuAc1	1	2389.9241
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	3	894.3447
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	2	1341.0134
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)Fuc(1)NeuAc(2)	Hex5HexNAc4dHex1NeuAc2	1	2681.0196
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	3	748.6269
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	2	1122.4368
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)	Hex5HexNAc4NeuAc1	1	2243.8662
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(1)	Hex5HexNAc4NeuAc1NeuGc1	3	850.9904
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(1)	Hex5HexNAc4NeuAc1NeuGc1	2	1275.9819
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(1)	Hex5HexNAc4NeuAc1NeuGc1	1	2550.9566
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(2)	Hex5HexNAc4NeuAc1NeuGc2	3	953.3538
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(2)	Hex5HexNAc4NeuAc1NeuGc2	2	1429.5271
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(1)NeuGc(2)	Hex5HexNAc4NeuAc1NeuGc2	1	2858.0469
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	3	845.6587
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	2	1267.9845
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)	Hex5HexNAc4NeuAc2	1	2534.9616
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)NeuGc(1)	Hex5HexNAc4NeuAc2NeuGc1	3	948.0222
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)NeuGc(1)	Hex5HexNAc4NeuAc2NeuGc1	2	1421.5296
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(2)NeuGc(1)	Hex5HexNAc4NeuAc2NeuGc1	1	2842.0520
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(3)	Hex5HexNAc4NeuAc3	3	942.6905
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(3)	Hex5HexNAc4NeuAc3	2	1413.5322
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(3)	Hex5HexNAc4NeuAc3	1	2826.0571
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(4)	Hex5HexNAc4NeuAc4	3	1039.7223
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(4)	Hex5HexNAc4NeuAc4	2	1559.0799
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuAc(4)	Hex5HexNAc4NeuAc4	1	3117.1525
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuGc(2)	Hex5HexNAc4NeuGc2	3	856.3220
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuGc(2)	Hex5HexNAc4NeuGc2	2	1283.9794
+71 bovine plasma N-glycans	HexNAc(4)Hex(5)NeuGc(2)	Hex5HexNAc4NeuGc2	1	2566.9515
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	3	851.3305
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	2	1276.4921
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc4dHex1NeuAc1	1	2551.9770
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	3	802.6445
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	2	1203.4632
+71 bovine plasma N-glycans	HexNAc(4)Hex(6)NeuAc(1)	Hex6HexNAc4NeuAc1	1	2405.9191
+71 bovine plasma N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	3	611.2530
+71 bovine plasma N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	2	916.3759
+71 bovine plasma N-glycans	HexNAc(5)Hex(3)	Hex3HexNAc5	1	1831.7445
+71 bovine plasma N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	3	665.2706
+71 bovine plasma N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	2	997.4023
+71 bovine plasma N-glycans	HexNAc(5)Hex(4)	Hex4HexNAc5	1	1993.7974
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	3	719.2882
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	2	1078.4287
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)	Hex5HexNAc5	1	2155.8502
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	3	767.9742
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	2	1151.4577
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)Fuc(1)	Hex5HexNAc5dHex1	1	2301.9081
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	3	816.3201
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	2	1223.9764
+71 bovine plasma N-glycans	HexNAc(5)Hex(5)NeuAc(1)	Hex5HexNAc5NeuAc1	1	2446.9456
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	3	919.0236
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	2	1378.0318
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(1)	Hex6HexNAc5dHex1NeuAc1	1	2755.0563
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	3	1016.0554
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	2	1523.5795
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(2)	Hex6HexNAc5dHex1NeuAc2	1	3046.1518
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	3	1113.0872
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	2	1669.1272
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(3)	Hex6HexNAc5dHex1NeuAc3	1	3337.2472
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc5dHex1NeuAc4	3	1210.1190
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc5dHex1NeuAc4	2	1814.6749
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(4)	Hex6HexNAc5dHex1NeuAc4	1	3628.3426
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(5)	Hex6HexNAc5dHex1NeuAc5	3	1307.1509
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(5)	Hex6HexNAc5dHex1NeuAc5	2	1960.2226
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuAc(5)	Hex6HexNAc5dHex1NeuAc5	1	3919.4380
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuGc(1)	Hex6HexNAc5dHex1NeuGc1	3	924.3553
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuGc(1)	Hex6HexNAc5dHex1NeuGc1	2	1386.0293
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)Fuc(1)NeuGc(1)	Hex6HexNAc5dHex1NeuGc1	1	2771.0512
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	3	870.3377
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	2	1305.0029
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)	Hex6HexNAc5NeuAc1	1	2608.9984
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)NeuGc(1)	Hex6HexNAc5NeuAc1NeuGc1	3	972.7011
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)NeuGc(1)	Hex6HexNAc5NeuAc1NeuGc1	2	1458.5480
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(1)NeuGc(1)	Hex6HexNAc5NeuAc1NeuGc1	1	2916.0888
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	3	967.3695
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	2	1450.5506
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)	Hex6HexNAc5NeuAc2	1	2900.0938
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)NeuGc(1)	Hex6HexNAc5NeuAc2NeuGc1	3	1069.7329
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)NeuGc(1)	Hex6HexNAc5NeuAc2NeuGc1	2	1604.0957
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(2)NeuGc(1)	Hex6HexNAc5NeuAc2NeuGc1	1	3207.1842
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	3	1064.4013
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	2	1596.0983
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(3)	Hex6HexNAc5NeuAc3	1	3191.1893
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(4)	Hex6HexNAc5NeuAc4	3	1161.4331
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(4)	Hex6HexNAc5NeuAc4	2	1741.6460
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuAc(4)	Hex6HexNAc5NeuAc4	1	3482.2847
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuGc(1)	Hex6HexNAc5NeuGc1	3	875.6693
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuGc(1)	Hex6HexNAc5NeuGc1	2	1313.0003
+71 bovine plasma N-glycans	HexNAc(5)Hex(6)NeuGc(1)	Hex6HexNAc5NeuGc1	1	2624.9933
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	3	678.9462
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	2	1017.9156
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)	Hex3HexNAc6	1	2034.8239
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	3	727.6321
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	2	1090.9445
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)	Hex3HexNAc6dHex1	1	2180.8818
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	3	824.6639
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	2	1236.4923
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(1)	Hex3HexNAc6dHex1NeuAc1	1	2471.9772
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	3	921.6957
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	2	1382.0400
+71 bovine plasma N-glycans	HexNAc(6)Hex(3)Fuc(1)NeuAc(2)	Hex3HexNAc6dHex1NeuAc2	1	2763.0727
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	3	829.9956
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	2	1244.4897
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(1)	Hex4HexNAc6NeuAc1	1	2487.9722
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(2)	Hex4HexNAc6NeuAc2	3	927.0274
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(2)	Hex4HexNAc6NeuAc2	2	1390.0374
+71 bovine plasma N-glycans	HexNAc(6)Hex(4)NeuAc(2)	Hex4HexNAc6NeuAc2	1	2779.0676
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	3	1234.7980
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	2	1851.6933
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(3)	Hex7HexNAc6dHex1NeuAc3	1	3702.3794
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	3	1331.8298
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	2	1997.2410
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(4)	Hex7HexNAc6dHex1NeuAc4	1	3993.4748
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(5)	Hex7HexNAc6dHex1NeuAc5	3	1428.8616
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(5)	Hex7HexNAc6dHex1NeuAc5	2	2142.7887
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)Fuc(1)NeuAc(5)	Hex7HexNAc6dHex1NeuAc5	1	4284.5702
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	3	1186.1120
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	2	1778.6644
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(3)	Hex7HexNAc6NeuAc3	1	3556.3215
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	3	1283.1438
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	2	1924.2121
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(4)	Hex7HexNAc6NeuAc4	1	3847.4169
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(5)	Hex7HexNAc6NeuAc5	3	1380.1756
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(5)	Hex7HexNAc6NeuAc5	2	2069.7598
+71 bovine plasma N-glycans	HexNAc(6)Hex(7)NeuAc(5)	Hex7HexNAc6NeuAc5	1	4138.5123
