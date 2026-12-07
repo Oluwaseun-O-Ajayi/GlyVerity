@@ -1638,3 +1638,18 @@
   Dionex FLD-3400RS Emission_1 trace (27,001 points, 0-45 min). SPE recovery was measured by FLD
   only, so MS110 cannot test whether skipping SPE explains the MS113 ppm-band excess.
 * convert_raw.sbatch now continues past a failed file and reports it.
+
+## 2026-12-07 (32): PXD078897 DD033 additive set, acquisition check
+
+* No other PXD078897 file names SPE, so the SPE-cleanup test cannot be run in this project.
+* DD033 (aflibercept glycans, "Fig. 2: effects of additive"), replicate 01 of five additives
+  (AmAc, AmDFA, FA, DFA, AmF) downloaded; byte counts match PRIDE. FA run (thermo_channels): MS
+  26,607 spectra 6.00-51.00 min; Vanquish pump pressure; FLD-3400RS Emission_1 30,601 points
+  0-51 min. So DD033 pairs MS with FLD.
+* run_summary (MS1 / MS2 scans; MS1 time; median MS1 spacing):
+  AmAc 3,789 / 18,849, 6-51 min, 0.71 s; AmDFA 3,741 / 18,604, 6-51, 0.71 s;
+  FA 4,446 / 22,161, 6-51, 0.61 s; DFA 4,637 / 19,003, 4-51, 0.71 s;
+  AmF 12,045 / 10,631, 6-51, 0.13 s. AmF was acquired with a different MS1 cadence, so it is
+  not a like-for-like run for MS1 mass-error or exchangeability comparisons until its method
+  (resolution) is known. MS1 TIC is near flat in all runs (background dominated); FA and DFA
+  rise at 47-50 min. The window will be set from the FLD (fld_export.sbatch, trace_summary.py).
