@@ -1,0 +1,20 @@
+
+/home/ooa97459/glyverity_data/results/dd033_base/AmDFA/census/census_features.tsv: 16 species at 15-30 ppm; 3 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   2589.9128  -21.1   38.690    22091103  1Na,2Na M+1          -  -  [unassigned] 
+   2443.8554  -22.1   36.949    11975895  1Na,H                -  -  [unassigned] 
+   2313.8992  +22.8   21.993     6940685  1Na,H                -  -  [unassigned] 
+   2459.9568  +21.3   24.032     4141759  1Na,H                -  -  [unassigned] 
+   2751.0542  +19.7   30.565     3753798  1Na,H                -  -  [unassigned] 
+   2006.8114  +19.2   13.050     3146401  1Na,H        -132.0416  2138.8530@13.00  [unassigned] 
+   1844.7568  +29.0    9.969     2654334  1Na,H                -  -  [unassigned] 
+   2993.1781  +29.3   22.283     1935033  H            +807.3380  2185.8400@22.30  [unassigned] 
+   2022.8052  +18.5   15.715     1760027  H                    -  -  [unassigned] 
+   2604.9940  +20.0   28.710     1716170  H                    -  -  [unassigned] 
+   2298.8174  -23.7   30.935     1708105  H                    -  -  [unassigned] 
+   2199.8574  +24.5   19.874     1232067  H                    -  -  [unassigned] 
+   2168.8626  +17.1   17.468     1029648  H             -58.0066  2226.8692@17.38  [unassigned] 
+   2110.8210  +25.5   19.510      870971  H                    -  -  [unassigned] 
+   2272.8700  +22.1   24.277      854001  H                    -  -  [unassigned] 
+   2006.8096  +18.3   13.662      695852  H                    -  -  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none

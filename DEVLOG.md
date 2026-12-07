@@ -1679,3 +1679,32 @@
   HexNAc < 2 (2). Bovine: 60 of 71 inside; outside Hex < 3 (6), HexNAc < 2 (2), NeuAc > 4 (3),
   NeuGc > 1 (2).
 * scripts/db_overlap.py compares confident species with the list; dd033_gather runs it.
+
+## 2026-12-07 (35): DD033 additive set, replicate 01 (census with FLD)
+
+* Five runs, one window (6-46 min), RFMS, noise 3000, max shift 10, --lag auto; commit fbcd7f2.
+  Logs and band lists in data/results/dd033_base; key numbers in digest.tsv (census_digest.py).
+* FLD-to-MS lag +0.006 to +0.013 min, Pearson r 0.932-0.978 with the RFMS glycan ion current.
+* Depth depends on the additive. Strongest protonated feature of Hex5HexNAc4NeuAc1: AmAc 3.98e7,
+  DFA 6.31e7, FA 1.35e8, AmDFA 2.39e9, AmF 2.58e9 (AmF acquired differently). Features / species /
+  confident: AmAc 79/33/24, FA 105/38/20, DFA 157/55/36, AmDFA 709/199/91, AmF 944/293/146.
+  Confident share of feature intensity: AmAc 21.5%, FA 20.0% (rest mostly small ions at 6-11 min
+  and in-source fragments), DFA 86.4%, AmDFA 89.9%, AmF 88.4%.
+* FLD validation (TV distance to FLD, protonated / all assigned; difference with 95% bootstrap):
+  AmAc 0.119/0.103, +0.015 (-0.010, +0.044); AmDFA 0.073/0.077, -0.004 (-0.021, +0.009);
+  FA 0.136/0.110, +0.026 (-0.003, +0.119); DFA 0.094/0.139, -0.045 (-0.072, +0.020);
+  AmF 0.106/0.110, -0.004 (-0.021, +0.018). No interval excludes 0. Shuffle p: 0.0686, 0.0002,
+  0.0016, 0.0010, 0.0002. Sialic-acid slope (protonated): -0.095, -0.111, -0.050, +0.005, +0.012.
+* Exchangeability, target vs decoy mean (Poisson upper tail): AmAc 0 vs 0.3 and 0 vs 0.0;
+  FA 0 vs 0.7 and 0 vs 0.8; DFA 2 vs 1.4 (P 0.41) and 4 vs 0.9 (P 0.014); AmDFA 16 vs 6.5
+  (P 0.0012) and 9 vs 2.2 (P 0.0005); AmF 22 vs 9.6 (P 0.0004) and 15 vs 4.0 (P < 0.0001).
+  The excess appears in the deep runs with or without ammonium (DFA has none); the shallow runs
+  have no band species at all, so they cannot test it.
+* Band species seen in more than one run: neutral 1787.63 (AmDFA -30.5 ppm, DFA -32.6, AmF -31.2;
+  894.82 z=2 also among the strongest unassigned), 1625.58 (AmDFA, AmF), 1202.41 (AmDFA, AmF;
+  1186.51 below a co-eluting confident Hex5HexNAc4dHex1NeuAc1), 2555.02 (AmDFA once, AmF at four
+  times). Unidentified.
+* Learned offsets differ by additive: DFA +161.9471 Da on 4 parents (mass defect -0.053, so F,
+  Na/K or another heavy element is likely; no formula assigned); AmF +45.0615 Da on 7 parents
+  (C2H7N is 45.0578, 3.7 mDa away); AmF band partners at +46.05 Da recur three times.
+  Hypotheses only; replicates 02 and 03 test whether each recurs.
