@@ -1653,3 +1653,14 @@
   not a like-for-like run for MS1 mass-error or exchangeability comparisons until its method
   (resolution) is known. MS1 TIC is near flat in all runs (background dominated); FA and DFA
   rise at 47-50 min. The window will be set from the FLD (fld_export.sbatch, trace_summary.py).
+
+## 2026-12-07 (33): DD033 FLD profiles and census window
+
+* fld_export (thermo_channels + trace_summary): Emission_1 maximum above baseline per minute.
+  Injection front 1-3 min in every run (1.0e8-1.8e8). Glycan peaks of 1e6-4e7 from 6-9 min to
+  27 min, smaller peaks (1e5-3e6) to 42-45 min, then a rise at 47-48 min in all five runs
+  (3.6e5-4.1e6) that is taken as the wash. Strong early peaks start at 6 min (AmAc), 7 (AmDFA),
+  8 (DFA), 11 (AmF) and 13 min (FA), so elution shifts with the additive.
+* dd033_set.sh: census of the five runs with one window (6-46 min; MS starts at 6 min), RFMS,
+  noise 3000, max shift 10 (as MS113), --lag auto with the FLD trace; dd033_gather.sbatch runs
+  after all five and packs logs, FLD tables and 15-30 / 30-50 ppm band lists into one archive.
