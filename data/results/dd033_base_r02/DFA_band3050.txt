@@ -1,0 +1,7 @@
+
+/home/ooa97459/glyverity_data/results/dd033_base_r02/DFA/census/census_features.tsv: 3 species at 30-50 ppm; 2 co-elute (+/-0.1 min) with a confident species (q <= 0.05)
+   neutral      ppm   rt_min   intensity  forms        delta_Da  partner
+   1787.6240  -32.2   20.778     3221808  H                    -  -  [unassigned] 
+   2538.7564  -45.5   19.895     1230767  H            +295.8944  2242.8620@19.86  [unassigned] 
+   2094.6812  -43.2   13.090      901414  H            +158.9092  1935.7720@13.08  [unassigned] 
+  recurring deltas (0.01 Da bins, >1): none

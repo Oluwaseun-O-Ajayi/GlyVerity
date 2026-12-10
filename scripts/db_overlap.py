@@ -31,6 +31,24 @@ def in_space(comp: dict[str, int]) -> bool:
     return all(k in SEARCH and SEARCH[k][0] <= comp.get(k, 0) <= SEARCH[k][1] for k in keys)
 
 
+_MATCH = re.compile(r"([A-Za-z0-9]+)\(([^)]*)\)(\[[^\]]*\])?")
+
+
+def best_reading(matches: str, label: str = "RFMS") -> str:
+    """The composition a species is read as: the first unflagged match with the label's end
+    group, else the first unflagged match, else the first match."""
+    found = _MATCH.findall(matches)
+    if not found:
+        return ""
+    for name, end, flags in found:
+        if end == label and not flags:
+            return name
+    for name, _, flags in found:
+        if not flags:
+            return name
+    return found[0][0]
+
+
 def confident_species(path: Path, qmax: float) -> dict[str, tuple[str, float, float]]:
     """species id -> (best composition, summed protonated intensity, q)."""
     out: dict[str, list] = {}
@@ -38,7 +56,7 @@ def confident_species(path: Path, qmax: float) -> dict[str, tuple[str, float, fl
         for r in csv.DictReader(fh, delimiter="\t"):
             if not r["species_q"] or float(r["species_q"]) > qmax:
                 continue
-            comp = r["matches"].split(";")[0].split("(")[0].strip()
+            comp = best_reading(r["matches"])
             s = out.setdefault(r["species"], [comp, 0.0, float(r["species_q"])])
             if r["ion_form"] == "H":
                 s[1] += float(r["intensity"])

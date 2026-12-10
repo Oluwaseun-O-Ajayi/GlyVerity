@@ -1,0 +1,6 @@
+run	features	species	confident	conf_int_share	ex1530_t	ex1530_d	ex3050_t	ex3050_d	learned	fld_glycans	fld_peaks	tv_prot	tv_all	tv_diff	tv_lo	tv_hi	shuffle_p	sia_slope_prot	lag_min	lag_r
+DD033_MS_Glycans_05ug_ul_Vial1_AmAc_77to67B_02	83	29	20	21.7	0	0.1	0	0.0		20	14	0.109	0.100	+0.009	-0.010	+0.028	0.0348	-0.071	+0.012	0.937
+DD033_MS_Glycans_05ug_ul_Vial2_AmDFA_77to67B_02	718	197	95	89.9	13	6.0	10	1.6		78	37	0.067	0.078	-0.012	-0.027	+0.008	0.0002	+0.054	+0.012	0.967
+DD033_MS_Glycans_05ug_ul_Vial3_FA_77to67B_02	124	49	22	19.8	0	1.4	0	1.2	-37.9462(4)	15	12	0.321	0.324	-0.003	-0.055	+0.051	0.0498	-0.023	+0.016	0.983
+DD033_MS_Glycans_05ug_ul_Vial4_DFA_77to67B_02	199	66	46	90.3	0	0.9	3	0.7	+161.9480(5);+279.9310(4)	29	17	0.107	0.150	-0.043	-0.071	+0.004	0.0002	+0.011	+0.009	0.966
+DD033_MS_Glycans_05ug_ul_Vial5_AmF_77to67B_02	966	267	130	75.4	21	8.1	14	3.2	+45.0581(9)	99	45	0.160	0.163	-0.004	-0.024	+0.018	0.0002	+0.126	+0.012	0.964

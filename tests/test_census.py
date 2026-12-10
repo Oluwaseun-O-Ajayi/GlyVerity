@@ -380,3 +380,50 @@ def test_zero_family_cutoffs_keep_charge_state_species_only():
     assert len(full) == 1
     only = group_species(feats, family_cut={f: 0.0 for f in FAMILIES})
     assert len(only) == 2 and sorted(len(s.members) for s in only) == [1, 2]
+
+
+def test_calcium_exchange_mass():
+    from glyverity.layers import ADDUCT_EXCHANGE
+    # one Ca2+ in place of two H+: 40Ca - 2 H = 37.94694
+    assert ADDUCT_EXCHANGE["Ca"] == pytest.approx(37.94694, abs=1e-5)
+
+
+def _ca2(fid, neutral, rt, inten):
+    """[M+Ca]2+ feature."""
+    return MSFeature(fid, (neutral + ch.ATOMIC_MASS["Ca"] - 2 * ch.ELECTRON_MASS) / 2, 2, rt, inten, 4)
+
+
+def test_stronger_adduct_ion_kept_apart_by_intensity_direction():
+    m = ch.glycan_neutral_mass({"Hex": 5, "HexNAc": 4, "NeuAc": 1}, "RFMS")
+    feats = [_f(0, m, 1, 22.51, 9e7), _ca2(1, m, 22.51, 1.5e8)]
+    sp = group_species(feats, carriers=("Na", "K", "NH4", "Ca"))
+    assert len(sp) == 2  # the weaker protonated ion cannot be an adduct of the stronger one
+    heavy = max(sp, key=lambda s: s.neutral_mass)
+    assert heavy.neutral_mass == pytest.approx(m + 37.94694, abs=2e-3)
+
+
+def test_stronger_adduct_ion_joins_protonated_reading_by_mass_direction():
+    m = ch.glycan_neutral_mass({"Hex": 5, "HexNAc": 4, "NeuAc": 1}, "RFMS")
+    feats = [_f(0, m, 1, 22.51, 9e7), _ca2(1, m, 22.51, 1.5e8),
+             _f(2, m, 2, 22.52, 4e7, {"H+": 1, "Na+": 1})]
+    sp = group_species(feats, carriers=("Na", "K", "NH4", "Ca"), adduct_by_mass=True)
+    assert len(sp) == 1
+    s = sp[0]
+    assert s.neutral_mass == pytest.approx(m, abs=1e-3)
+    assert sorted(form for _, form in s.members) == ["1Ca", "1Na", "H"]
+    assert s.protonated_intensity == pytest.approx(9e7)
+    # without Ca as a carrier the Ca form still joins, read as K (K - H is 9 mDa above Ca - 2H,
+    # 3.9 ppm at this mass), so the carrier list sets the label, the direction sets the grouping
+    sp2 = group_species(feats, adduct_by_mass=True)
+    assert len(sp2) == 1
+    assert sorted(form for _, form in sp2[0].members) == ["1K", "1Na", "H"]
+
+
+def test_mass_direction_leaves_weaker_adducts_as_before():
+    m = ch.glycan_neutral_mass(A3S2, "2-AB")
+    feats = [_f(0, m, 2, 31.70, 5e6), _f(1, m, 3, 31.71, 3e6),
+             _f(2, m, 2, 31.70, 8e5, {"H+": 1, "Na+": 1}), _f(3, 1500.0, 2, 20.0, 1e5)]
+    a = group_species(feats)
+    b = group_species(feats, adduct_by_mass=True)
+    assert [(s.neutral_mass, sorted(f for _, f in s.members)) for s in a] == \
+           [(s.neutral_mass, sorted(f for _, f in s.members)) for s in b]

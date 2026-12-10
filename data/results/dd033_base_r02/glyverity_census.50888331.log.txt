@@ -1,0 +1,225 @@
+job 50888331 on c5-6, Mon Dec  7 17:53:37 EST 2026
+glyverity commit 3bb29b8
+args: /home/ooa97459/glyverity_data/raw/PXD078897_DD033/DD033_MS_Glycans_05ug_ul_Vial5_AmF_77to67B_02.mzML /home/ooa97459/glyverity_data/results/dd033_base_r02/AmF/census --label RFMS --window 6 46 --noise 3000 --max-shift 10 --lag auto --fld-csv /home/ooa97459/glyverity_data/traces/PXD078897_DD033/DD033_MS_Glycans_05ug_ul_Vial5_AmF_77to67B_02_UV1.csv --fld-column Emission_1 --series-detail
+python /home/ooa97459/venvs/lcms/bin/python numpy 2.4.6 /home/ooa97459/venvs/lcms/lib/python3.11/site-packages/numpy/__init__.py
+Progress of 'mass trace detection':
+  1.43 %                 25.66 %                 43.20 %                 51.84 %                 55.42 %                 57.37 %                 58.78 %                 59.60 %                 60.30 %                 60.83 %                 61.27 %                 61.58 %                 61.89 %                 62.09 %                 62.29 %                 62.43 %                 62.55 %                 62.65 %                 62.72 %                 62.77 %                 62.81 %                 62.84 %                 62.85 %               -- done [took 22.61 s (CPU), 22.72 s (Wall)] -- 
+Progress of 'elution peak detection':
+  6.31 %                 27.79 %                 51.91 %                 80.86 %               -- done [took 3.86 s (CPU), 3.87 s (Wall)] -- 
+Progress of 'assembling mass traces to features':
+  64.17 %                 98.79 %               -- done [took 1.32 s (CPU), 1.33 s (Wall)] -- 
+  parents limited to 119 of 239 species within 10 ppm of a composition
+offset discovery among co-eluting species (time-shift decoys, +/-1-3 min; offsets recurring on >= k parents): k>=3: target 1, decoy 0.3, k>=4: target 1, decoy 0.3, k>=5: target 1, decoy 0.3; threshold k = None
+  no offset passes 5% chance
+  strongest candidate offsets (target parents; for checking what was not learned): +45.0616 (5), +123.9624 (2), +201.1004 (2), -387.2276 (1), -385.2128 (1), -333.1551 (1), -297.8786 (1), -285.6728 (1), -270.1495 (1), -240.1739 (1), -188.1065 (1), +14.0736 (1), +20.9812 (1), +31.9995 (1), +46.0523 (1)
+10806 MS1 scans -> 966 features (0 split envelopes re-merged, 966 after repair) -> 239 species at 10 ppm
+adduct carriers: H+ plus Na, K, NH4
+relation families at 10 ppm / 0.25 min (target / decoy mean / chance share; decoy shifts one family at a time) and score cutoff for <= 5% chance (score = max(ppm/10, dRT/0.25)):
+      adduct         180     0.0    0.0%   -> 0.698 (7.0 ppm, 0.175 min)
+      adduct_multi   135     1.8    1.3%   -> 0.997 (10.0 ppm, 0.249 min)
+      isotope          4     0.0    0.0%   -> 0.671 (6.7 ppm, 0.168 min)
+      isf_sia        234   206.0   88.0%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_other      112     0.0    0.0%   -> 0.981 (9.8 ppm, 0.245 min)
+      dimer            0     0.0       -   -> 0.000 (0.0 ppm, 0.000 min)
+      reread          27     1.5    5.6%   -> 0.837 (8.4 ppm, 0.209 min)
+      learned          0     0.0       -   -> 0.000 (0.0 ppm, 0.000 min)
+after family tolerances: 277 species; 601 absorptions (35.6% of intensity), decoy sum over families 91.5 -> estimated chance share 15.2%
+offset discovery round 2 on the calibrated grouping (277 species, 132 parents): threshold k = 7; candidates: +45.0581 (9), +123.9624 (2), +201.1004 (2), -387.2276 (1), -387.2140 (1), -385.2128 (1), -384.7330 (1), -381.1273 (1), -333.1551 (1), -322.6512 (1)
+  learned offset +45.0581 Da on 9 parents (e.g. 2533.9598@25.93; 1545.6072@14.77; 1627.6610@11.30; 2201.8370@24.89; 1877.7298@16.08)
+relation families at 10 ppm / 0.25 min (target / decoy mean / chance share; decoy shifts one family at a time) and score cutoff for <= 5% chance (score = max(ppm/10, dRT/0.25)):
+      adduct         180     0.0    0.0%   -> 0.698 (7.0 ppm, 0.175 min)
+      adduct_multi   135     1.8    1.3%   -> 0.997 (10.0 ppm, 0.249 min)
+      isotope          4     0.0    0.0%   -> 0.671 (6.7 ppm, 0.168 min)
+      isf_sia        218   191.0   87.6%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_other      112     0.0    0.0%   -> 0.981 (9.8 ppm, 0.245 min)
+      dimer            0     0.0       -   -> 0.000 (0.0 ppm, 0.000 min)
+      reread          27     1.5    5.6%   -> 0.837 (8.4 ppm, 0.209 min)
+      learned         20     0.0    0.0%   -> 0.662 (6.6 ppm, 0.166 min)
+after family tolerances: 267 species; 611 absorptions (35.9% of intensity), decoy sum over families 89.5 -> estimated chance share 14.6%
+
+mass recalibration on 33 anchor species spanning 2.48 kDa (slope fitted only over >= 1 kDa; 2+ charge states, target within 10 ppm): offset -0.08 ppm at 2 kDa, slope +0.00 ppm/kDa; anchor error median|abs| 0.35 -> 0.29 ppm
+  anchors (neutral mass, rt, charges, signed error raw -> recalibrated ppm):
+     1221.5022   7.689 z=1,2    -0.17 ->  -0.09
+     1424.5814   9.410 z=1,2    -0.28 ->  -0.20
+     1545.6072  14.767 z=1,2    -0.53 ->  -0.45
+     1570.6391  10.814 z=1,2    -0.35 ->  -0.27
+     1586.6349  13.233 z=1,2    +0.20 ->  +0.28
+     1627.6610  11.296 z=1,2    -0.09 ->  -0.01
+     1773.7183  12.748 z=1,2    -0.41 ->  -0.33
+     1789.7146  15.502 z=1,2    +0.34 ->  +0.42
+     1877.7298  16.085 z=1,2    -0.13 ->  -0.05
+     1910.7398  22.085 z=1,2    -0.25 ->  -0.17
+     1935.7716  16.521 z=1,2    -0.14 ->  -0.06
+     1935.7723  17.263 z=1,2    +0.21 ->  +0.29
+     1951.7660  19.799 z=1,2    -0.40 ->  -0.32
+     2023.7877  27.572 z=1,2    -0.11 ->  -0.03
+     2039.7824  20.012 z=1,2    -0.20 ->  -0.12
+     2080.8096  18.303 z=1,2    +0.10 ->  +0.17
+     2201.8370  24.886 z=1,2    +0.60 ->  +0.68
+     2533.9598  25.934 z=2,3    +0.85 ->  +0.93
+     2680.0173  27.556 z=2,3    +0.66 ->  +0.73
+     2696.0123  30.390 z=2,3    +0.70 ->  +0.78
+     2754.0513  34.043 z=2,3    -0.36 ->  -0.28
+     2754.0534  31.988 z=2,3    +0.39 ->  +0.46
+     2754.0536  33.162 z=2,3    +0.47 ->  +0.54
+     2826.0733  31.635 z=2,3    +5.84 ->  +5.91
+     2899.0914  32.553 z=2,3    +0.53 ->  +0.61
+     2971.1114  31.604 z=2,3    +0.15 ->  +0.23
+     3045.1478  34.026 z=2,3    +0.03 ->  +0.11
+     3045.1488  34.844 z=2,3    +0.35 ->  +0.42
+     3190.1850  36.485 z=2,3    -0.07 ->  +0.01
+     3336.2429  37.262 z=2,3    -0.08 ->  -0.00
+     3352.2358  40.169 z=2,3    -0.66 ->  -0.58
+     3410.2775  41.851 z=2,3    -0.70 ->  -0.62
+     3701.3704  44.195 z=2,3    -1.35 ->  -1.27
+
+composition FDR: 1568 target masses, 8 odd-H decoy libraries (+/-3,5,7,9 H); 750 decoys within 10 ppm of a target removed
+  exchangeability, best error 15-30 ppm: target 21, decoy mean 8.1, ratio 2.58 (1 expected; decoy counts scaled for removed decoys)
+  exchangeability, best error 30-50 ppm: target 14, decoy mean 3.2, ratio 4.44
+  decoy band matches by library (scaled): +3H 3.4, +5H 5.0, +7H 14.1, +9H 5.6, -3H 14.7, -5H 18.0, -7H 3.0, -9H 1.1
+  without systematic families (>= 3 band matches one residue apart, signed errors within 2 ppm; removed: target 14, decoy mean 0.9): target 7, decoy mean 7.2, ratio 0.97
+  target matches in the 15-30 ppm band (strongest first):
+     1787.6284  23.381 min z=1,2    148359635  -29.8 ppm  Hex5HexNAc3NeuGc1(C3H9N-RA)
+     2589.9142  36.055 min z=2       28919934  -20.5 ppm  Hex7HexNAc4NeuAc2(C3H9N-RA)
+     2443.8562  34.376 min z=2       18643116  -21.7 ppm  Hex6HexNAc4NeuAc1NeuGc1(C3H9N-RA)
+     2313.9010  23.667 min z=2        8201205  +23.6 ppm  Hex6HexNAc5NeuGc1(NH3-RA)
+     1949.6815  29.232 min z=1,2      4868422  -27.2 ppm  Hex6HexNAc3NeuGc1(C3H9N-RA)
+     2459.9588  25.716 min z=2        4445900  +22.2 ppm  Hex7HexNAc5NeuAc1(NH3-RA)
+     2751.0564  28.569 min z=2        4077023  +20.6 ppm  Hex7HexNAc5NeuAc2(NH3-RA)
+     2006.8112  17.730 min z=2        3539517  +19.2 ppm  Hex3HexNAc3NeuAc2(RFMS)
+     1844.7569  13.817 min z=2        3207321  +29.1 ppm  Hex5HexNAc5(NH3-RA)
+     2427.8601  33.304 min z=2        2650876  -22.4 ppm  Hex6HexNAc4NeuAc2(C3H9N-RA)
+     2604.9973  26.701 min z=2        2051054  +21.3 ppm  Hex6HexNAc5NeuAc1NeuGc1(NH3-RA)
+     2298.8182  32.515 min z=2        1883680  -23.3 ppm  Hex7HexNAc4NeuAc1(C3H9N-RA)
+  strongest target-matched species: signed error raw -> recalibrated, q
+     2242.8628  22.662 min z=1 2586004271   +0.3 ->   +0.3 ppm  q=0.000  Hex5HexNAc4NeuAc1(RFMS)
+     2680.0173  27.556 min z=2 2412345166   +0.7 ->   +0.7 ppm  q=0.001  Hex5HexNAc4dHex1NeuAc2(RFMS)
+     1935.7716  16.521 min z=2 1505077776   -0.1 ->   -0.1 ppm  q=0.000  Hex4HexNAc4dHex1(RFMS)
+     1773.7183  12.748 min z=2 1448629468   -0.4 ->   -0.3 ppm  q=0.000  Hex3HexNAc4dHex1(RFMS)
+     2533.9598  25.934 min z=2 1181447728   +0.9 ->   +0.9 ppm  q=0.001  Hex5HexNAc4NeuAc2(RFMS)
+     1951.7660  19.799 min z=2  856950402   -0.4 ->   -0.3 ppm  q=0.000  Hex5HexNAc4(RFMS)
+     2097.8243  21.626 min z=1  641201734   -0.2 ->   -0.1 ppm  q=0.000  Hex5HexNAc4dHex1(RFMS)
+     1545.6072  14.767 min z=2  532143902   -0.5 ->   -0.5 ppm  q=0.000  Hex5HexNAc2(RFMS)
+     1935.7723  17.263 min z=2  461628936   +0.2 ->   +0.3 ppm  q=0.000  Hex4HexNAc4dHex1(RFMS)
+     2039.7824  20.012 min z=2  453889128   -0.2 ->   -0.1 ppm  q=0.000  Hex5HexNAc3NeuAc1(RFMS)
+     1627.6610  11.296 min z=2  406674642   -0.1 ->   -0.0 ppm  q=0.000  Hex3HexNAc4(RFMS)
+     2201.8370  24.886 min z=2  336606203   +0.6 ->   +0.7 ppm  q=0.000  Hex6HexNAc3NeuAc1(RFMS)
+  species with target match   :  132 of 267,  75.4% of feature intensity
+  species with q <= 0.05 (raw):  130 of 267,  75.4% of feature intensity
+  species with q <= 0.05      :  130 of 267,  75.4% of feature intensity
+  species with q <= 0.01      :  115 of 267,  74.5% of feature intensity
+FLD-to-MS lag estimated: +0.012 min (Pearson r 0.964 with the RFMS glycan ion current; r with MS1 TIC 0.991)
+series free vs RFMS: n=5, ratio 0.001, spread 0.078, shift +2.78 min, fluorescence fraction 14.27 (1 clear pairs) -> not a series
+    FLD peaks detected: 38; tail shape measured
+    tail correction: 38 FLD peaks; shape leading from 4 peaks, trailing from 4 peaks
+    composition                     ref_rt  test_rt  ratio   FLD_ref  FLD_test  FLD_expected  FLD_tail  used
+    Hex3HexNAc4dHex1                12.748   13.503  0.001  1.91e+07  5.55e+05       1.4e+04  4.89e+06  no  (model fail)
+    Hex4HexNAc4dHex1                16.521   17.718  0.001  1.89e+07  6.51e+05      1.16e+04  5.86e+06  no  (model fail)
+    Hex5HexNAc4NeuAc1               22.662   25.443  0.001  3.08e+07  2.16e+06      3.86e+04  9.05e+06  no  (model fail)
+    Hex5HexNAc4NeuAc2               25.934   29.742  0.001  1.27e+07  3.41e+05      7.77e+03  4.28e+06  no  (model fail)
+    Hex5HexNAc4dHex1NeuAc2          27.556   30.881  0.001  2.99e+07  4.34e+05      3.04e+04         0  yes
+series C3H9N-RA vs RFMS: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+series NH3-RA vs RFMS: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+isomeric end-group readings resolved by labelled-glycan support: 18 species
+oxonium ions reclassified as in-source fragments: 18
+
+feature intensity by class (n features, share of 2.053e+10):
+  labelled glycan            129   49.3%
+  other end group             20    0.4%
+  side-product series          0    0.0%
+  in-source fragment         326   20.1%
+  adduct/isotope               6    1.5%
+  adduct ion of a species    342   17.4%
+  learned ion form            20    0.9%
+  dimer ion                    0    0.0%
+  ambiguous                    2    0.1%
+  unassigned                 121   10.3%
+
+species intensity by class of its own ions, split at q = 0.05:
+  labelled glycan          q<=0.05  72.3%   other   0.0%
+  other end group          q<=0.05   0.6%   other   0.0%
+  in-source fragment       q<=0.05   0.1%   other   5.2%
+  adduct/isotope           q<=0.05   2.3%   other   0.0%
+  ambiguous                q<=0.05   0.1%   other   0.0%
+  unassigned               q<=0.05   0.0%   other  19.4%
+
+FLD validation: 99 confident RFMS glycans (q <= 0.05) in 45 FLD peaks
+  MS measure            TV distance to FLD   slope log10(MS/FLD) per sialic acid
+  strongest ion                      0.167       +0.108
+  protonated ions                    0.160       +0.126
+  all assigned ions                  0.163       +0.198
+  decoy-grouped ions                 0.160       +0.127
+  TV(protonated) - TV(all assigned) = -0.004 (95% bootstrap over peaks -0.024 to +0.018); positive = cleaning moves MS toward FLD
+  TV(decoy-grouped) - TV(all assigned) = -0.004 (-0.024 to +0.018); positive = real relations beat chance relations
+  shuffle control: extra ions moved to random peaks give median TV 0.293 vs 0.163 as assigned (p = 0.0002, 5000 shuffles); small p = assignment matters
+  FLD peak  sialic  FLD share  MS protonated  MS all ions   species
+   27.546       2      0.200          0.189        0.172   Hex5HexNAc4dHex1NeuAc2, Hex6HexNAc4NeuAc1, Hex4HexNAc3dHex1NeuAc1, Hex6HexNAc4dHex1, Hex4HexNAc3, Hex7HexNAc3
+   22.654       1      0.186          0.214        0.201   Hex5HexNAc4NeuAc1, Hex4HexNAc3, Hex6HexNAc3, Hex5HexNAc3dHex1NeuAc1, Hex5HexNAc5dHex1, Hex5HexNAc3NeuGc1
+   24.472       1      0.096          0.000        0.000   Hex5HexNAc3dHex1NeuAc1
+   12.744       0      0.082          0.090        0.096   Hex3HexNAc4dHex1
+   19.814       0      0.081          0.057        0.061   Hex5HexNAc4, Hex4HexNAc4dHex1NeuAc1
+   25.922       2      0.074          0.088        0.085   Hex5HexNAc4NeuAc2, Hex4HexNAc3NeuAc1, Hex5HexNAc4NeuGc1
+   16.514       0      0.069          0.096        0.100   Hex4HexNAc4dHex1
+   14.777       0      0.053          0.048        0.054   Hex5HexNAc2, Hex4HexNAc4, Hex4HexNAc3dHex1, Hex3HexNAc5dHex1
+   21.626       0      0.028          0.045        0.043   Hex5HexNAc4dHex1, Hex5HexNAc3NeuAc1, Hex4HexNAc5NeuAc1
+   37.221       3      0.025          0.015        0.018   Hex6HexNAc5dHex1NeuAc3, Hex5HexNAc4dHex1NeuAc2, Hex3HexNAc3dHex1NeuAc1, Hex6HexNAc5NeuAc3
+   17.249       0      0.024          0.030        0.031   Hex4HexNAc4dHex1
+   11.296       0      0.023          0.025        0.027   Hex3HexNAc4
+   18.296       1      0.014          0.013        0.014   Hex4HexNAc4NeuAc1, Hex3HexNAc3, Hex4HexNAc3dHex1NeuAc1, Hex3HexNAc2dHex1, Hex4HexNAc5dHex1
+   34.014       2      0.010          0.007        0.008   Hex6HexNAc5dHex1NeuAc2, Hex5HexNAc4dHex1NeuAc1, Hex3HexNAc3dHex1, Hex6HexNAc4NeuAc1NeuGc1, Hex7HexNAc4NeuAc2
+   23.367       0      0.007          0.000        0.000   Hex4HexNAc2
+   15.499       0      0.006          0.009        0.009   Hex4HexNAc4
+   16.114       1      0.003          0.016        0.019   Hex4HexNAc3NeuAc1, Hex3HexNAc2
+   24.862       1      0.003          0.028        0.028   Hex6HexNAc3NeuAc1, Hex5HexNAc2, Hex6HexNAc4, Hex5HexNAc5dHex1NeuAc1
+   32.009       1      0.002          0.002        0.003   Hex6HexNAc5dHex1NeuAc1, Hex5HexNAc4dHex1
+   29.146       1      0.002          0.005        0.005   Hex6HexNAc4dHex1NeuAc1, Hex7HexNAc3NeuAc1, Hex8HexNAc2, Hex6HexNAc2
+    7.666       0      0.001          0.001        0.001   Hex3HexNAc2
+   24.046       0      0.001          0.000        0.000   Hex6HexNAc3dHex1
+   28.702       1      0.001          0.000        0.000   Hex7HexNAc4NeuAc1, Hex6HexNAc5dHex1, Hex4HexNAc3dHex1
+   34.841       2      0.001          0.001        0.002   Hex6HexNAc5dHex1NeuAc2, Hex5HexNAc4dHex1NeuAc1
+   13.219       0      0.001          0.002        0.002   Hex4HexNAc3
+   30.362       2      0.001          0.008        0.008   Hex6HexNAc4NeuAc2, Hex5HexNAc4dHex1NeuAc2, Hex6HexNAc5NeuAc1, Hex6HexNAc5dHex1, Hex5HexNAc5dHex1NeuAc2
+    9.389       0      0.001          0.001        0.001   Hex3HexNAc3
+   33.201       1      0.000          0.001        0.001   Hex6HexNAc5dHex1NeuAc1, Hex7HexNAc6
+   10.412       0      0.000          0.001        0.000   Hex4HexNAc2, Hex3HexNAc3dHex1
+   41.846       2      0.000          0.000        0.001   Hex7HexNAc6dHex1NeuAc2, Hex5HexNAc4dHex1NeuAc1
+   30.617       1      0.000          0.001        0.001   Hex6HexNAc5dHex1NeuAc1
+   35.534       2      0.000          0.001        0.002   Hex6HexNAc5dHex1NeuAc2
+   40.169       3      0.000          0.000        0.000   Hex7HexNAc5NeuAc3
+   44.094       3      0.000          0.001        0.002   Hex7HexNAc6dHex1NeuAc3, Hex6HexNAc5dHex1NeuAc2
+   10.812       0      0.000          0.000        0.000   Hex3HexNAc3dHex1
+   12.094       1      0.000          0.000        0.000   Hex3HexNAc3NeuAc1
+   13.851       1      0.000          0.000        0.000   Hex3HexNAc3dHex1NeuAc1
+   20.679       0      0.000          0.000        0.000   Hex5HexNAc5
+   32.484       2      0.000          0.001        0.001   Hex6HexNAc5NeuAc2
+   31.609       1      0.000          0.000        0.000   Hex6HexNAc5NeuAc1, Hex5HexNAc4dHex1NeuAc3
+   40.416       2      0.000          0.000        0.000   Hex7HexNAc6dHex1NeuAc2
+   28.141       0      0.000          0.000        0.000   Hex6HexNAc5, Hex6HexNAc3NeuGc1, Hex5HexNAc2
+   18.886       1      0.000          0.001        0.001   Hex4HexNAc4dHex1NeuAc1, Hex3HexNAc3dHex1, Hex6HexNAc2
+   43.047       3      0.000          0.000        0.001   Hex7HexNAc6dHex1NeuAc3, Hex6HexNAc5dHex1NeuAc2
+   18.926       0      0.000          0.000        0.000   Hex5HexNAc3dHex1
+  table: /home/ooa97459/glyverity_data/results/dd033_base_r02/AmF/census/fld_validation.tsv
+
+strongest unassigned features (delta = neutral minus co-eluting assigned species):
+    461.2029 z=1   6.201 min   742291648           -  
+    307.5979 z=2   6.146 min   480129792           -  
+    300.1103 z=2   6.270 min   200332736           -  
+    533.2716 z=1  14.770 min   128310712  -1013.3430  Hex5HexNAc2(RFMS)
+    894.8214 z=2  23.378 min    82294160   +404.0722  Hex4HexNAc2(RFMS)
+    331.0446 z=1   8.197 min    80769456           -  
+    533.2716 z=1  12.748 min    32850816  -1241.4542  Hex3HexNAc4dHex1(RFMS)
+   1364.0421 z=2  27.578 min    25366108    +46.0521  Hex8HexNAc5NeuGc1(C3H9N-RA)
+    335.3737 z=4  27.554 min    21813312  -1342.5519  Hex8HexNAc5NeuGc1(C3H9N-RA)
+    533.2718 z=1  11.295 min    20759844  -1095.3966  Hex3HexNAc4(RFMS)
+   1295.9643 z=2  36.055 min    19460630   -382.2184  Hex9HexNAc5dHex1NeuAc1(C3H9N-RA)
+    335.2484 z=4  27.566 min    17349964  -1343.0529  Hex8HexNAc5NeuGc1(C3H9N-RA)
+    366.1392 z=1  24.477 min    15144731           -  
+   1222.9353 z=2  34.376 min    13169143   -414.2078  Hex7HexNAc4NeuAc2(RFMS)
+    533.2720 z=1  23.366 min    12716623   -851.2912  Hex4HexNAc2(RFMS)
+    335.3865 z=4  27.566 min    10491100  -1342.5004  Hex8HexNAc5NeuGc1(C3H9N-RA)
+    317.1168 z=4  25.934 min     9414966  -1269.5218  Hex8HexNAc6(NH3-RA)
+    335.2611 z=4  27.578 min     8262876  -1343.0020  Hex8HexNAc5NeuGc1(C3H9N-RA)
+    316.9916 z=4  25.934 min     8180138  -1270.0225  Hex8HexNAc6(NH3-RA)
+   1216.4722 z=2  18.294 min     7289946   +350.1202  Hex4HexNAc4NeuAc1(RFMS)
+table: /home/ooa97459/glyverity_data/results/dd033_base_r02/AmF/census/census_features.tsv
+finished Mon Dec  7 17:54:35 EST 2026

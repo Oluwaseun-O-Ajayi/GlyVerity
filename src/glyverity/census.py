@@ -105,7 +105,8 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
                   family_cut: Mapping[str, float] | None = None,
                   record: list[tuple[str, float]] | None = None,
                   carriers: Sequence[str] = DEFAULT_EXCHANGE,
-                  extra_relations: Sequence[tuple[str, float]] = ()) -> list[Species]:
+                  extra_relations: Sequence[tuple[str, float]] = (),
+                  adduct_by_mass: bool = False) -> list[Species]:
     """Group co-eluting features into species.
 
     Pass 1: features whose protonated neutral masses agree within ``ppm`` and whose apexes are
@@ -120,6 +121,12 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     [M+zH]z+). Ions already absorbed into a species keep their own relation when that species
     is absorbed in turn (form "<own> via <species relation>"). Absorbed members keep the relation as their ion form, so in-source fragments
     are classified separately from adduct and isotope ions.
+
+    With ``adduct_by_mass``, an adduct relation (one or more cation exchanges, families
+    "adduct" and "adduct_multi") also holds when the stronger species is the heavier one: an
+    adduct ion can outsell the protonated ion (for example Na+ or Ca2+ forms with acidic
+    additives), and the molecule is the lighter, protonated reading whatever the intensities.
+    The weaker species then takes in the stronger one, whose ions keep the adduct label.
 
     ``decoy_shift`` (Da) is added to the pass-2 relation offsets of the families in
     ``decoy_families`` (all families when None). Shifting one family while the others stay
@@ -190,6 +197,7 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     mult = np.array([r[3] for r in relations], float)
     is_dimer = mult == 2
     fams = [relation_family(lb) for lb in labels]
+    is_adduct = np.array([f in ("adduct", "adduct_multi") for f in fams]) & (mult == 1)
 
     def _vec(fam_list):
         sh = np.array([decoy_shift if f in shifted else 0.0 for f in fam_list])
@@ -247,6 +255,22 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
                 inten[parent.species_id] += s_int
                 absorbed.add(s.species_id)
                 break
+            if adduct_by_mass:
+                # the stronger species may be an adduct form of this weaker, lighter one
+                target = parent.neutral_mass - off - shift_base
+                err = np.abs(s.neutral_mass - target) / target * 1e6
+                score = np.maximum(err / ppm, drt)
+                ok = (err <= ppm) & (score <= lim_base) & is_adduct
+                if ok.any():
+                    r = int(np.argmax(ok))
+                    if record is not None:
+                        record.append((fams[r], float(score[r])))
+                    s.members.extend((f, labels[r] if form == "H" else f"{form} via {labels[r]}")
+                                     for f, form in parent.members)
+                    inten[s.species_id] += inten[parent.species_id]
+                    s_int = inten[s.species_id]
+                    absorbed.add(parent.species_id)
+                    break
     return [s for s in species if s.species_id not in absorbed]
 
 

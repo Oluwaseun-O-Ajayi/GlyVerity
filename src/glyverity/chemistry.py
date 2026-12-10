@@ -27,6 +27,7 @@ ATOMIC_MASS: Mapping[str, float] = MappingProxyType(
         "O": 15.99491461956,
         "Na": 22.9897692809,
         "K": 38.96370668,
+        "Ca": 39.962590863,  # 40Ca
     }
 )
 

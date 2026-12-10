@@ -1708,3 +1708,44 @@
   Na/K or another heavy element is likely; no formula assigned); AmF +45.0615 Da on 7 parents
   (C2H7N is 45.0578, 3.7 mDa away); AmF band partners at +46.05 Da recur three times.
   Hypotheses only; replicates 02 and 03 test whether each recurs.
+
+## 2026-12-10 (36): DD033 replicates 02 and 03; Ca adducts read as false compositions; adduct direction
+
+* Replicates 02 (jobs 50888327-31) and 03 (50888333-38), commit 3bb29b8, same settings as 01;
+  logs in data/results/dd033_base_r02, _r03. Replicate 01 run twice (jobs 50881442-46 and
+  50881538-42): identical digests.
+* Reproducible across the three replicates (features / confident / confident share %):
+  AmAc 79-83 / 19-24 / 21.5-23.9; AmDFA 703-718 / 91-96 / 89.9-90.7; FA 102-124 / 20-22 /
+  19.8-35.3; DFA 157-200 / 36-46 / 86.4-90.3; AmF 944-976 / 118-146 / 75.4-88.4.
+* Exchangeability pooled over replicates (target vs decoy mean; Poisson upper tail):
+  AmDFA 42 vs 18.0 (P 9.7e-7) and 28 vs 6.4 (P 2.6e-10); AmF 65 vs 28.9 (P 5.5e-9) and 44 vs
+  12.1 (P 1.3e-12); DFA 3 vs 2.7 (P 0.51) and 9 vs 2.5 (P 0.0011); AmAc 0 vs 0.5 and 1 vs 0.0;
+  FA 0 vs 3.2 and 0 vs 2.9.
+* Summing all assigned ions vs protonated only (TV difference, 95% bootstrap): every interval
+  of the 15 runs includes 0. Shuffle p <= 0.05 in 12 of 15 runs (AmAc 0.069, 0.035, 0.084;
+  FA_03 0.174).
+* DFA learned offsets in all three replicates: +161.9471 (4 parents), +161.9480 (5), +161.9485
+  (4); +279.9310 (4) and +279.9320 (3) in 02 and 03; +397.9158 and +397.9154 among candidates.
+  Steps of 117.984 Da = CHF2COONa (sodium difluoroacetate, 117.98424), on 2(Na - H) =
+  43.96388: computed 161.94812, 279.93236, 397.91660 (observed within 1.6 mDa). So the ions
+  are [M + 2Na + n CHF2COONa]2+ (read as 2H), n = 1-3: sodium difluoroacetate clusters.
+* AmF +45.06: learned in 01 (45.0615, 7 parents) and 02 (45.0581, 9; a second cluster at
+  45.0616 on 5 parents); candidate only in 03 (45.0643, 2). C2H7N is 45.0578. Not settled.
+* FA: species read as free-end or NH3-RA compositions at -6 to -10 ppm with q 0.000-0.013 are
+  the [M+Ca]2+ ions of RFMS glycans read as 2H: 2280.8102 - 2242.8633 (Hex5HexNAc4NeuAc1),
+  2717.9624 - 2680.0155, 2077.7301 - 2039.7834 (Hex5HexNAc3NeuAc1), 2239.7827 - 2201.836, all
+  37.946-37.947 Da apart; Ca - 2H = 37.94694 (the only formula within 2 mDa of 37.9463 among
+  C, H, N, O plus up to two of F, Na, K, S, P, Cl, Ca, Mg, Fe, Zn, Cu other than FMg H-5).
+  2077.73 is a confident false call in all three FA replicates. In FA_02 the Ca forms are
+  stronger than the protonated ions, so grouping (stronger species = molecule) cannot absorb
+  them; offset discovery then learned -37.9462 on 4 parents with the Ca forms as parents and
+  absorbed the real RFMS glycans into them (Hex5HexNAc4NeuAc1 missing from FA_02's list); the
+  4 false species were also the mass-recalibration anchors. Without Ca as a carrier, a weaker
+  Ca form is read as K (K - H is 9 mDa above Ca - 2H, about 4 ppm).
+* Change (default unchanged): Ca added as an exchange carrier (40Ca - 2H, --carriers ...,Ca),
+  and group_species(adduct_by_mass=True) / --adduct-direction mass lets an adduct relation hold
+  when the heavier adduct species is the stronger one, so the lighter protonated reading stays
+  the molecule. Tests added (136 pass). To be tested on all FLD runs before any default change.
+* db_overlap.py read the first listed match, which can be a flagged or other-end-group reading;
+  it now takes the first unflagged RFMS reading. The 02/03 db_overlap.txt files were wrong and
+  are not kept.

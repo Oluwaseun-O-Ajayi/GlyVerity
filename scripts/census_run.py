@@ -118,6 +118,10 @@ def main(argv=None) -> int:
                     type=lambda v: tuple(x for x in v.split(",") if x),
                     help="cations that may replace H+ in adduct relations (add C2H8N for "
                          "dimethyl/ethylammonium)")
+    ap.add_argument("--adduct-direction", choices=("intensity", "mass"), default="intensity",
+                    help="which species of an adduct pair is the molecule: 'intensity' (the "
+                         "stronger, as before) or 'mass' (also the lighter, protonated reading "
+                         "when the adduct ion is the stronger one)")
     ap.add_argument("--rt-tol", type=float, default=0.25, help="co-elution tolerance (min)")
     ap.add_argument("--max-shift", type=float, default=6.0,
                     help="largest retention shift between a label and a side-product form (min)")
@@ -164,7 +168,7 @@ def main(argv=None) -> int:
              and c.get("NeuAc", 0) + c.get("NeuGc", 0) <= c["HexNAc"] - 1]
     rec: list = []
     learned: list[tuple[str, float]] = []
-    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
+    species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, record=rec)
     if args.offsets != "off":
         # parents must match a glycan composition within args.ppm (before recalibration), so
         # ladders of background ions are not learned as glycan ion forms
@@ -191,7 +195,7 @@ def main(argv=None) -> int:
         print("  strongest candidate offsets (target parents; for checking what was not learned): "
               + ", ".join(f"{d:+.4f} ({n})" for d, n in info["top"]))
         if args.offset_diag:
-            sp1 = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers,
+            sp1 = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass",
                                 family_cut={f: 0.0 for f in FAMILIES})
             m1 = np.array([s.neutral_mass for s in sp1])
             j1 = np.clip(np.searchsorted(lib, m1), 1, lib.size - 1)
@@ -220,10 +224,10 @@ def main(argv=None) -> int:
                 print(f"    {d:+.4f} ({n} parents): " + ("; ".join(notes[:4]) or "no ion found"))
         learned = [(f"{o.delta:+.3f}", o.delta) for o in found]
         rec = []
-        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, record=rec)
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, record=rec)
     print(f"{exp.getNrSpectra()} MS1 scans -> {n_raw} features ({n_fix} split envelopes "
           f"re-merged, {len(feats)} after repair) -> {len(species)} species at {args.ppm:g} ppm")
-    print(f"adduct carriers: H+ plus {', '.join(args.carriers)}")
+    print(f"adduct carriers: H+ plus {', '.join(args.carriers)}; adduct direction by {args.adduct_direction}")
     total = sum(f.intensity for f in feats)
     shifts = [float(x) for x in args.decoy_shifts.split(",") if x.strip()]
 
@@ -231,7 +235,7 @@ def main(argv=None) -> int:
         """Decoy-calibrate the relation families with the given learned offsets; returns the
         calibrated species and the cutoffs."""
         rec = []
-        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers,
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass",
                                 extra_relations=learned, record=rec)
         tgt = absorption_stats(species)
         # one decoy family at a time, the other families real (same candidate pool as target)
@@ -246,7 +250,7 @@ def main(argv=None) -> int:
             stage(f"decoy grouping, family {fam}")
             for i, d in enumerate(shifts):
                 r: list = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, decoy_shift=d,
                               decoy_families=members, record=r)
                 drecs[i].extend((fam, v) for f, v in r if f in members)
         stage("decoy calibration of relation families done")
@@ -264,14 +268,14 @@ def main(argv=None) -> int:
             print(f"      {fam:<12} {tn:5d} {dm:7.1f}  {share}   -> {cut[fam]:.3f} "
                   f"({cut[fam] * args.ppm:.1f} ppm, {cut[fam] * args.rt_tol:.3f} min)")
         rec = []
-        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, family_cut=cut,
+        species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, family_cut=cut,
                                 record=rec)
         nd_fam = 0.0
         for fam, members in fam_sets.items():
             counts = []
             for d in shifts:
                 r = []
-                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
+                group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, decoy_shift=d,
                               decoy_families=members, family_cut=cut, record=r)
                 counts.append(sum(1 for f, _ in r if f in members))
             nd_fam += float(np.mean(counts))
@@ -487,7 +491,7 @@ def main(argv=None) -> int:
         print(f"  {k:24s} q<=0.05 {100 * ok / tot_int:5.1f}%   other {100 * rest / tot_int:5.1f}%")
 
     if fl:
-        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, extra_relations=learned, decoy_shift=d,
+        dec_species = [group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, decoy_shift=d,
                                      family_cut=cut if shifts else None)
                        for d in (shifts or [0.41])]
         validate_fld(asg, species, sp_cls, q_of, fl[0], args, dec_species)

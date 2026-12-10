@@ -30,6 +30,8 @@ ADDUCT_EXCHANGE = {
     "K": ch.CHARGE_CARRIERS["K+"] - ch.PROTON_MASS,
     "NH4": ch.CHARGE_CARRIERS["NH4+"] - ch.PROTON_MASS,
     "C2H8N": ch.CHARGE_CARRIERS["C2H8N+"] - ch.PROTON_MASS,
+    # one Ca2+ in place of two H+ (or a Ca salt of two carboxylates): +Ca -2H
+    "Ca": ch.ATOMIC_MASS["Ca"] - 2 * ch.ATOMIC_MASS["H"],
 }
 DEFAULT_EXCHANGE = ("Na", "K", "NH4")
 
