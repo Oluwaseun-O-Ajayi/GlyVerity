@@ -1795,8 +1795,8 @@
 * Against the baselines (fix3 for the 7 fld_set runs, base for DD033):
   - IgG ctr and Ring14: confident 31 and 32, the same species as fix3 (compare_confident:
     nothing only in one); +100.943 learned again.
-  - AmAc, AmDFA, AmF: as baseline (AmDFA_03 confident 96 -> 95; every other number equal or
-    within 0.4 decoy counts).
+  - AmAc, AmF and AmDFA_01/02: the same numbers as baseline. AmDFA_03: species 187 -> 185,
+    confident 96 -> 95, 15-30 / 30-50 ppm decoy means 5.5 / 2.6 -> 5.1 / 2.1 (targets unchanged).
   - FA: Ca false calls gone in all three replicates (entry 37); FA_02 TV(protonated)
     0.321 -> 0.283, shuffle p 0.0498 -> 0.0004.
   - DFA: confident 36/46/44 -> 32/41/39; Na forms read as compositions now join their
