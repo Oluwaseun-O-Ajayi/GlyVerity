@@ -1727,7 +1727,7 @@
 * DFA learned offsets in all three replicates: +161.9471 (4 parents), +161.9480 (5), +161.9485
   (4); +279.9310 (4) and +279.9320 (3) in 02 and 03; +397.9158 and +397.9154 among candidates.
   Steps of 117.984 Da = CHF2COONa (sodium difluoroacetate, 117.98424), on 2(Na - H) =
-  43.96388: computed 161.94812, 279.93236, 397.91660 (observed within 1.6 mDa). So the ions
+  43.96388: computed 161.94812, 279.93236, 397.91660 (observed within 2.0 mDa). So the ions
   are [M + 2Na + n CHF2COONa]2+ (read as 2H), n = 1-3: sodium difluoroacetate clusters.
 * AmF +45.06: learned in 01 (45.0615, 7 parents) and 02 (45.0581, 9; a second cluster at
   45.0616 on 5 parents); candidate only in 03 (45.0643, 2). C2H7N is 45.0578. Not settled.
