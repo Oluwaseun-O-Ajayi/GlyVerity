@@ -5,7 +5,7 @@
 # GPST000705: window 8-40 (void excluded), lag matched by hand on five IgG peaks (2026-11-28).
 # Usage (from the repository folder): bash scripts/slurm/fld_set.sh TAG [extra census options]
 #   e.g. bash scripts/slurm/fld_set.sh base
-#        bash scripts/slurm/fld_set.sh c2h8n --carriers Na,K,NH4,C2H8N
+#        bash scripts/slurm/fld_set.sh c2h8n --carriers Na,K,NH4,Ca,C2H8N
 set -euo pipefail
 TAG="${1:?give a tag, e.g. base}"; shift
 D=~/glyverity_data

@@ -1788,3 +1788,27 @@
   (fix3 had it as an in-source fragment), loses 1732.69 Hex4HexNAc3dHex1(RFMS) and others.
 * Change: Ca enters only alone (one Ca, no mixtures; layers.SINGLE_ONLY). The nearest known
   offset to +100.943 is again 10.0 mDa away, as with the default carriers. 138 tests pass.
+
+## 2026-12-10 (39): third test (tag mass3: Ca alone, reverse for 1Na/1K/1Ca), commit 470f806; new defaults
+
+* All 22 runs on 470f806 (logs and digests in data/results/fld_set_mass3, dd033_mass3).
+* Against the baselines (fix3 for the 7 fld_set runs, base for DD033):
+  - IgG ctr and Ring14: confident 31 and 32, the same species as fix3 (compare_confident:
+    nothing only in one); +100.943 learned again.
+  - AmAc, AmDFA, AmF: as baseline (AmDFA_03 confident 96 -> 95; every other number equal or
+    within 0.4 decoy counts).
+  - FA: Ca false calls gone in all three replicates (entry 37); FA_02 TV(protonated)
+    0.321 -> 0.283, shuffle p 0.0498 -> 0.0004.
+  - DFA: confident 36/46/44 -> 32/41/39; Na forms read as compositions now join their
+    protonated species (entry 38). Summing all assigned ions vs FLD: -0.067 (-0.103, +0.005),
+    -0.075 (-0.108, -0.019), -0.083 (-0.130, -0.009).
+  - IFN-b 2-AB: confident 35 -> 41 (q <= 0.01 unchanged at 3); TV(all assigned) 0.285 -> 0.221;
+    Hex9HexNAc6NeuGc1 at 60.25 min (FLD share 0.000, MS 0.069 in fix3) no longer in the FLD
+    table; Hex7HexNAc6dHex1NeuAc2 all-ions share 0.037 -> 0.139 (FLD 0.161).
+  - Fetuin 2-AB: confident 56, FLD numbers unchanged. ProA_b: 91 -> 90 at q 0.05.
+  - MS113 (no FLD): 90 -> 92. Gains Hex5HexNAc4NeuAc1(RFMS) 2242.86 (fix3: an in-source
+    fragment) and three others; loses 1732.69 Hex4HexNAc3dHex1(RFMS) (now read as a -Hex-HexNAc
+    fragment) and 1624.60 (free end group; now a 1Ca ion form). Not checkable without FLD.
+* Decision: census_run defaults become --carriers Na,K,NH4,Ca and --adduct-direction mass.
+  The library functions keep their old defaults; the earlier behaviour is
+  --carriers Na,K,NH4 --adduct-direction intensity. This is the last method change before v0.1.

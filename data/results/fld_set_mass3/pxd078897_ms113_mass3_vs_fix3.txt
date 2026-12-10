@@ -1,0 +1,6 @@
+confident species: A 92, B 90
+A only (strongest protonated feature; what B did with it):
+   2242.8600  23.334 min z=1    13737922 ppm  -1.59 q 0.0157  Hex5HexNAc4NeuAc1(RFMS)                  | B: form isf:-H2O M+1 via isf:-Hex+HexNAc, class in-source fragment, ppm -598900.05, q -
+   2842.0723  25.342 min z=3     2593788 ppm   0.18 q 0.0053  Hex9HexNAc6dHex1(NH3-RA)[isobar:1xNH4 M- | B: form isf:-Hex+HexNAc, class in-source fragment, ppm -598899.88, q -
+   1586.6374  22.445 min z=2     1418224 ppm   1.87 q 0.0157  Hex4HexNAc3(RFMS)[isf:-NeuGc of Hex4HexN | B: form isf:-HexNAc, class in-source fragment, ppm 1.05, q 0.0087
+   1893.7302  24.658 min z=1     1207920 ppm   2.54 q 0.0182  Hex4HexNAc3NeuGc1(RFMS)                  | B: form isf:-dHex via isf:-Hex+HexNAc, class in-source fragment, ppm 0.70, q 0.0062

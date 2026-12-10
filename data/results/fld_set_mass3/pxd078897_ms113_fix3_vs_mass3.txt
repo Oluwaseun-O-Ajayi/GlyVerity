@@ -1,0 +1,4 @@
+confident species: A 90, B 92
+A only (strongest protonated feature; what B did with it):
+   1732.6910  21.191 min z=2    70155000 ppm  -0.94 q 0.0087  Hex4HexNAc3dHex1(RFMS)                   | B: form isf:-Hex+HexNAc, class in-source fragment, ppm -598900.21, q -
+   1624.5996  22.309 min z=1     2924566 ppm   1.49 q 0.0111  Hex4HexNAc4dHex1(free); Hex3HexNAc4NeuGc | B: form 1Ca, class adduct ion of a species, ppm 1.87, q 0.0157

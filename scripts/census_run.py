@@ -114,14 +114,16 @@ def main(argv=None) -> int:
     ap.add_argument("--merge-adducts", action="store_true",
                     help="one decoy-calibrated adduct family (single cations and mixtures), as "
                          "before 2026-12-04; default splits them")
-    ap.add_argument("--carriers", default="Na,K,NH4",
+    ap.add_argument("--carriers", default="Na,K,NH4,Ca",
                     type=lambda v: tuple(x for x in v.split(",") if x),
-                    help="cations that may replace H+ in adduct relations (add C2H8N for "
-                         "dimethyl/ethylammonium)")
-    ap.add_argument("--adduct-direction", choices=("intensity", "mass"), default="intensity",
-                    help="which species of an adduct pair is the molecule: 'intensity' (the "
-                         "stronger, as before) or 'mass' (also the lighter, protonated reading "
-                         "when the adduct ion is the stronger one)")
+                    help="cations that may replace H+ in adduct relations (Ca alone only; add "
+                         "C2H8N for dimethyl/ethylammonium; Na,K,NH4 for the behaviour before "
+                         "2026-12-10)")
+    ap.add_argument("--adduct-direction", choices=("intensity", "mass"), default="mass",
+                    help="which species of an adduct pair is the molecule: 'mass' (default: "
+                         "for one Na, K or Ca the lighter, protonated reading even when the "
+                         "adduct ion is stronger) or 'intensity' (always the stronger, as before "
+                         "2026-12-10)")
     ap.add_argument("--rt-tol", type=float, default=0.25, help="co-elution tolerance (min)")
     ap.add_argument("--max-shift", type=float, default=6.0,
                     help="largest retention shift between a label and a side-product form (min)")
