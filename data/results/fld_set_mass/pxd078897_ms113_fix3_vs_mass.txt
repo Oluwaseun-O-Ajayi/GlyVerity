@@ -1,0 +1,12 @@
+confident species: A 90, B 100
+A only (strongest protonated feature; what B did with it):
+   2080.8104  22.129 min z=2   515412896 ppm   0.00 q 0.0000  Hex4HexNAc4NeuAc1(RFMS)                  | B: form 2NH4+1Ca M+2, class adduct ion of a species, ppm 16.86, q -
+   3045.1525  25.631 min z=3   165302928 ppm  -0.12 q 0.0000  Hex9HexNAc6NeuGc1(C3H9N-RA)[unsupported: | B: form 1Na+2NH4 M+1, class adduct ion of a species, ppm -1.71, q 0.0202
+   2754.0558  25.490 min z=2   115271488 ppm   0.13 q 0.0000  Hex6HexNAc5dHex1NeuAc1(RFMS)[isf:-NeuAc  | B: form isf:-Hex+HexNAc, class in-source fragment, ppm -598899.84, q -
+   2226.8702  22.333 min z=2    37200976 ppm   0.70 q 0.0062  Hex4HexNAc4dHex1NeuAc1(RFMS)             | B: form 1K+2NH4 M+2, class adduct ion of a species, ppm 9.30, q 0.1357
+   2754.0560  27.092 min z=2     6652402 ppm   0.19 q 0.0055  Hex6HexNAc5dHex1NeuAc1(RFMS)[isf:-NeuAc  | B: form isf:-Hex+HexNAc via isf:-Hex+HexNAc M+2, class in-source fragment, ppm 4.83, q 0.0828
+   2883.0986  24.773 min z=2     5298219 ppm  -0.19 q 0.0055  Hex8HexNAc6NeuGc1(C3H9N-RA)[unsupported: | B: form 1Na+2NH4 via 3NH4+1Ca M+1, class adduct ion of a species, ppm -0.87, q 0.0135
+   3336.2482  26.384 min z=3     3271658 ppm  -0.28 q 0.0062  Hex9HexNAc6NeuAc1NeuGc1(C3H9N-RA)[unsupp | B: form isotope+2, class adduct ion of a species, ppm -300.07, q -
+   1624.5996  22.309 min z=1     2924566 ppm   1.49 q 0.0111  Hex4HexNAc4dHex1(free); Hex3HexNAc4NeuGc | B: form 1Ca, class adduct ion of a species, ppm 1.86, q 0.0213
+   1789.7160  22.445 min z=2     2211358 ppm   1.05 q 0.0087  Hex4HexNAc4(RFMS)                        | B: form isf:-Hex+HexNAc M+2, class in-source fragment, ppm 9.30, q 0.1357
+   1829.7356  19.198 min z=2      839318 ppm   3.65 q 0.0448  Hex5HexNAc4dHex1(C3H9N-RA)               | B: form H, class other end group, ppm 3.62, q 0.0545

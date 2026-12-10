@@ -34,6 +34,10 @@ ADDUCT_EXCHANGE = {
     "Ca": ch.ATOMIC_MASS["Ca"] - 2 * ch.ATOMIC_MASS["H"],
 }
 DEFAULT_EXCHANGE = ("Na", "K", "NH4")
+# carriers taken only alone (one ion, no mixture): mixtures with them would add many offsets
+# that mask offsets the run could learn (Ca + 2Na + NH4 with two 13C steps sits 2 mDa from
+# the +100.943 ion form of the IgG RFMS runs)
+SINGLE_ONLY = frozenset({"Ca"})
 
 
 def exchange_combos(max_total: int = 4,
@@ -42,7 +46,8 @@ def exchange_combos(max_total: int = 4,
 
     Default carriers are Na+, K+ and NH4+. Exchanges are not limited by charge: sialic acid
     carboxylates form neutral Na and K salts, so a 2+ ion can carry more than two non-proton
-    cations. Order matches nested loops over ``carriers`` (first carrier outermost).
+    cations. Carriers in ``SINGLE_ONLY`` (Ca) enter alone, one ion, never in a mixture. Order
+    matches nested loops over ``carriers`` (first carrier outermost).
     """
     names = list(carriers)
     unknown = [n for n in names if n not in ADDUCT_EXCHANGE]
@@ -54,6 +59,8 @@ def exchange_combos(max_total: int = 4,
         if total == 0 or total > max_total:
             continue
         counts = dict(zip(names, counts_t))
+        if any(counts[k] and (total > 1) for k in names if k in SINGLE_ONLY):
+            continue
         out.append(({k: v for k, v in counts.items() if v},
                     sum(n * ADDUCT_EXCHANGE[k] for k, n in counts.items())))
     return out

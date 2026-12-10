@@ -1769,3 +1769,22 @@
   (TV difference -0.072, -0.085, -0.095; intervals exclude 0 in 02 and 03).
 * Change: the reverse direction is limited to one Na+, K+ or Ca2+ with no isotope error
   (labels 1Na, 1K, 1Ca); NH4 and mixtures keep the intensity rule. Default unchanged.
+
+## 2026-12-10 (38): second test (tag mass2: reverse only for 1Na, 1K, 1Ca), commit 2cefdc0
+
+* DD033 (jobs in data/results/dd033_mass2): AmAc, AmDFA, AmF back to the baseline numbers
+  (AmF confident 146/130/121, confident share 88.4/75.4/79.0%); FA keeps the gain from entry 37.
+  DFA confident 36/46/44 -> 32/41/39 with confident share 86.4/90.3/89.9 -> 89.6/93.5/93.0%:
+  the lost species include sodium forms read as compositions, e.g. DFA_02 base had
+  1567.5895 Hex4HexNAc3NeuAc1(NH3-RA) q 0.000, which is Hex5HexNAc2(RFMS) 1545.6076 + 21.982
+  (Na - H); in mass2 it joins Hex5HexNAc2, whose intensity goes 1.28e7 -> 2.74e7.
+  DFA summing now moves MS away from FLD: TV difference -0.072, -0.079, -0.088 (intervals
+  -0.108/+0.005, -0.110/-0.013, -0.134/-0.007).
+* fld_set (7 runs; logs in data/results/fld_set_mass, fld_set_mass2, now complete):
+  IgG ctr confident 31 -> 34 and Ring14 32 -> 35: the three free-end species flagged isobar:2xNa
+  that fix3 had grouped as +100.943 ion forms came back. Cause: with Ca in every mixture,
+  Ca + 2Na + NH4 with two 13C steps (100.945) became a known offset within 5 mDa of +100.943,
+  so discovery no longer learned it. MS113 92 vs 90: gains Hex5HexNAc4NeuAc1(RFMS) 2242.86
+  (fix3 had it as an in-source fragment), loses 1732.69 Hex4HexNAc3dHex1(RFMS) and others.
+* Change: Ca enters only alone (one Ca, no mixtures; layers.SINGLE_ONLY). The nearest known
+  offset to +100.943 is again 10.0 mDa away, as with the default carriers. 138 tests pass.

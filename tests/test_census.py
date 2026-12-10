@@ -440,3 +440,10 @@ def test_mass_direction_does_not_fold_a_glycan_into_its_nh3_loss_fragment():
     strong = max(sp, key=lambda s: s.intensity)
     assert strong.neutral_mass == pytest.approx(m, abs=1e-3)
     assert strong.protonated_intensity == pytest.approx(2.6e9)  # the glycan stays the molecule
+
+
+def test_calcium_enters_alone():
+    from glyverity.layers import exchange_combos
+    with_ca = exchange_combos(4, ("Na", "K", "NH4", "Ca"))
+    assert len(with_ca) == len(exchange_combos(4)) + 1
+    assert [c for c, _ in with_ca if "Ca" in c] == [{"Ca": 1}]
