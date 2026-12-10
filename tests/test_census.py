@@ -427,3 +427,16 @@ def test_mass_direction_leaves_weaker_adducts_as_before():
     b = group_species(feats, adduct_by_mass=True)
     assert [(s.neutral_mass, sorted(f for _, f in s.members)) for s in a] == \
            [(s.neutral_mass, sorted(f for _, f in s.members)) for s in b]
+
+
+def test_mass_direction_does_not_fold_a_glycan_into_its_nh3_loss_fragment():
+    m = ch.glycan_neutral_mass({"Hex": 5, "HexNAc": 4, "NeuAc": 1}, "RFMS")
+    nh3 = ch.formula_mass({"N": 1, "H": 3})
+    feats = [_f(0, m, 1, 22.66, 2.6e9), _f(1, m - nh3, 1, 22.66, 3e7)]
+    # a decoy-calibrated cutoff can reject the fragment's own reading (H2O loss, M+1, 8.7 ppm)
+    cut = {"isf_other": 0.2}
+    sp = group_species(feats, carriers=("Na", "K", "NH4", "Ca"), adduct_by_mass=True,
+                       family_cut=cut)
+    strong = max(sp, key=lambda s: s.intensity)
+    assert strong.neutral_mass == pytest.approx(m, abs=1e-3)
+    assert strong.protonated_intensity == pytest.approx(2.6e9)  # the glycan stays the molecule

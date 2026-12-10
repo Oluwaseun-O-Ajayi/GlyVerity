@@ -4,12 +4,14 @@
 # Usage (from the repository folder, after all jobs of TAG have finished):
 #   bash scripts/slurm/collect.sh TAG [BASELINE_TAG]
 # Output: ~/glyverity_data/results/TAG_send.tar.gz
-set -euo pipefail
+set -uo pipefail
 TAG="${1:?give the tag, e.g. fix3}"; BASE="${2:-}"
 R=~/glyverity_data/results
 S=$R/${TAG}_send
 rm -rf "$S"; mkdir -p "$S"
-grep -l "fld_set_${TAG}/" glyverity_census.*.out | xargs -I{} cp {} "$S/"
+for f in ~/GlyVerity/glyverity_census.*.out ~/glyverity_census.*.out; do
+  [ -f "$f" ] && grep -q "fld_set_${TAG}/" "$f" && cp "$f" "$S/"
+done
 echo "logs copied: $(ls "$S" | wc -l) (7 expected)"
 for t in fetuin_2ab ifnb_2ab ifnb_proa_a ifnb_proa_b igg_rfms_ctr igg_rfms_ring14; do
   f=$R/fld_set_$TAG/$t/census/fld_validation.tsv

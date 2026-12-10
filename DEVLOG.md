@@ -1749,3 +1749,23 @@
 * db_overlap.py read the first listed match, which can be a flagged or other-end-group reading;
   it now takes the first unflagged RFMS reading. The 02/03 db_overlap.txt files were wrong and
   are not kept.
+
+## 2026-12-10 (37): first test of --carriers Na,K,NH4,Ca --adduct-direction mass (tag mass)
+
+* DD033, 15 runs (jobs 50935610-37, commit 4a17274); logs in data/results/dd033_mass. The 7
+  fld_set runs came back without logs (collect.sh copied only band3050.txt); collect.sh now
+  looks for logs in ~/GlyVerity and ~ and no longer stops at the first failed step.
+* FA fixed: no free-end or NH3-RA species among the strongest in any replicate,
+  Hex5HexNAc4NeuAc1(RFMS) present in all three, -37.946 no longer learned, recalibration
+  anchors only RFMS glycans. FA_02 TV(protonated) 0.321 -> 0.283, shuffle p 0.0498 -> 0.0004.
+* AmF made worse: confident share 88.4 / 75.4 / 79.0% -> 78.5 / 51.5 / 66.6%; TV(protonated)
+  0.106 / 0.160 / 0.117 -> 0.162 / 0.364 / 0.170. In AmF_02 the strongest glycans
+  (2242.86 Hex5HexNAc4NeuAc1 at 2.59e9, also 2388.92 and 2533.96) left the confident list:
+  the reverse rule let weaker species take in stronger glycans. Likely route (hypothesis): an
+  NH4+ exchange equals an NH3 loss (17.02655 Da), so a glycan reads as the NH4 adduct of its
+  own NH3-loss fragment when the fragment's own reading misses its family cutoff; dense
+  multi-cation offsets give further chance pairings. A unit test reproduces the NH3 route.
+* DFA: confident 36/46/44 -> 32/41/38; summing all assigned ions now moves MS away from FLD
+  (TV difference -0.072, -0.085, -0.095; intervals exclude 0 in 02 and 03).
+* Change: the reverse direction is limited to one Na+, K+ or Ca2+ with no isotope error
+  (labels 1Na, 1K, 1Ca); NH4 and mixtures keep the intensity rule. Default unchanged.

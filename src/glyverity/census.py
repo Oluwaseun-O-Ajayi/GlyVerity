@@ -122,11 +122,12 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     is absorbed in turn (form "<own> via <species relation>"). Absorbed members keep the relation as their ion form, so in-source fragments
     are classified separately from adduct and isotope ions.
 
-    With ``adduct_by_mass``, an adduct relation (one or more cation exchanges, families
-    "adduct" and "adduct_multi") also holds when the stronger species is the heavier one: an
-    adduct ion can outsell the protonated ion (for example Na+ or Ca2+ forms with acidic
-    additives), and the molecule is the lighter, protonated reading whatever the intensities.
-    The weaker species then takes in the stronger one, whose ions keep the adduct label.
+    With ``adduct_by_mass``, a single metal-cation relation (one Na+, K+ or Ca2+ in place of
+    protons, no isotope error) also holds when the stronger species is the heavier one: such an
+    adduct ion can outsell the protonated ion (Ca2+ forms with formic acid, for example), and
+    the molecule is the lighter, protonated reading whatever the intensities. The weaker
+    species then takes in the stronger one, whose ions keep the adduct label. NH4+ exchanges
+    and mixtures keep the intensity rule (an NH4+ exchange equals an NH3 loss in mass).
 
     ``decoy_shift`` (Da) is added to the pass-2 relation offsets of the families in
     ``decoy_families`` (all families when None). Shifting one family while the others stay
@@ -197,7 +198,10 @@ def group_species(features: Sequence[MSFeature], ppm: float = 10.0, rt_tol: floa
     mult = np.array([r[3] for r in relations], float)
     is_dimer = mult == 2
     fams = [relation_family(lb) for lb in labels]
-    is_adduct = np.array([f in ("adduct", "adduct_multi") for f in fams]) & (mult == 1)
+    # the reverse direction is limited to one metal cation in place of protons with no isotope
+    # error: an NH4+ exchange has the mass of an NH3 loss, and multi-cation offsets are dense
+    # enough to pair a strong glycan with a weaker fragment or unrelated ion by chance
+    is_adduct = np.array([lb in ("1Na", "1K", "1Ca") for lb in labels]) & (mult == 1)
 
     def _vec(fam_list):
         sh = np.array([decoy_shift if f in shifted else 0.0 for f in fam_list])
