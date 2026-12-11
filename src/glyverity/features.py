@@ -62,25 +62,109 @@ def scans_from_centroid(centroid_file, keep: np.ndarray | None, t_lo: float | No
         yield float(t), np.asarray(mz, float), np.asarray(it, float)
 
 
-def load_mzml_ms1(path: str, t_lo: float | None = None, t_hi: float | None = None):
+def duplicate_share(mz: np.ndarray) -> float:
+    """Share of points whose m/z equals the previous point's exactly (sorted m/z).
+
+    True centroids almost never repeat an m/z to the last digit. A spectrum built by stacking
+    ion-mobility slices that share one TOF bin grid (MOBILion SLIM data converted to Agilent .d
+    and then to mzML) repeats each grid value once per slice, zeros included.
+    """
+    if len(mz) < 2:
+        return 0.0
+    m = np.sort(mz)
+    return float(np.mean(m[1:] == m[:-1]))
+
+
+def collapse_grid(mz: np.ndarray, it: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Sum intensities of identical m/z values and drop zero-intensity points (sorted output)."""
+    u, inv = np.unique(mz, return_inverse=True)
+    y = np.bincount(inv, weights=it, minlength=len(u))
+    keep = y > 0
+    return u[keep], y[keep]
+
+
+def merge_close(mz: np.ndarray, it: np.ndarray, ppm: float) -> tuple[np.ndarray, np.ndarray]:
+    """Merge neighbouring centroids closer than ``ppm`` (intensity-weighted m/z, summed
+    intensity). Noise in a profile can split one peak into two maxima; peaks that close are
+    not resolved by the instrument anyway."""
+    if len(mz) < 2:
+        return mz, it
+    o = np.argsort(mz)
+    mz, it = mz[o], it[o]
+    new_group = np.concatenate([[True], np.diff(mz) / mz[1:] * 1e6 > ppm])
+    g = np.cumsum(new_group) - 1
+    w = np.bincount(g, weights=it)
+    m = np.bincount(g, weights=it * mz) / np.where(w > 0, w, 1)
+    keep = w > 0
+    return m[keep], w[keep]
+
+
+def pick_peaks(exp):
+    """Centroid every spectrum with OpenMS PeakPickerHiRes (signal_to_noise 0, all MS levels)."""
+    import pyopenms as oms
+
+    pp = oms.PeakPickerHiRes()
+    prm = pp.getDefaults()
+    prm.setValue("signal_to_noise", 0.0)
+    pp.setParameters(prm)
+    try:  # pyOpenMS 3.5+: returns the picked experiment
+        out = pp.pickExperiment(exp, True)
+    except TypeError:  # older pyOpenMS: fills an output experiment
+        out = oms.MSExperiment()
+        pp.pickExperiment(exp, out, True)
+    out.updateRanges()
+    return out
+
+
+def load_mzml_ms1(path: str, t_lo: float | None = None, t_hi: float | None = None,
+                  grid_mode: str = "auto", grid_threshold: float = 0.2, merge_ppm: float = 20.0,
+                  report: dict | None = None):
     """Load MS1 spectra of an mzML file inside a time window (minutes) as an ``MSExperiment``.
 
     Spectra are kept when their MS level is 1 and their retention time falls in the window;
     the file's own retention times (seconds) are kept unchanged.
+
+    ``grid_mode`` handles spectra that are stacked profile slices on a shared m/z grid (see
+    :func:`duplicate_share`), even when the file declares them centroided: with "on", or with
+    "auto" when the median duplicate share of the MS1 spectra exceeds ``grid_threshold``, each
+    spectrum's identical m/z values are summed, zeros dropped, the result centroided with
+    PeakPickerHiRes, and centroids closer than ``merge_ppm`` merged. "off" keeps the spectra as
+    stored. ``report`` (a dict) receives the median
+    duplicate share and whether the grid treatment was applied.
     """
     import pyopenms as oms
 
     src = oms.MSExperiment()
     oms.MzMLFile().load(str(path), src)
-    out = oms.MSExperiment()
+    kept = []
     for s in src.getSpectra():
         if s.getMSLevel() != 1:
             continue
         t = s.getRT() / 60.0
         if (t_lo is not None and t < t_lo) or (t_hi is not None and t > t_hi):
             continue
+        kept.append(s)
+    shares = [duplicate_share(s.get_peaks()[0]) for s in kept[:: max(1, len(kept) // 50)]]
+    med = float(np.median(shares)) if shares else 0.0
+    apply = grid_mode == "on" or (grid_mode == "auto" and med > grid_threshold)
+    out = oms.MSExperiment()
+    for s in kept:
+        if apply:
+            mz, it = collapse_grid(*s.get_peaks())
+            s.set_peaks((mz, it))
+            s.setType(oms.SpectrumSettings.SpectrumType.PROFILE)
         out.addSpectrum(s)
+    if apply:
+        picked = pick_peaks(out)
+        out = oms.MSExperiment()
+        for s in picked:
+            mz, it = s.get_peaks()
+            s.set_peaks(merge_close(np.asarray(mz, float), np.asarray(it, float), merge_ppm))
+            s.setType(oms.SpectrumSettings.SpectrumType.CENTROID)
+            out.addSpectrum(s)
     out.updateRanges()
+    if report is not None:
+        report.update(duplicate_share=med, grid_collapsed=apply)
     return out
 
 

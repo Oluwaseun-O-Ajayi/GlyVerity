@@ -119,6 +119,12 @@ def main(argv=None) -> int:
                     help="cations that may replace H+ in adduct relations (Ca alone only; add "
                          "C2H8N for dimethyl/ethylammonium; Na,K,NH4 for the behaviour before "
                          "2026-12-10)")
+    ap.add_argument("--grid", choices=("auto", "on", "off"), default="auto",
+                    help="mzML spectra stacked from ion-mobility slices on one m/z grid (repeated "
+                         "m/z values): sum and centroid them ('auto' when the median share of "
+                         "repeated values exceeds 0.2)")
+    ap.add_argument("--grid-merge-ppm", type=float, default=20.0,
+                    help="after centroiding stacked grid spectra, merge centroids closer than this")
     ap.add_argument("--adduct-direction", choices=("intensity", "mass"), default="mass",
                     help="which species of an adduct pair is the molecule: 'mass' (default: "
                          "for one Na, K or Ca the lighter, protonated reading even when the "
@@ -145,7 +151,12 @@ def main(argv=None) -> int:
     lo, hi = args.window
     if args.run.suffix.lower() == ".mzml":  # converted vendor file (e.g. Thermo .raw); no FLD
         files = []
-        exp = load_mzml_ms1(str(args.run), lo, hi)
+        grid_rep: dict = {}
+        exp = load_mzml_ms1(str(args.run), lo, hi, grid_mode=args.grid, merge_ppm=args.grid_merge_ppm,
+                            report=grid_rep)
+        print(f"mzML spectra: median share of repeated m/z values {grid_rep['duplicate_share']:.2f}; "
+              + ("stacked grid slices summed and centroided (PeakPickerHiRes, centroids within "
+                 f"{args.grid_merge_ppm:g} ppm merged)" if grid_rep["grid_collapsed"] else "used as stored"))
     else:
         import rainbow
 

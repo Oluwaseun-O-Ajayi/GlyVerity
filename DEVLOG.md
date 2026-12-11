@@ -1868,3 +1868,21 @@
   centroided separately, so one ion appears as a cluster of near-identical centroids.
   Test: scripts/peek_spectrum.py prints the points around Hex5HexNAc4NeuAc2 (ProA, 2+,
   m/z 1221.9856) at 30 min in Fet-ca.
+
+## 2026-12-11 (44): GPST000788 spectra are stacked profile slices on one m/z grid
+
+* peek_spectrum, Fet-ca scans 337 and 338 (29.98 and 30.01 min), m/z 1221.90-1222.60: 263 and
+  262 points. Every m/z value lies on one grid with 11.2 ppm steps (0.01365 Da here) and each grid
+  value is repeated up to about 20 times, many with intensity 0. So each spectrum is many
+  ion-mobility slices of profile data on a shared TOF grid, stacked and labelled centroid; the
+  feature finder took each grid point as a peak. Neither hypothesis of entries 42-43 was right as
+  stated (profile, yes; one cluster per ion of separate centroids, no: whole profiles repeated).
+* Change (features.load_mzml_ms1, census_run --grid auto|on|off, --grid-merge-ppm 20): when the
+  median share of exactly repeated m/z values in MS1 spectra exceeds 0.2, identical m/z values
+  are summed, zeros dropped, each spectrum centroided with PeakPickerHiRes (signal_to_noise 0)
+  and centroids within 20 ppm merged (noise can split one peak; the Q-TOF does not resolve
+  peaks that close). Other files are untouched (true centroids rarely repeat an m/z exactly).
+  Tests: tests/test_features_grid.py (simulated stacked slices: one main centroid per scan,
+  per-scan error < 10 ppm, mean < 3 ppm; true centroids unchanged). 142 tests pass.
+* Next: pilot on Fet-ca only, with the processed MS1 window written out and inspected at
+  m/z 1222, before rerunning all 12.
