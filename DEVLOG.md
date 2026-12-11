@@ -1857,3 +1857,14 @@
   set were centroided (ThermoRawFileParser default, rainbow centroid=True). run_summary.py now
   prints the declared spectrum type, points per scan and the share of neighbouring points
   closer than 0.02 Da, to test this.
+
+## 2026-12-11 (43): GPST000788 spectra: declared centroid, but dense
+
+* run_summary: Fet-ca 677 MS1 scans declared centroid, median 4508 points per scan, 0.49 of
+  neighbouring points < 0.02 Da apart; OA_2024_01_24 Fet 1185 scans, 16674 points, 0.66.
+  DD033 FA_01 (ThermoRawFileParser centroids): 580 points per scan, 0.18. So the profile
+  hypothesis (entry 42) is wrong as stated: the files are centroided, but with 8-29 times more
+  points per scan. New hypothesis: each MS1 spectrum is a sum of ion-mobility slices, each
+  centroided separately, so one ion appears as a cluster of near-identical centroids.
+  Test: scripts/peek_spectrum.py prints the points around Hex5HexNAc4NeuAc2 (ProA, 2+,
+  m/z 1221.9856) at 30 min in Fet-ca.
