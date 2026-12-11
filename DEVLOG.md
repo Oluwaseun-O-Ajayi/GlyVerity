@@ -1886,3 +1886,21 @@
   per-scan error < 10 ppm, mean < 3 ppm; true centroids unchanged). 142 tests pass.
 * Next: pilot on Fet-ca only, with the processed MS1 window written out and inspected at
   m/z 1222, before rerunning all 12.
+
+## 2026-12-11 (45): GPST000788 pilot after grid collapse; mass error and peak width
+
+* Pilot Fet-ca (commit dc707df, --grid auto): median share of repeated m/z 0.26, grid summed and
+  centroided; 677 scans -> 290 features -> 166 species; recalibration skipped (0 anchors);
+  0 confident species. Centroids of Hex5HexNAc4NeuAc2 (ProA, 2+) still split and move 20-50 ppm
+  between scans.
+* Summed profile, Fet-ca scans 335-341 (about 30 min), collapsed grid: monoisotopic peak of the
+  expected m/z 1221.9856 has its maximum at 1222.0042 and an intensity-weighted centroid
+  (1221.963-1222.059) of 1222.0146, +23.8 ppm; first isotope centroid 1222.5234, +29.6 ppm;
+  spacing 0.5088. Width at half maximum about 0.074 Da (about 61 ppm); a shoulder runs to
+  1222.16. So in this run the m/z scale is about +24 to +30 ppm off and peaks are about 60 ppm
+  wide: outside the census tolerances (10 ppm match, anchors within 10 ppm, 20 ppm merge).
+* The +24 ppm reading assumes the peak is Hex5HexNAc4NeuAc2, so it cannot calibrate the run.
+  The dextran ladder runs acquired in the same sequences are an independent calibrant:
+  scripts/dextran_cal.py measures error and FWHM for Hex(n)-ProA ions from the summed profile
+  and fits error = a + b * (m/z / 1000). Simulated check (+24 + 3 * m/z/1000 ppm, 60 ppm FWHM):
+  fit +25.01 + 2.07 * m/z/1000, residual sd 1.64 ppm.
