@@ -29,7 +29,7 @@ def summarize(path: str, column: str, bin_min: float) -> None:
     print(f"{len(t)} points, {t.min():.2f} to {t.max():.2f} min; baseline (5th percentile) {base:.4g}")
     print(f"maximum above baseline per {bin_min:g} min:")
     for i in range(len(edges) - 1):
-        bar = int(round(10 * np.log10(peak[i]))) if peak[i] > 1 else 0
+        bar = int(10 * np.log10(peak[i]) + 0.5) if peak[i] > 1 else 0
         print(f"  {edges[i]:6.1f}  {peak[i]:10.4g}  {'#' * bar}")
 
 

@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from census_run import SEARCH  # noqa: E402
+from census_run import SEARCH
 
 _RES = re.compile(r"(Hex|HexNAc|dHex|NeuAc|NeuGc)(\d+)")
 

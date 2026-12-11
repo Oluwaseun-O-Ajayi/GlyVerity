@@ -46,7 +46,7 @@ def file_list(acc: str, size: int = 100) -> list[dict]:
                 out.setdefault(r["fileName"], r)
             if len(recs) < size or len(out) == before:  # last page, or paging not honoured
                 break
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"v3 file list failed ({e}); trying v2", file=sys.stderr)
     if not out:
         for r in _records(_get(V2.format(acc=acc))):

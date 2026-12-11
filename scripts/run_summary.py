@@ -45,7 +45,7 @@ def summarize(path: str, bin_min: float) -> None:
     print(f"MS1 TIC per {bin_min:g} min (share of run total):")
     for i in range(len(edges) - 1):
         share = tic1[idx == i].sum() / total if total else 0.0
-        print(f"  {edges[i]:6.1f}  {share * 100:5.1f}%  {'#' * int(round(share * 200))}")
+        print(f"  {edges[i]:6.1f}  {share * 100:5.1f}%  {'#' * int(share * 200 + 0.5)}")
 
 
 def main() -> int:

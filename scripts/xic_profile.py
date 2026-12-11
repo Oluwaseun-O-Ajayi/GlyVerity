@@ -64,7 +64,7 @@ def profile(path: str, tg, ppm: float, bin_min: float) -> None:
         v = by_comp[idx == i].sum(0)
         share = v.sum() / total if total else 0.0
         cols = " ".join(f"{x / total * 100:5.1f}" if total else "  0.0" for x in v)
-        print(f"  {edges[i]:6.1f} {share * 100:5.1f}%  {'#' * int(round(share * 100))}  [{cols}]")
+        print(f"  {edges[i]:6.1f} {share * 100:5.1f}%  {'#' * int(share * 100 + 0.5)}  [{cols}]")
 
 
 def main() -> int:

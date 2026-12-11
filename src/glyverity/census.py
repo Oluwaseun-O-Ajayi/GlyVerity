@@ -9,7 +9,6 @@ assigned to exactly one class.
 from __future__ import annotations
 
 import itertools
-
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 

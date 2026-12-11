@@ -29,7 +29,7 @@ def first(pattern: str, text: str, n: int = 1, flags: int = 0):
 def digest(path: Path) -> dict[str, str]:
     t = path.read_text(errors="replace")
     d = {k: "" for k in FIELDS}
-    mz = first(r"^args: (\S+)", t, flags=re.M)
+    mz = first(r"^args: (\S+)", t, flags=re.MULTILINE)
     d["run"] = Path(mz).stem if mz else path.name
     d["features"], d["species"] = first(r"-> (\d+) features .*?-> (\d+) species", t, 2)
     finals = re.findall(r"species with q <= 0\.05\s+:\s+(\d+) of (\d+),\s+([\d.]+)%", t)
@@ -39,8 +39,8 @@ def digest(path: Path) -> dict[str, str]:
     d["ex3050_t"], d["ex3050_d"] = first(r"best error 30-50 ppm: target (\d+), decoy mean ([\d.]+)", t, 2)
     d["learned"] = ";".join(f"{a}({b})" for a, b in re.findall(r"learned offset ([+-][\d.]+) Da on (\d+) parents", t))
     d["fld_glycans"], d["fld_peaks"] = first(r"FLD validation: (\d+) confident .*? in (\d+) FLD peaks", t, 2)
-    d["tv_prot"], d["sia_slope_prot"] = first(r"^\s+protonated ions\s+([\d.]+)\s+([+-]?[\d.]+)", t, 2, re.M)
-    d["tv_all"] = first(r"^\s+all assigned ions\s+([\d.]+)", t, flags=re.M)
+    d["tv_prot"], d["sia_slope_prot"] = first(r"^\s+protonated ions\s+([\d.]+)\s+([+-]?[\d.]+)", t, 2, re.MULTILINE)
+    d["tv_all"] = first(r"^\s+all assigned ions\s+([\d.]+)", t, flags=re.MULTILINE)
     d["tv_diff"], d["tv_lo"], d["tv_hi"] = first(
         r"TV\(protonated\) - TV\(all assigned\) = ([+-][\d.]+) \(95% bootstrap over peaks ([+-][\d.]+) to ([+-][\d.]+)\)", t, 3)
     d["shuffle_p"] = first(r"\(p = ([\d.]+), \d+ shuffles\)", t)
