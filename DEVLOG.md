@@ -1812,3 +1812,13 @@
 * Decision: census_run defaults become --carriers Na,K,NH4,Ca and --adduct-direction mass.
   The library functions keep their old defaults; the earlier behaviour is
   --carriers Na,K,NH4 --adduct-direction intensity. This is the last method change before v0.1.
+
+## 2026-12-11 (40): GPST000788 (own procainamide SLIM-Q-TOF data) located and checked
+
+* 17 mzML (MOBILion Data Conversion Utility to .d, then MSConvert, per the GPST000788 MIRAGE
+  sheet) from C:\glycan\procA\mzml, copied to ~/glyverity_data/raw/GPST000788/mzml.
+* run_summary on the first three (Fet-ca, Fet-cb, Fet-cc, 2024-04-11/12): MS1 only, 677 scans,
+  20.03-39.99 min, m/z 5.0-2000.0, median MS1 spacing 1.77 s. One spectrum per 1.77 s, so the
+  ion-mobility frames are already summed into ordinary MS1 spectra; no drift-time dimension.
+* gpst788_set.sh: census of all 17 with one setting (ProA, window 20-40 min, noise 100 as for
+  the other Agilent Q-TOF run, default max shift), plus a gather job (logs, band lists, digest).
