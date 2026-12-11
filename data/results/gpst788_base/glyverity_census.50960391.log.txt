@@ -1,0 +1,116 @@
+job 50960391 on c4-14, Fri Dec 11 04:31:23 EST 2026
+glyverity commit 4de1ec0
+args: /home/ooa97459/glyverity_data/raw/GPST000788/mzml/2024-05-22-00.30.37-HTferin052124[result].mzML /home/ooa97459/glyverity_data/results/gpst788_base/2024-05-22-00.30.37-HTferin052124/census --label ProA --window 0 45 --noise 100 --series-detail
+python /home/ooa97459/venvs/lcms/bin/python numpy 2.4.6 /home/ooa97459/venvs/lcms/lib/python3.11/site-packages/numpy/__init__.py
+Progress of 'mass trace detection':
+  7.13 %                 11.82 %                 14.48 %                 16.29 %                 17.70 %                 18.86 %                 19.84 %                 20.76 %                 21.67 %                 22.55 %                 23.39 %                 24.23 %                 25.06 %                 25.81 %                 26.51 %                 27.13 %                 27.70 %                 28.23 %                 28.70 %                 29.15 %                 29.57 %                 29.94 %                 30.30 %                 30.65 %                 30.99 %                 31.33 %                 31.66 %                 31.96 %               -- done [took 27.95 s (CPU), 28.12 s (Wall)] -- 
+Progress of 'elution peak detection':
+  3.58 %                 12.60 %                 23.27 %                 35.10 %                 47.83 %                 60.16 %                 72.54 %                 87.04 %               -- done [took 8.23 s (CPU), 8.27 s (Wall)] -- 
+Progress of 'assembling mass traces to features':
+  5.16 %                 11.80 %                 14.65 %                 15.69 %                 17.29 %                 21.62 %                 27.20 %                 35.59 %                 39.36 %                 40.22 %                 41.84 %                 43.21 %                 45.80 %                 47.79 %                 49.65 %                 50.17 %                 50.64 %                 51.08 %                 51.57 %                 52.11 %                 52.99 %                 53.86 %                 56.19 %                 63.42 %                 64.82 %                 71.11 %                 77.34 %                 77.54 %                 77.76 %                 77.98 %                 78.38 %                 78.78 %                 78.97 %                 79.27 %                 79.75 %                 80.44 %                 83.06 %                 86.55 %                 86.87 %                 87.19 %                 87.51 %                 88.06 %                 88.43 %                 90.66 %                 94.23 %               -- done [took 45.16 s (CPU), 45.37 s (Wall)] -- 
+  parents limited to 2 of 137 species within 10 ppm of a composition
+offset discovery among co-eluting species (time-shift decoys, +/-1-3 min; offsets recurring on >= k parents): ; threshold k = None
+  no offset passes 5% chance
+  strongest candidate offsets (target parents; for checking what was not learned): +22.9688 (1)
+1524 MS1 scans -> 16114 features (196 split envelopes re-merged, 15901 after repair) -> 137 species at 10 ppm
+adduct carriers: H+ plus Na, K, NH4, Ca; adduct direction by mass
+relation families at 10 ppm / 0.25 min (target / decoy mean / chance share; decoy shifts one family at a time) and score cutoff for <= 5% chance (score = max(ppm/10, dRT/0.25)):
+      adduct          31     9.2   29.8%   -> 0.000 (0.0 ppm, 0.000 min)
+      adduct_multi   245    77.2   31.5%   -> 0.000 (0.0 ppm, 0.000 min)
+      isotope         67    19.0   28.4%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_sia      15022 14949.0   99.5%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_other       58     8.8   15.1%   -> 0.326 (3.3 ppm, 0.082 min)
+      dimer          113    74.2   65.7%   -> 0.000 (0.0 ppm, 0.000 min)
+      reread         226    81.8   36.2%   -> 0.000 (0.0 ppm, 0.000 min)
+      learned          0     0.0       -   -> 0.000 (0.0 ppm, 0.000 min)
+after family tolerances: 696 species; 15117 absorptions (88.3% of intensity), decoy sum over families 14946.2 -> estimated chance share 98.9%
+offset discovery round 2 on the calibrated grouping (696 species, 13 parents): threshold k = None; candidates: -336.0002 (1), -333.2061 (1), -205.9788 (1), -180.7329 (1), -158.7852 (1), -104.0214 (1), -101.4813 (1), -56.1233 (1), -49.9988 (1), -35.4342 (1)
+  no new offset; calibration kept
+
+mass recalibration skipped: 1 anchor species (5 needed)
+  anchors (neutral mass, rt, charges, signed error raw -> recalibrated ppm):
+     2150.8499  29.086 z=2,3    -5.21 ->  -5.21
+
+composition FDR: 1568 target masses, 8 odd-H decoy libraries (+/-3,5,7,9 H); 1132 decoys within 10 ppm of a target removed
+  exchangeability, best error 15-30 ppm: target 19, decoy mean 7.4, ratio 2.57 (1 expected; decoy counts scaled for removed decoys)
+  exchangeability, best error 30-50 ppm: target 8, decoy mean 6.8, ratio 1.17
+  decoy band matches by library (scaled): +3H 5.3, +5H 13.5, +7H 7.0, +9H 4.6, -3H 5.3, -5H 5.2, -7H 9.0, -9H 9.3
+  without systematic families (>= 3 band matches one residue apart, signed errors within 2 ppm; removed: target 0, decoy mean 0.0): target 19, decoy mean 7.4, ratio 2.57
+  target matches in the 15-30 ppm band (strongest first):
+     1933.6948  25.347 min z=2         363649  -23.2 ppm  Hex6HexNAc3NeuAc1(C3H9N-RA)
+     2151.8575  28.508 min z=3         295951  +29.7 ppm  Hex5HexNAc5NeuGc1(NH3-RA)
+     2157.8089  29.217 min z=2         261433  +29.5 ppm  Hex8HexNAc2dHex1NeuAc1(free)
+     1722.6734  24.136 min z=2         256518  +16.4 ppm  Hex3HexNAc6(free)
+     2214.8110  27.740 min z=2         218092  +20.0 ppm  Hex8HexNAc3NeuAc1(free)
+     2053.6917  14.121 min z=3         214784  -26.2 ppm  Hex7HexNAc3NeuAc1(NH3-RA)
+     2312.8720  29.129 min z=2         210079  -18.1 ppm  Hex6HexNAc4NeuAc1(ProA)
+     2199.8641  27.505 min z=2         207275  +27.6 ppm  Hex7HexNAc3dHex1NeuAc1(NH3-RA)
+     1129.4722  25.347 min z=1         198072  -25.8 ppm  Hex3HexNAc2(ProA)
+     2499.9418  29.158 min z=2         173316  +17.1 ppm  Hex6HexNAc6NeuAc1(free)
+     2027.7423  23.811 min z=2         172882  +29.6 ppm  Hex8HexNAc2NeuGc1(free)
+     2153.8821  28.715 min z=2         172797  +22.2 ppm  Hex7HexNAc4dHex1(C3H9N-RA)
+  strongest target-matched species: signed error raw -> recalibrated, q
+     2150.8499  29.086 min z=2     497687   -5.2 ->   -5.2 ppm  q=0.711  Hex5HexNAc4NeuAc1(ProA)
+     1494.6346  28.534 min z=1     405418   +0.7 ->   +0.7 ppm  q=0.541  Hex4HexNAc3(ProA)
+     3438.2833  24.136 min z=1     222503   -0.4 ->   -0.4 ppm  q=0.541  Hex8HexNAc5NeuAc2NeuGc1(ProA)
+     2207.8335  28.804 min z=1     177650   +6.2 ->   +6.2 ppm  q=0.711  Hex4HexNAc4dHex1NeuAc2(NH3-RA)
+     2678.9859  29.069 min z=1     168606   +2.7 ->   +2.7 ppm  q=0.711  Hex7HexNAc6NeuGc1(NH3-RA)
+     1722.6598  23.811 min z=1     164783   +8.5 ->   +8.5 ppm  q=0.723  Hex3HexNAc6(free)
+     2791.0172  25.583 min z=1     131331   +8.1 ->   +8.1 ppm  q=0.723  Hex6HexNAc6NeuAc2(free)
+     1874.6908  25.406 min z=1     118173   +7.2 ->   +7.2 ppm  q=0.723  Hex4HexNAc3NeuAc1NeuGc1(NH3-RA)
+     2072.8011  25.347 min z=1     113526   -6.3 ->   -6.3 ppm  q=0.711  Hex3HexNAc6NeuGc1(C3H9N-RA)
+     2150.8510  30.547 min z=1     100614   -4.7 ->   -4.7 ppm  q=0.711  Hex5HexNAc4NeuAc1(ProA)
+     2084.7946  26.263 min z=1      94833   -4.0 ->   -4.0 ppm  q=0.711  Hex7HexNAc2NeuGc1(ProA)
+     3771.4171  25.583 min z=1      83235   -2.7 ->   -2.7 ppm  q=0.711  Hex8HexNAc6dHex1NeuAc3(ProA)
+  species with target match   :   13 of 696,   0.2% of feature intensity
+  species with q <= 0.05 (raw):    0 of 696,   0.0% of feature intensity
+  species with q <= 0.05      :    0 of 696,   0.0% of feature intensity
+  species with q <= 0.01      :    0 of 696,   0.0% of feature intensity
+series free vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+series C3H9N-RA vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+series NH3-RA vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+isomeric end-group readings resolved by labelled-glycan support: 0 species
+oxonium ions reclassified as in-source fragments: 3
+
+feature intensity by class (n features, share of 1.369e+09):
+  labelled glycan              7    0.1%
+  other end group              5    0.1%
+  side-product series          0    0.0%
+  in-source fragment       15197   88.3%
+  adduct/isotope               0    0.0%
+  adduct ion of a species      0    0.0%
+  learned ion form             0    0.0%
+  dimer ion                    0    0.0%
+  ambiguous                    2    0.0%
+  unassigned                 690   11.5%
+
+species intensity by class of its own ions, split at q = 0.05:
+  labelled glycan          q<=0.05   0.0%   other   0.1%
+  other end group          q<=0.05   0.0%   other   0.1%
+  in-source fragment       q<=0.05   0.0%   other   0.0%
+  ambiguous                q<=0.05   0.0%   other   0.0%
+  unassigned               q<=0.05   0.0%   other  99.8%
+
+strongest unassigned features (delta = neutral minus co-eluting assigned species):
+    397.3283 z=2  13.589 min     1738358           -  
+    365.1314 z=1  15.982 min     1238532           -  
+    365.1464 z=1  42.393 min     1158617           -  
+    365.1314 z=1  11.846 min     1044540           -  
+    365.1314 z=1  19.173 min     1010148           -  
+    365.1389 z=1   6.499 min      980922           -  
+    365.1464 z=1   7.208 min      951808           -  
+    365.1389 z=1  38.050 min      931817           -  
+    365.1314 z=1  15.451 min      919320           -  
+    365.1389 z=1   7.445 min      917059           -  
+    365.1389 z=1   9.572 min      899062           -  
+    365.1389 z=1  12.319 min      865842           -  
+    365.1240 z=1  17.991 min      857134           -  
+    365.1389 z=1  16.603 min      850067           -  
+    365.1464 z=4  43.043 min      836983           -  
+    365.1389 z=1  11.610 min      803492           -  
+    365.1314 z=1  18.612 min      779254           -  
+    365.1389 z=1  40.502 min      735728           -  
+    365.1314 z=1  31.403 min      733466           -  
+    365.1389 z=1  13.471 min      724507           -  
+table: /home/ooa97459/glyverity_data/results/gpst788_base/2024-05-22-00.30.37-HTferin052124/census/census_features.tsv
+finished Fri Dec 11 04:50:31 EST 2026

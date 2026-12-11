@@ -1,0 +1,91 @@
+job 50960394 on c5-6, Fri Dec 11 04:31:24 EST 2026
+glyverity commit 4de1ec0
+args: /home/ooa97459/glyverity_data/raw/GPST000788/mzml/2024-06-11-21.26.01-BFet052824[result].mzML /home/ooa97459/glyverity_data/results/gpst788_base/2024-06-11-21.26.01-BFet052824/census --label ProA --window 0 45 --noise 100 --series-detail
+python /home/ooa97459/venvs/lcms/bin/python numpy 2.4.6 /home/ooa97459/venvs/lcms/lib/python3.11/site-packages/numpy/__init__.py
+Progress of 'mass trace detection':
+  3.25 %                 7.07 %               -- done [took 1.33 s (CPU), 1.33 s (Wall)] -- 
+Progress of 'elution peak detection':
+-- done [took 0.32 s (CPU), 0.33 s (Wall)] -- 
+Progress of 'assembling mass traces to features':
+-- done [took 0.15 s (CPU), 0.15 s (Wall)] -- 
+  parents limited to 0 of 110 species within 10 ppm of a composition
+offset discovery among co-eluting species (time-shift decoys, +/-1-3 min; offsets recurring on >= k parents): ; threshold k = None
+  no offset passes 5% chance
+  strongest candidate offsets (target parents; for checking what was not learned): 
+1524 MS1 scans -> 160 features (0 split envelopes re-merged, 160 after repair) -> 110 species at 10 ppm
+adduct carriers: H+ plus Na, K, NH4, Ca; adduct direction by mass
+relation families at 10 ppm / 0.25 min (target / decoy mean / chance share; decoy shifts one family at a time) and score cutoff for <= 5% chance (score = max(ppm/10, dRT/0.25)):
+      adduct           1     0.2   25.0%   -> 0.540 (5.4 ppm, 0.135 min)
+      adduct_multi     2     1.0   50.0%   -> 0.000 (0.0 ppm, 0.000 min)
+      isotope          2     1.0   50.0%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_sia         41    41.0  100.0%   -> 0.000 (0.0 ppm, 0.000 min)
+      isf_other        1     0.0    0.0%   -> 0.709 (7.1 ppm, 0.177 min)
+      dimer            1     2.5  250.0%   -> 0.000 (0.0 ppm, 0.000 min)
+      reread           2     1.8   87.5%   -> 0.000 (0.0 ppm, 0.000 min)
+      learned          0     0.0       -   -> 0.000 (0.0 ppm, 0.000 min)
+after family tolerances: 135 species; 25 absorptions (18.4% of intensity), decoy sum over families 23.0 -> estimated chance share 92.0%
+offset discovery round 2 on the calibrated grouping (135 species, 1 parents): threshold k = None; candidates: 
+  no new offset; calibration kept
+
+mass recalibration skipped: 0 anchor species (5 needed)
+
+composition FDR: 1568 target masses, 8 odd-H decoy libraries (+/-3,5,7,9 H); 1132 decoys within 10 ppm of a target removed
+  exchangeability, best error 15-30 ppm: target 3, decoy mean 1.9, ratio 1.54 (1 expected; decoy counts scaled for removed decoys)
+  exchangeability, best error 30-50 ppm: target 6, decoy mean 1.5, ratio 4.02
+  decoy band matches by library (scaled): +3H 1.1, +5H 2.1, +7H 3.5, +9H 1.2, -3H 1.1, -5H 1.0, -7H 3.4, -9H 2.3
+  without systematic families (>= 3 band matches one residue apart, signed errors within 2 ppm; removed: target 0, decoy mean 0.0): target 3, decoy mean 1.9, ratio 1.54
+  target matches in the 15-30 ppm band (strongest first):
+     3000.1180  26.789 min z=4          95710  +27.0 ppm  Hex8HexNAc4NeuAc3(free)
+     1681.5923  29.447 min z=2          44706  -15.7 ppm  Hex4HexNAc5(free)
+     2515.9416  29.064 min z=3          18878  +18.9 ppm  Hex6HexNAc6NeuGc1(free)
+  strongest target-matched species: signed error raw -> recalibrated, q
+     1526.5574   3.308 min z=1      10610   -2.0 ->   -2.0 ppm  q=0.134  Hex5HexNAc2NeuAc1(NH3-RA)
+  species with target match   :    1 of 135,   0.1% of feature intensity
+  species with q <= 0.05 (raw):    0 of 135,   0.0% of feature intensity
+  species with q <= 0.05      :    0 of 135,   0.0% of feature intensity
+  species with q <= 0.01      :    0 of 135,   0.0% of feature intensity
+series free vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+series C3H9N-RA vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+series NH3-RA vs ProA: n=0, ratio nan, spread nan, shift +nan min, fluorescence untested -> not a series
+isomeric end-group readings resolved by labelled-glycan support: 0 species
+oxonium ions reclassified as in-source fragments: 0
+
+feature intensity by class (n features, share of 8.253e+06):
+  labelled glycan              0    0.0%
+  other end group              1    0.1%
+  side-product series          0    0.0%
+  in-source fragment          24   18.1%
+  adduct/isotope               0    0.0%
+  adduct ion of a species      1    0.3%
+  learned ion form             0    0.0%
+  dimer ion                    0    0.0%
+  ambiguous                    0    0.0%
+  unassigned                 134   81.5%
+
+species intensity by class of its own ions, split at q = 0.05:
+  other end group          q<=0.05   0.0%   other   0.1%
+  unassigned               q<=0.05   0.0%   other  99.9%
+
+strongest unassigned features (delta = neutral minus co-eluting assigned species):
+    300.0329 z=1  10.072 min      461972           -  
+    300.0533 z=1  11.667 min      423605           -  
+    577.0799 z=1   4.903 min      254909           -  
+    300.0533 z=1   7.414 min      216708           -  
+    300.0804 z=1   5.760 min      137006           -  
+    538.1216 z=1   3.013 min      133488           -  
+    577.0871 z=1   7.148 min      125116           -  
+    300.0601 z=1   6.084 min      125001           -  
+    300.0724 z=1   7.916 min      123598           -  
+    577.0950 z=1   6.793 min      122341           -  
+    300.0847 z=1  10.958 min      122196           -  
+    300.0429 z=1  10.485 min      117454           -  
+    743.3558 z=1  26.228 min      113766           -  
+    300.0668 z=1   8.211 min      110724           -  
+    580.2705 z=1  13.616 min      104669           -  
+    688.3129 z=1  13.587 min       98587           -  
+    300.0736 z=1  11.933 min       96549           -  
+    751.0368 z=4  26.789 min       95710           -  
+    511.0279 z=1   4.401 min       94739           -  
+    300.0289 z=1  11.253 min       94200           -  
+table: /home/ooa97459/glyverity_data/results/gpst788_base/2024-06-11-21.26.01-BFet052824/census/census_features.tsv
+finished Fri Dec 11 04:31:30 EST 2026

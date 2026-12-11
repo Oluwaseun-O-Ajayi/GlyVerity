@@ -1843,3 +1843,17 @@
   and its anchors will show the mass error per run.
 * First census pass uses the whole time range of each file as the window; final windows will be
   set from where the confident glycans elute.
+
+## 2026-12-11 (42): GPST000788 first census pass: no confident species; data type to check
+
+* 12 runs (jobs 50960385-96, commit 4de1ec0, whole-file windows, ProA, noise 100); logs and digest
+  in data/results/gpst788_base. Confident species (q <= 0.05): 0 in 10 runs, 1 in 2 runs.
+* Fet-ca: 677 scans -> 7219 features -> 56 species at 10 ppm, 2593 after family tolerances; the
+  isf_sia family has 6419 target vs 6391.0 decoy relations (99.6% chance); recalibration skipped
+  (3 anchors, 5 needed); strongest composition matches q 0.635-0.732. Feature counts range from
+  160 (BFet052824) to 60341 (OA_2024_01_24 Fet).
+* Hypothesis (untested): the mzML spectra are profile, not centroided (MOBILion conversion, then
+  MSConvert without peak picking), so feature finding works on profile points. Other runs in the
+  set were centroided (ThermoRawFileParser default, rainbow centroid=True). run_summary.py now
+  prints the declared spectrum type, points per scan and the share of neighbouring points
+  closer than 0.02 Da, to test this.
