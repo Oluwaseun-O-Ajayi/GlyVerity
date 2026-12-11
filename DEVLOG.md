@@ -1944,3 +1944,19 @@
   matching stays at --ppm), commit cef0a0f.
 * To check later: strongest species are printed with z=1 at neutral masses 2150-3098 Da, above
   the m/z 2000 limit of these files for a 1+ ion.
+
+## 2026-12-11 (48): GPST000788 pilot 3 (--trace-ppm 30/40): still no confident species; stop patching the mzML
+
+* Commit 5313e98. Features: Fet-ca 274 (trace 30 ppm) and 277 (40), Fetuin051724 829,
+  HTferin052124 346. Offset search accepted none (best windows +13, +20, -146, -2 ppm; adjusted p
+  0.012-0.29). Confident: 0, 0, 0, 2 (the 2 are C3H9N-RA readings at 0.0 ppm, not ProA glycans).
+* Correction to entry 47: "z=" in the strongest-species list is the number of charge states
+  seen for the species (nz), not its charge, so z=1 at 2150-3098 Da is not a contradiction.
+* Summary of entries 40-48: these mzML files (MOBILion Data Conversion Utility -> Agilent .d ->
+  MSConvert) hold stacked ion-mobility profile slices on one m/z grid labelled as centroids,
+  ions about 60 ppm wide whose grid-collapsed centroids move 20-50 ppm between scans, and m/z
+  scale errors of -125 to +150 ppm that change by day (dextran ladders). Three changes made for
+  them (grid collapse, offset search, trace tolerance) keep their tests and default to off or
+  to no effect on normal files, but did not recover the glycans here. Next: go back to the
+  Agilent .d folders of the same runs (on the user's OneDrive), check what they hold (MSPeak.bin
+  centroids with the instrument's calibration, or profile only), and convert from there.
