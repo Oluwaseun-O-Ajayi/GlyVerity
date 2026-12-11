@@ -1904,3 +1904,30 @@
   scripts/dextran_cal.py measures error and FWHM for Hex(n)-ProA ions from the summed profile
   and fits error = a + b * (m/z / 1000). Simulated check (+24 + 3 * m/z/1000 ppm, 60 ppm FWHM):
   fit +25.01 + 2.07 * m/z/1000, residual sd 1.64 ppm.
+
+## 2026-12-11 (46): GPST000788 m/z scale errors from the dextran ladders; global offset search
+
+* dextran_cal on the five dextran runs (commit 967a839). The fitted lines are poor (residual sd
+  61-96 ppm) because the strongest scan in each +/-150 ppm window is often another ion; read
+  instead the ions that form a ladder (retention time rising with n, strong signal):
+  - Dex5_051724: Hex2-Hex6 z=1 at 7.0-20.5 min: +140.9, +149.6, +132.3, +134.4, +148.3 ppm.
+  - Dex5_052124: Hex2-Hex6 z=1 at 6.8-23.6 min: -23.7, -24.5, -24.4, -23.6, -24.4 ppm;
+    Hex10/Hex11 z=2: -23.3, -24.1 ppm.
+  - Dex041924 (acquired 2024-06-11): Hex2-Hex14 z=2 at 24.2-31.9 min: -54.4 to -126.4 ppm
+    (median -79.9); z=1 Hex2-Hex10: -61.4 to -116.1 (median -96.7).
+  - OA_12142023 Dextran: Hex2-Hex6 z=1 (1.3e6-1.8e7 counts): +25.7, -29.6, -77.7, -62.3, -75.1;
+    no single offset.
+  - OA_2024_01_24 Dex: no clear ladder (strongest signals 2e5).
+  So the m/z scale of these mzML files is off by -125 to +150 ppm and differs between days;
+  Fet-ca (2024-04, no dextran) read about +24 ppm on Hex5HexNAc4NeuAc2 (entry 45). This
+  explains entry 41 (10 ppm XICs missed the main glycans in some runs). Cause not checked
+  (instrument calibration on those days, or the conversion chain).
+* New: fdr.estimate_mass_offset and census_run --mass-offset-search PPM (default 0, off). Signed
+  errors of features (>= 2 isotopes) to the nearest target composition and to each odd-H decoy
+  library within +/- PPM; the +/-5 ppm window where target count most exceeds the decoy mean
+  gives the offset (median target error there); accepted only if Poisson p x (PPM/5) < 1e-3,
+  excess >= 5, and the excess beats the largest excess of any decoy library against the others.
+  Simulation (1500 targets, 800 noise masses): false acceptance 5 of 300 with no real glycans;
+  offset found within 3 ppm in 9/87/100 of 100 runs with 10/20/40 real glycans at +60 ppm.
+  Synthetic run at +80 ppm through census_run: centre +76, corrected by -80.1 ppm, then 40 of
+  40 confident. Tests: tests/test_mass_offset.py (146 pass).

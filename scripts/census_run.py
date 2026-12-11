@@ -20,6 +20,7 @@ import csv
 import os
 import sys
 import time
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -48,6 +49,7 @@ from glyverity.discover import discover_offsets
 from glyverity.fdr import (
     best_errors,
     decoy_libraries,
+    estimate_mass_offset,
     exchangeability,
     exchangeability_without_families,
     lattice_decoy_libraries,
@@ -119,6 +121,9 @@ def main(argv=None) -> int:
                     help="cations that may replace H+ in adduct relations (Ca alone only; add "
                          "C2H8N for dimethyl/ethylammonium; Na,K,NH4 for the behaviour before "
                          "2026-12-10)")
+    ap.add_argument("--mass-offset-search", type=float, default=0.0, metavar="PPM",
+                    help="search +/- PPM for a global m/z scale error (target vs odd-H decoy "
+                         "matches) and correct the features before grouping; 0 = off")
     ap.add_argument("--grid", choices=("auto", "on", "off"), default="auto",
                     help="mzML spectra stacked from ion-mobility slices on one m/z grid (repeated "
                          "m/z values): sum and centroid them ('auto' when the median share of "
@@ -179,6 +184,22 @@ def main(argv=None) -> int:
     comps = [c for c in an.enumerate_compositions(SEARCH)
              if c.get("HexNAc", 0) >= 2 and c.get("Hex", 0) >= 3
              and c.get("NeuAc", 0) + c.get("NeuGc", 0) <= c["HexNAc"] - 1]
+    if args.mass_offset_search > 0:
+        # a global m/z scale error larger than the search tolerance, found from where target
+        # compositions outnumber odd-H decoys among features with two or more isotopes
+        tm = np.array([m for m, _, _ in target_table(comps, groups)])
+        dl, _ = decoy_libraries(tm, odd_h_shifts(), ppm=args.ppm)
+        use = [f for f in feats if f.n_isotopes >= 2]
+        mo = estimate_mass_offset(np.array([f.neutral_mass for f in use]), tm, dl,
+                                  window_ppm=args.mass_offset_search)
+        print(f"mass offset search +/-{args.mass_offset_search:g} ppm on {len(use)} features: best "
+              f"window centre {mo['centre_ppm']:+.0f} ppm, target {mo['n_target']} vs decoy mean "
+              f"{mo['decoy_mean']:.1f} (largest decoy-vs-decoy excess {mo['null_max_excess']:.1f}; "
+              f"adjusted p {mo['p_adjusted']:.2g}) -> "
+              + (f"m/z corrected by {-mo['offset_ppm']:+.1f} ppm" if mo["accepted"] else "no correction"))
+        if mo["accepted"]:
+            k = 1.0 + mo["offset_ppm"] * 1e-6
+            feats = [replace(f, mz=f.mz / k) for f in feats]
     rec: list = []
     learned: list[tuple[str, float]] = []
     species = group_species(feats, ppm=args.ppm, rt_tol=args.rt_tol, carriers=args.carriers, adduct_by_mass=args.adduct_direction == "mass", extra_relations=learned, record=rec)

@@ -265,3 +265,56 @@ def exchangeability_without_families(masses: np.ndarray, target_signed: np.ndarr
                          for k, d in zip(sc, des)]))
     return (n_t, n_d, (n_t / n_d if n_d else np.inf), int((t_fam & free).sum()),
             float(np.mean(d_removed)) if d_removed else 0.0)
+
+
+def estimate_mass_offset(masses: np.ndarray, targets: np.ndarray, decoys: Sequence[np.ndarray],
+                         window_ppm: float = 200.0, half_width_ppm: float = 5.0,
+                         bin_ppm: float = 1.0, p_max: float = 1e-3, min_excess: int = 5) -> dict:
+    """Find a global m/z scale error from where target matches outnumber decoy matches.
+
+    Every query mass is matched to its nearest target and, separately, to its nearest mass in
+    each decoy library, keeping signed errors within +/- ``window_ppm``. The target count in a
+    sliding +/- ``half_width_ppm`` window, minus the mean decoy count in the same window, peaks
+    at the run's mass error when real glycans are present; with chance matches only, target and
+    decoy counts agree everywhere. The offset is the median target error inside the best
+    window. It is accepted when the target count there exceeds the decoy mean (Poisson upper
+    tail, multiplied by the number of independent window positions, window/half-width) with
+    adjusted p below ``p_max``, by at least ``min_excess`` matches, and by more than the largest
+    excess any single decoy library shows over the mean of the other decoy libraries.
+
+    Returns a dict: offset_ppm (0.0 when not accepted), accepted, n_target, decoy_mean, p,
+    centre_ppm (the best window's centre).
+    """
+    from scipy.stats import poisson
+
+    q = np.asarray(masses, float)
+    t = np.sort(np.asarray(targets, float))
+    te = signed_errors(q, t)
+    te = te[np.abs(te) <= window_ppm]
+    des = []
+    for lib in decoys:
+        if len(lib) > 1:
+            de = signed_errors(q, np.asarray(lib, float))
+            des.append(de[np.abs(de) <= window_ppm])
+    centres = np.arange(-window_ppm + half_width_ppm, window_ppm - half_width_ppm + bin_ppm / 2, bin_ppm)
+
+    def counts(e):
+        e = np.sort(e)
+        return np.searchsorted(e, centres + half_width_ppm, "right") - np.searchsorted(e, centres - half_width_ppm, "left")
+
+    ct = counts(te)
+    cds = np.array([counts(d) for d in des], float) if des else np.zeros((1, len(ct)))
+    cd = cds.mean(axis=0)
+    k = int(np.argmax(ct - cd))
+    c, n, dm = float(centres[k]), int(ct[k]), float(cd[k])
+    # null for the largest excess: each decoy library in turn against the mean of the others
+    null = [float(np.max(cds[j] - np.delete(cds, j, axis=0).mean(axis=0))) for j in range(len(cds))] \
+        if len(cds) > 1 else [0.0]
+    # the window is searched at about window/half_width independent positions
+    n_pos = max(1.0, window_ppm / half_width_ppm)
+    p = float(poisson.sf(n - 1, dm)) if dm > 0 else (0.0 if n > 0 else 1.0)
+    inside = te[np.abs(te - c) <= half_width_ppm]
+    ok = bool(p * n_pos < p_max and n - dm >= min_excess and n - dm > max(null) and len(inside) > 0)
+    return {"offset_ppm": float(np.median(inside)) if ok else 0.0, "accepted": ok, "n_target": n,
+            "decoy_mean": dm, "p": p, "p_adjusted": min(1.0, p * n_pos), "null_max_excess": max(null),
+            "centre_ppm": c}
