@@ -1822,3 +1822,24 @@
   ion-mobility frames are already summed into ordinary MS1 spectra; no drift-time dimension.
 * gpst788_set.sh: census of all 17 with one setting (ProA, window 20-40 min, noise 100 as for
   the other Agilent Q-TOF run, default max shift), plus a gather job (logs, band lists, digest).
+
+## 2026-12-11 (41): GPST000788 time ranges and glycan elution (xic_profile.py)
+
+* Time held in each mzML (run_summary): 2024-04 fetuin runs 20.0-40.0 min; 2024-05/06 runs
+  (fetuin, human and bovine transferrin, dextran) 0-45 min; 2023-12 and 2024-01 runs 5.0-40.0 min.
+  All MS1, 1.77 s spacing. Five dextran ladder runs are left out of the census (GU calibrant;
+  outside the N-glycan search space). Run table: data/catalog/gpst788_runs.tsv (12 sample runs).
+* Protonated XIC (10 ppm, z 1-4) of six compositions, share of their summed signal per minute:
+  - Fet-ca (2024-04): Hex5HexNAc4NeuAc2 29-32 min (21.9% at 30 min), Hex6HexNAc5NeuAc3 33-34 min
+    (9.8% and 8.0%).
+  - HTferin052124: Hex5HexNAc4 24-25 min (29.4% at 25), Hex5HexNAc4NeuAc1 27-29 min (38.4% at
+    28), Hex5HexNAc4NeuAc2 31 min (2.6%).
+  - Fetuin051724: Hex5HexNAc4 31-32 min (13.1% at 31); Hex6HexNAc5NeuAc4 18-19 and 24-29 min;
+    Hex5HexNAc4NeuAc2 at most 0.3% in any minute.
+  - OA_12142023 Fetuin: no clear peak; signal spread over 5-16 min, largest Hex3HexNAc4dHex1.
+  In human transferrin the disialylated biantennary glycan is expected to dominate; here it is
+  2.6% against 38.4% monosialylated. Possible causes, untested: mass error above 10 ppm in some
+  runs, sialic-acid loss, or different sample handling. The census recalibration (max shift 6 ppm)
+  and its anchors will show the mass error per run.
+* First census pass uses the whole time range of each file as the window; final windows will be
+  set from where the confident glycans elute.

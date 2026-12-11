@@ -1,0 +1,18 @@
+file	sample	group	window_start	window_end	include
+2024-04-11-20.22.16-Fet-ca[result].mzML	bovine fetuin	2024-04	20	40	yes
+2024-04-11-23.46.26-Fet-cb[result].mzML	bovine fetuin	2024-04	20	40	yes
+2024-04-12-03.10.33-Fet-cc[result].mzML	bovine fetuin	2024-04	20	40	yes
+2024-05-17-17.15.39-Dex5_051724[result].mzML	dextran ladder	2024-05	0	45	no
+2024-05-17-19.32.29-Fetuin051724[result].mzML	bovine fetuin	2024-05	0	45	yes
+2024-05-21-14.13.43-Dex5_052124[result].mzML	dextran ladder	2024-05	0	45	no
+2024-05-21-15.22.10-Fet1_052124[result].mzML	bovine fetuin	2024-05	0	45	yes
+2024-05-21-23.22.19-Fet2_052124[result].mzML	bovine fetuin	2024-05	0	45	yes
+2024-05-22-00.30.37-HTferin052124[result].mzML	human transferrin	2024-05	0	45	yes
+2024-05-22-01.39.06-BTferin052124[result].mzML	bovine transferrin	2024-05	0	45	yes
+2024-05-30-22.49.43-Fet1_051724[result].mzML	bovine fetuin	2024-05	0	45	yes
+2024-06-11-16.51.52-Dex041924[result].mzML	dextran ladder	2024-06	0	45	no
+2024-06-11-21.26.01-BFet052824[result].mzML	bovine fetuin	2024-06	0	45	yes
+OA_12142023-01.01.54-Dextran[result].mzML	dextran ladder	2023-12	5	40	no
+OA_12142023-02.10.24-Fetuin[result].mzML	bovine fetuin	2023-12	5	40	yes
+OA_2024_01_24_14.40.41-Dex[result].mzML	dextran ladder	2024-01	5	40	no
+OA_2024_01_24_15.49.40-Fet[result].mzML	bovine fetuin	2024-01	5	40	yes
