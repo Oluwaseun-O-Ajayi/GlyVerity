@@ -121,6 +121,10 @@ def main(argv=None) -> int:
                     help="cations that may replace H+ in adduct relations (Ca alone only; add "
                          "C2H8N for dimethyl/ethylammonium; Na,K,NH4 for the behaviour before "
                          "2026-12-10)")
+    ap.add_argument("--trace-ppm", type=float, default=0.0,
+                    help="tolerance for linking a centroid across scans into a mass trace "
+                         "(feature finding only); 0 = same as --ppm. For instruments whose "
+                         "centroids scatter more than --ppm from scan to scan")
     ap.add_argument("--mass-offset-search", type=float, default=0.0, metavar="PPM",
                     help="search +/- PPM for a global m/z scale error (target vs odd-H decoy "
                          "matches) and correct the features before grouping; 0 = off")
@@ -175,7 +179,10 @@ def main(argv=None) -> int:
         print(f"mzML: {path}")
 
     stage(f"loaded {exp.getNrSpectra()} MS1 scans")
-    feats = find_features(exp, ppm=args.ppm, noise=args.noise)
+    trace_ppm = args.trace_ppm if args.trace_ppm > 0 else args.ppm
+    feats = find_features(exp, ppm=trace_ppm, noise=args.noise)
+    if trace_ppm != args.ppm:
+        print(f"mass traces linked across scans within {trace_ppm:g} ppm (matching stays at {args.ppm:g} ppm)")
     stage(f"feature finding done: {len(feats)} features")
     n_raw = len(feats)
     feats, n_fix = repair_charges(feats, ppm=args.ppm)
