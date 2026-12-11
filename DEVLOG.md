@@ -1931,3 +1931,16 @@
   offset found within 3 ppm in 9/87/100 of 100 runs with 10/20/40 real glycans at +60 ppm.
   Synthetic run at +80 ppm through census_run: centre +76, corrected by -80.1 ppm, then 40 of
   40 confident. Tests: tests/test_mass_offset.py (146 pass).
+
+## 2026-12-11 (47): GPST000788 pilot 2 (offset search, merge 20/50): too few features
+
+* Commit e4e8fd9, --mass-offset-search 200. Features: Fet-ca 290 (merge 20 ppm) and 187 (merge
+  50), Fetuin051724 450, HTferin052124 189. No offset accepted (best windows: Fet-ca +127 and
+  +26 ppm with 9 and 6 target matches; Fetuin051724 -114 ppm, 8 vs 3.2; HTferin +26 ppm, 5 vs 0.9;
+  adjusted p 0.0095-0.73). Confident species 0, 0, 0, 1.
+* With so few features the search has too little to work with. Feature finding links a centroid
+  across scans within 10 ppm, while the grid-collapsed centroids of one ion move 20-50 ppm from
+  scan to scan (entry 45), so most traces break. New option --trace-ppm (feature finding only;
+  matching stays at --ppm), commit cef0a0f.
+* To check later: strongest species are printed with z=1 at neutral masses 2150-3098 Da, above
+  the m/z 2000 limit of these files for a 1+ ion.
