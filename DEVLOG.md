@@ -1989,3 +1989,23 @@
 * Remaining for v0.1: README (install, one worked example, outputs), per-run exchangeability
   status beside the q-values in the output table, the interface to LC-MS Data Processor,
   CHANGELOG, version 0.1.0, tag, Zenodo DOI.
+
+## 2026-12-12 (51): v0.1 step 2: run status, census_run.tsv, GlyVAS targets; CI repaired
+
+* Goal: put the exchangeability verdict beside the q-values and hand confident glycans to GlyVAS.
+* src/glyverity/export.py: `band_status` gives "exchangeable" or "target excess in <band>" from
+  the 15-30 and 30-50 ppm target and decoy counts (Poisson P < 0.01); `glyvas_targets` writes
+  name, mz, glycan, rt_min, rt_max for `lcms-batch --targets` (GlyVAS 2.0.1).
+* Every run now writes census_run.tsv (version, settings, counts, band P values, run status) and
+  glyvas_targets.csv (q <= 0.05, one unflagged reading with the run's label, same rule as
+  validate_fld); census_features.tsv gains a run_status column.
+* Checks: synthetic run gives "run status: exchangeable" and 80 ions of 40 glycans in
+  glyvas_targets.csv; GlyVAS `load_targets` reads the file; m/z agree with GlyVAS's own
+  calculation within 5e-6 Da. tests/test_export.py: P = 0.00199 for 25 vs 13.0 decoys.
+* CI on GitHub had failed since 2026-11-23 for two reasons unrelated to results: scipy was not a
+  declared dependency (fdr.py imports it), and pytest 9 refuses pytest.approx on a list of
+  (family, value) pairs in test_group_equivalence. scipy>=1.10 added to dependencies; the test
+  now compares families exactly and values with approx. Clean venv with `.[dev]`: 140 passed,
+  3 skipped (pyOpenMS tests skip); with `.[ms]`: 148 passed. ruff clean.
+* Correction: the FLD-paired validation set is 21 runs (6 in fld_set, 15 in DD033), not 22;
+  MS113 (PXD078897) has no FLD. README rewritten for v0.1 with that count.
