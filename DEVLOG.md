@@ -1960,3 +1960,21 @@
   to no effect on normal files, but did not recover the glycans here. Next: go back to the
   Agilent .d folders of the same runs (on the user's OneDrive), check what they hold (MSPeak.bin
   centroids with the instrument's calibration, or profile only), and convert from there.
+
+## 2026-12-11 (49): GPST000788 set aside for v0.1
+
+* The Agilent .d folder of Fet-ca holds MSProfile.bin, MSScan.bin, IMSFrame.bin and
+  DefaultMassCal.xml, and no MSPeak.bin, so there are no instrument centroids to read.
+* MSConvert on the user's PC (the copy bundled with Skyline, ProteoWizard 3.0.24199, build
+  2024-07-17) with --combineIonMobilitySpectra stopped with "Caught unknown exception" both with
+  peakPicking vendor and with peakPicking cwt; no mzML written.
+* Decision (as agreed before the test): GPST000788 is set aside for v0.1 and recorded as a known
+  limit. Its mzML files are stacked ion-mobility profile slices with about 60 ppm wide peaks and
+  day-dependent m/z scale errors of -125 to +150 ppm (entries 40-48); recovering glycans needs
+  ion-mobility-aware processing or a reconversion with vendor centroiding and calibration.
+  Remaining attempt, later: the newer MSConvert used for the deposit (4.0.26304, per the MIRAGE
+  sheet), probably on the lab computer.
+* The changes made for these files stay, with tests, and are off or without effect on other
+  files: grid collapse (--grid auto acts only when > 20% of m/z values repeat exactly),
+  --mass-offset-search (default 0), --trace-ppm (default = --ppm).
+* Next: v0.1 packaging.
