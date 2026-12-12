@@ -24,6 +24,9 @@ agilent = ["rainbow-api==1.5.5"]
 plot = ["matplotlib>=3.7"]
 dev = ["pytest>=7", "ruff>=0.4"]
 
+[project.scripts]
+glyverity = "glyverity.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/Oluwaseun-O-Ajayi/GlyVerity"
 

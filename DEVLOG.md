@@ -1978,3 +1978,14 @@
   files: grid collapse (--grid auto acts only when > 20% of m/z values repeat exactly),
   --mass-offset-search (default 0), --trace-ppm (default = --ppm).
 * Next: v0.1 packaging.
+
+## 2026-12-12 (50): v0.1 step 1: the census becomes the `glyverity` command
+
+* scripts/census_run.py moved to src/glyverity/cli.py (git mv, history kept); console script
+  `glyverity = glyverity.cli:main` in pyproject.toml; scripts/census_run.py is now a thin wrapper,
+  so the cluster scripts run unchanged. `glyverity --version` and the first line of every log
+  give the package version. 146 tests pass; synthetic +80 ppm run gives 40/40 confident with
+  --mass-offset-search 200 and 0/40 without (as expected: the offset exceeds 10 ppm).
+* Remaining for v0.1: README (install, one worked example, outputs), per-run exchangeability
+  status beside the q-values in the output table, the interface to LC-MS Data Processor,
+  CHANGELOG, version 0.1.0, tag, Zenodo DOI.
