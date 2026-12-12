@@ -6,4 +6,4 @@ The package is organised as one engine with pluggable evidence layers:
 * :mod:`glyverity.evidence` defines the evidence-layer plugin interface.
 """
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"
