@@ -48,6 +48,7 @@ from glyverity.census import (
     unassigned_report,
 )
 from glyverity.discover import discover_offsets
+from glyverity.export import band_status, glyvas_targets
 from glyverity.fdr import (
     best_errors,
     decoy_libraries,
@@ -417,6 +418,9 @@ def main(argv=None) -> int:
     n_t2, n_d2, ratio2 = exchangeability(te, des, (30.0, 50.0), scale=scale)
     print(f"  exchangeability, best error 30-50 ppm: target {n_t2}, decoy mean {n_d2:.1f}, "
           f"ratio {ratio2:.2f}")
+    run_status, band_p = band_status({"15-30 ppm": (n_t, n_d), "30-50 ppm": (n_t2, n_d2)})
+    print(f"  run status: {run_status} (Poisson P 15-30 ppm {band_p['15-30 ppm']:.2g}, "
+          f"30-50 ppm {band_p['30-50 ppm']:.2g}; q-values assume exchangeable decoys)")
     band_free = te > 15.0
     per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
     print("  decoy band matches by library (scaled): " + ", ".join(
@@ -552,13 +556,42 @@ def main(argv=None) -> int:
     with (args.out / "census_features.tsv").open("w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t")
         w.writerow(["feature_id", "mz", "charge", "rt_min", "intensity", "species", "ion_form",
-                    "class", "matches", "species_target_ppm", "species_q"])
+                    "class", "matches", "species_target_ppm", "species_q", "run_status"])
         for f in sorted(feats, key=lambda f: -f.intensity):
             sid, form = sp_of[f.feature_id]
             w.writerow([f.feature_id, f"{f.mz:.4f}", f.charge, f"{f.rt:.3f}", f"{f.intensity:.0f}",
                         sid, form, cls[f.feature_id], best[sid], f"{q_of[sid][0]:.2f}",
-                        "" if np.isnan(q_of[sid][1]) else f"{q_of[sid][1]:.4f}"])
+                        "" if np.isnan(q_of[sid][1]) else f"{q_of[sid][1]:.4f}", run_status])
     print(f"table: {args.out / 'census_features.tsv'}")
+
+    with (args.out / "census_run.tsv").open("w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["key", "value"])
+        for k, v in (("glyverity_version", __version__), ("run", args.run), ("label", args.label),
+                     ("window_min", f"{lo:g}-{hi:g}"), ("ppm", args.ppm),
+                     ("features", len(feats)), ("species", len(species)),
+                     ("confident_q005", int(np.sum(qv <= 0.05))),
+                     ("band_15_30_target", n_t), ("band_15_30_decoy_mean", f"{n_d:.2f}"),
+                     ("band_15_30_p", f"{band_p['15-30 ppm']:.3g}"),
+                     ("band_30_50_target", n_t2), ("band_30_50_decoy_mean", f"{n_d2:.2f}"),
+                     ("band_30_50_p", f"{band_p['30-50 ppm']:.3g}"), ("run_status", run_status)):
+            w.writerow([k, v])
+    print(f"run summary: {args.out / 'census_run.tsv'}")
+
+    by_id = {a.species.species_id: a for a in asg}
+    gv = []
+    for sp in species:
+        if sp_cls.get(sp.species_id) != "labelled glycan" or not q_of[sp.species_id][1] <= 0.05:
+            continue
+        live = [c for c in by_id[sp.species_id].matches if not c.flags and c.end_group == args.label]
+        prot = [f for f, form in sp.members if form == "H"]
+        if len(live) != 1 or not prot:
+            continue
+        gv.append((live[0].composition, [f.charge for f in prot],
+                   min(f.rt for f in prot), max(f.rt for f in prot)))
+    n_gv = glyvas_targets(gv, args.label, args.out / "glyvas_targets.csv")
+    print(f"GlyVAS targets: {n_gv} ions of {len(gv)} confident {args.label} glycans -> "
+          f"{args.out / 'glyvas_targets.csv'}")
     return 0
 
 
