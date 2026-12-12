@@ -1,5 +1,7 @@
 # GlyVerity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120040.svg)](https://doi.org/10.5281/zenodo.25120040)
+
 **Artifact-aware, FDR-controlled glycan composition assignment for released-glycan LC-MS.**
 
 Released-glycan LC-MS profiles are usually reported without an error rate, and many detected
@@ -122,6 +124,15 @@ finding.
 * [Phase 1: go/no-go](docs/phase1/go_no_go.md)
 * [Dataset catalog](data/catalog/README.md)
 * [Development log](DEVLOG.md)
+
+## Citation
+
+Ajayi, O. O. GlyVerity: artifact-aware, FDR-controlled glycan composition assignment for
+released-glycan LC-MS, version 0.1.0. Zenodo, 2026.
+[doi:10.5281/zenodo.25120041](https://doi.org/10.5281/zenodo.25120041)
+
+To cite every version, use [doi:10.5281/zenodo.25120040](https://doi.org/10.5281/zenodo.25120040),
+which always resolves to the latest release. `CITATION.cff` gives the same record.
 
 ## Author
 

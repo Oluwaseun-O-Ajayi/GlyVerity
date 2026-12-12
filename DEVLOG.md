@@ -2009,3 +2009,11 @@
   3 skipped (pyOpenMS tests skip); with `.[ms]`: 148 passed. ruff clean.
 * Correction: the FLD-paired validation set is 21 runs (6 in fld_set, 15 in DD033), not 22;
   MS113 (PXD078897) has no FLD. README rewritten for v0.1 with that count.
+
+## 2026-12-12 (52): v0.1.0 released
+
+* GitHub release v0.1.0 (commit e2db6c2) archived by Zenodo: version DOI 10.5281/zenodo.25120041,
+  concept DOI 10.5281/zenodo.25120040 (all versions). Record checked on zenodo.org: sole
+  creator Ajayi, Oluwaseun O. with ORCID 0000-0003-0040-7217, resource type Software, open.
+* README: DOI badge and Citation section; CITATION.cff: doi and both identifiers.
+* Next (Phase 3): scope the 23 in-scope catalog datasets for the census.
