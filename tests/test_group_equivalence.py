@@ -72,4 +72,5 @@ def test_same_species_and_records(seed, kw):
     # the reference imports relation_family from the current code, so map both record lists
     r_new = sorted(("adduct" if f == "adduct_multi" else f, v) for f, v in r_new)
     r_ref = sorted(("adduct" if f == "adduct_multi" else f, v) for f, v in r_ref)
-    assert r_new == pytest.approx(r_ref)
+    assert [f for f, _ in r_new] == [f for f, _ in r_ref]
+    assert [v for _, v in r_new] == pytest.approx([v for _, v in r_ref])
