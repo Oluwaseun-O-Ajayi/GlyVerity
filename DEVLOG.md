@@ -2040,3 +2040,33 @@
   (GPST000542, 000459, 000114), which gives the Q5 test material: how many reported glycans are
   ion forms of other glycans.
 * Catalog fix: the GPST000705 row had an unquoted comma in lc_mode (16 fields); merged.
+
+## 2026-12-17 (54): Q1 entrapment test of the composition q-values
+
+* Question: do q-values mean what they say? The exchangeability bands are a necessary check
+  only; an entrapment search gives a direct estimate of the false discovery proportion (FDP).
+* `--entrapment pent` (validation only; ordinary outputs unchanged): every target mass plus one
+  pentose residue (C5H8O4, 132.04226 Da; xylose is absent from mammalian N-glycans) is searched
+  together with the targets, with odd-H decoys built from the combined library. Discoveries at
+  q <= 0.01 and 0.05 are split into target (N_T) and entrapment (N_E) by nearest library mass.
+* FDP estimates from Wen et al., Nat. Methods 2025, 22, 1454-1463
+  (doi:10.1038/s41592-025-02719-x): combined N_E (1 + 1/r) / (N_T + N_E), an upper-bound
+  estimate under an equal-chance assumption, and the lower bound N_E / (N_T + N_E). The paper
+  gives these as images (Eq. 1, 2); the text states the combined method reduces to the
+  Elias-Gygi estimate at r = 1, which the form used here does (2 N_E / (N_T + N_E)). Check
+  against the published Eq. 1 before the manuscript.
+* r is estimated, not set to the library size ratio: chance matches of odd-H shifted species
+  masses (not real glycans) to entrapment over those to targets, so r reflects library density
+  where the observed species lie. Both r_eff and the size ratio are reported.
+* Entrapment masses within 2 x ppm of any target are dropped so a true glycan is never counted
+  as an entrapment hit. At 10 ppm with the 2-AB library this drops 519 of 1568 (33%), far above
+  chance: pentose sits within 0.01-0.05 Da of differences between end groups (2-AB, free,
+  C3H9N-RA, NH3-RA) combined with residue changes. Worth a sentence in Methods.
+* Checks: tests/test_entrapment.py (pentose mass, coincidence drop, true hits give N_E = 0,
+  entrapment hits counted, combined >= lower bound); 144 passed, 3 skipped, ruff clean.
+  Synthetic 2-AB run (40 known glycans, 60 random background ions with isotopes): r_eff 1.24,
+  q <= 0.01: 7 target, 0 entrapment; q <= 0.05: 40 target, 1 entrapment, combined FDP 0.044,
+  lower bound 0.024.
+* Cluster: fld_set.sh and dd033_set.sh with tag entr and `--entrapment pent`;
+  scripts/slurm/entrapment_collect.sh gathers census_run.tsv rows (scripts/entrapment_table.py)
+  and logs into one archive.

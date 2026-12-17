@@ -52,6 +52,8 @@ from glyverity.export import band_status, glyvas_targets
 from glyverity.fdr import (
     best_errors,
     decoy_libraries,
+    entrapment_check,
+    entrapment_library,
     estimate_mass_offset,
     exchangeability,
     exchangeability_without_families,
@@ -103,6 +105,11 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--entrapment", choices=("off", "pent"), default="off",
+                    help="entrapment test of the q-values: search every composition plus one "
+                         "pentose (absent from mammalian N-glycans) alongside the targets and "
+                         "report the estimated false discovery proportion; validation only, "
+                         "the ordinary results are unchanged")
     ap.add_argument("--offset-rounds", type=int, default=2,
                     help="rounds of offset discovery: round 1 runs on the first grouping; each "
                          "further round runs on the decoy-calibrated grouping (where chance "
@@ -421,6 +428,19 @@ def main(argv=None) -> int:
     run_status, band_p = band_status({"15-30 ppm": (n_t, n_d), "30-50 ppm": (n_t2, n_d2)})
     print(f"  run status: {run_status} (Poisson P 15-30 ppm {band_p['15-30 ppm']:.2g}, "
           f"30-50 ppm {band_p['30-50 ppm']:.2g}; q-values assume exchangeable decoys)")
+    ent = None
+    if args.entrapment == "pent":
+        elib, n_drop = entrapment_library(tmass, ppm=args.ppm)
+        ent = entrapment_check(smass, tmass, elib, odd_h_shifts(), ppm=args.ppm)
+        print(f"  entrapment (target + one pentose; {ent['n_entrapment_masses']} masses, {n_drop} "
+              f"dropped within {2 * args.ppm:g} ppm of a target): effective ratio r "
+              f"{ent['r_eff']:.2f} (chance matches of odd-H shifted species: entrapment "
+              f"{ent['r_chance_entrapment']}, target {ent['r_chance_target']}; size ratio "
+              f"{ent['r_size']:.2f})")
+        for a, v in ent["alpha"].items():
+            print(f"    q <= {a:g}: target {v['n_target']}, entrapment {v['n_entrapment']}; "
+                  f"estimated FDP combined {v['fdp_combined']:.3f}, lower bound "
+                  f"{v['fdp_lower']:.3f}")
     band_free = te > 15.0
     per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
     print("  decoy band matches by library (scaled): " + ", ".join(
@@ -576,6 +596,14 @@ def main(argv=None) -> int:
                      ("band_30_50_target", n_t2), ("band_30_50_decoy_mean", f"{n_d2:.2f}"),
                      ("band_30_50_p", f"{band_p['30-50 ppm']:.3g}"), ("run_status", run_status)):
             w.writerow([k, v])
+        if ent is not None:
+            w.writerow(["entrapment_r_eff", f"{ent['r_eff']:.4f}"])
+            w.writerow(["entrapment_r_size", f"{ent['r_size']:.4f}"])
+            for a, v in ent["alpha"].items():
+                for k2 in ("n_target", "n_entrapment"):
+                    w.writerow([f"entrapment_q{a:g}_{k2}", v[k2]])
+                for k2 in ("fdp_combined", "fdp_lower"):
+                    w.writerow([f"entrapment_q{a:g}_{k2}", f"{v[k2]:.4f}"])
     print(f"run summary: {args.out / 'census_run.tsv'}")
 
     by_id = {a.species.species_id: a for a in asg}

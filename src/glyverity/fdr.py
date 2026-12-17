@@ -318,3 +318,69 @@ def estimate_mass_offset(masses: np.ndarray, targets: np.ndarray, decoys: Sequen
     return {"offset_ppm": float(np.median(inside)) if ok else 0.0, "accepted": ok, "n_target": n,
             "decoy_mean": dm, "p": p, "p_adjusted": min(1.0, p * n_pos), "null_max_excess": max(null),
             "centre_ppm": c}
+
+
+# Pentose residue (C5H8O4), as xylose: absent from mammalian N-glycans, so a composition
+# carrying one is a verifiably false assignment in mammalian samples.
+PENT_RESIDUE = 5 * ch.ATOMIC_MASS["C"] + 8 * H + 4 * ch.ATOMIC_MASS["O"]
+
+
+def entrapment_library(targets: np.ndarray, ppm: float,
+                       shift: float = PENT_RESIDUE) -> tuple[np.ndarray, int]:
+    """Entrapment masses: every target mass plus one pentose residue.
+
+    Entrapment masses within ``2 * ppm`` of any target are dropped, so a true glycan can never
+    be scored as an entrapment discovery by coincidence. Returns the sorted library and the
+    number dropped.
+    """
+    t = np.sort(np.asarray(targets, float))
+    e = t + shift
+    keep = best_errors(e, t) > 2 * ppm
+    return np.sort(e[keep]), int((~keep).sum())
+
+
+def entrapment_check(species_mass: np.ndarray, targets: np.ndarray, entrapment: np.ndarray,
+                     shifts: Sequence[float], ppm: float,
+                     alphas: Sequence[float] = (0.01, 0.05)) -> dict:
+    """Entrapment test of composition q-values.
+
+    Target and entrapment masses are searched together as one library, with odd-H decoys built
+    from the combined library, exactly as the ordinary search does for targets alone. Among
+    species with q <= alpha, those whose nearest library mass is an entrapment mass are
+    entrapment discoveries (N_E), the rest original-target discoveries (N_T). The false
+    discovery proportion in the combined list is estimated by the "combined" method of Wen et
+    al. (Nat. Methods 2025, 22, 1454-1463, doi:10.1038/s41592-025-02719-x),
+    N_E (1 + 1/r) / (N_T + N_E), an upper-bound estimate under equal-chance assumptions, and the
+    lower bound N_E / (N_T + N_E).
+
+    r is the effective entrapment-to-target ratio: the number of chance matches of odd-H shifted
+    species masses (which cannot be real glycans) to entrapment over those to target masses,
+    so it reflects library density where the observed species lie, not library sizes.
+    """
+    t = np.sort(np.asarray(targets, float))
+    e = np.sort(np.asarray(entrapment, float))
+    comb = np.sort(np.concatenate([t, e]))
+    sm = np.asarray(species_mass, float)
+    libs, _ = decoy_libraries(comb, shifts, ppm=ppm)
+    scale = [len(comb) / max(len(lib), 1) for lib in libs]
+    err_c = best_errors(sm, comb)
+    q = qvalues(err_c, [best_errors(sm, lib) for lib in libs], max_ppm=ppm, scale=scale)
+    is_e = best_errors(sm, e) < best_errors(sm, t)
+    q_shift = np.concatenate([sm + d for d in shifts])
+    ht = best_errors(q_shift, t) <= ppm
+    he = best_errors(q_shift, e) <= ppm
+    n_rt, n_re = int(np.sum(ht & ~he)), int(np.sum(he & ~ht))
+    r_eff = n_re / n_rt if n_rt else float("nan")
+    out = {"n_target_masses": len(t), "n_entrapment_masses": len(e),
+           "r_size": len(e) / len(t) if len(t) else float("nan"),
+           "r_eff": r_eff, "r_chance_target": n_rt, "r_chance_entrapment": n_re, "alpha": {}}
+    for a in alphas:
+        disc = q <= a
+        n_e = int(np.sum(disc & is_e))
+        n_t = int(np.sum(disc & ~is_e))
+        n = n_t + n_e
+        comb_fdp = n_e * (1 + 1 / r_eff) / n if n and r_eff > 0 else float("nan")
+        out["alpha"][a] = {"n_target": n_t, "n_entrapment": n_e,
+                           "fdp_combined": comb_fdp,
+                           "fdp_lower": n_e / n if n else float("nan")}
+    return out
