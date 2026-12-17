@@ -2017,3 +2017,26 @@
   creator Ajayi, Oluwaseun O. with ORCID 0000-0003-0040-7217, resource type Software, open.
 * README: DOI badge and Citation section; CITATION.cff: doi and both identifiers.
 * Next (Phase 3): scope the 23 in-scope catalog datasets for the census.
+
+## 2026-12-17 (53): Phase 3 screen of GlycoPOST for labelled released-N-glycan LC-MS
+
+* Goal: answer "does the method generalise beyond four datasets?" by finding every public
+  labelled released-N-glycan HILIC-MS dataset with raw files.
+* PRIDE (474 harvested projects, data/catalog/pride_screened.csv): 7 projects flag a 2-AB, ProA,
+  RFMS, 2-AA or InstantPC label in released/mixed/unclear categories; the two N-glycan HILIC-MS
+  ones are PXD077477 and PXD078897, both already used.
+* GlycoPOST search "HILIC": 73 projects (2026-12-17). Entry pages opened for 13 candidates:
+  - Usable, added to datasets.csv: GPST000542 (RFMS serum, Orbitrap Elite, 6 raw),
+    GPST000459 (RFMS serum, 4 raw; doi:10.1155/humu/7948771), GPST000114 (Garozzo lab RFMS
+    serum and IgG, 8 raw, 2020; doi:10.1007/s10719-020-09947-7), GPST000707 (cat serum and IgG,
+    2 mzML, label not stated).
+  - Not usable: GPST000607 (one Waters .cmbx archive), GPST000716 and GPST000246 (no raw MS),
+    GPST000600, GPST000274, GPST000308 (MALDI; 000309-000312 are the same series),
+    GPST000202 (MALDI .xy plate spectra).
+  - Not opened yet: GPST000647, 000362, 000138/000140/000141-000143 (goat milk, derivatives),
+    000750 (PA label, RP), Wuhrer/Falck plasma sets (000449, 000400, 000313, 000351), 000252,
+    000186, 000329.
+* None of the new sets has an FLD trace. Three deposit the authors' own identification tables
+  (GPST000542, 000459, 000114), which gives the Q5 test material: how many reported glycans are
+  ion forms of other glycans.
+* Catalog fix: the GPST000705 row had an unquoted comma in lc_mode (16 fields); merged.
