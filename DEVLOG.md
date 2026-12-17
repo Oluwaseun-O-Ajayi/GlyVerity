@@ -2070,3 +2070,28 @@
 * Cluster: fld_set.sh and dd033_set.sh with tag entr and `--entrapment pent`;
   scripts/slurm/entrapment_collect.sh gathers census_run.tsv rows (scripts/entrapment_table.py)
   and logs into one archive.
+
+## 2026-12-17 (55): Q1 result: entrapment on all 22 runs
+
+* Run: fld_set.sh and dd033_set.sh, tag entr, `--entrapment pent`, commit 060cf50 (all 22 logs
+  confirm). Tables: data/results/entr/entrapment.tsv (per run, from census_run.tsv) and
+  entrapment_pooled.csv (pooled); logs beside them.
+* Per-run r_eff is unstable where few species give few chance matches (FA and AmAc runs:
+  0-3 target chance matches, r_eff 6-14 or undefined). Pooled estimate therefore uses
+  r = sum of entrapment chance matches / sum of target chance matches over the runs pooled.
+* Pooled over 22 runs (q computed on the combined target + entrapment library):
+  - q <= 0.05: 1250 target, 29 entrapment discoveries; r 1.41; combined FDP 0.039 (lower bound
+    0.023, exact 95% interval 0.015-0.032; combined at the interval's top 0.055).
+  - q <= 0.01: 990 target, 9 entrapment; combined FDP 0.015 (lower bound 0.009, interval
+    0.004-0.017; combined at top 0.029).
+  - Runs with status "exchangeable" (9): q <= 0.05 combined 0.028 (250 T, 4 E). Runs with
+    "target excess" (13): 0.041 (1000 T, 25 E). The band excess does not show up as an
+    entrapment excess among confident calls.
+  - By label: 2-AB (2 runs) 1 E of 77 at 0.05; ProA (2 runs) 0 of 157; RFMS (18 runs) 28 of
+    1045, combined 0.043.
+* Reading: at q <= 0.05 the estimated FDP is below the nominal level overall, in both
+  run-status groups and for each label. At q <= 0.01 the combined estimate (0.015) is above
+  nominal while the lower bound (0.009) is below; with 9 entrapment hits the test cannot tell
+  whether 0.01 holds. Single runs are too small to judge (e.g. IgG Ring14: 1 E of 20 at 0.01).
+* Not yet known: what the 29 entrapment discoveries are (random coincidences, or unmodelled ion
+  forms of real glycans). Next: print them per run with mass, rt, charges and nearest target.
