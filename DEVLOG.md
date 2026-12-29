@@ -2153,3 +2153,25 @@
   parents, 3379.25) and both IgG RFMS runs (2200.75); one archive.
 * Caveat for reading it: DD033 may hold no MS2 (the script prints the MS2 count first). If the
   runs are MS1-only, the O-acetyl reading stays a mass-and-retention assignment.
+
+## 2026-12-29 (59): MS2 result: the 2284.873 Da species carries O-acetyl-NeuAc
+
+* Run: scripts/slurm/oacetyl_ms2.sbatch, commit 84bf5e7; outputs in data/results/oacetyl_ms2/.
+  DD033 runs hold MS2 (AmDFA 18604-18646 spectra with a precursor; AmF 8868-10631). DDA did not
+  select the acetyl forms in AmDFA; in AmF it did (4-10 spectra per acetyl form per replicate).
+* Hex5HexNAc4NeuAc1 + 1 acetyl (2284.873 Da), AmF 01-03, 14 MS2 spectra at 16.56-16.85 min:
+  m/z 316.1027 and 334.1133 (O-acetyl-NeuAc oxonium, with and without water loss) in 14 of 14;
+  plain NeuAc 274.0921 and 292.1027 in 0 of 14; 699.2455 (O-acetyl-NeuAc-Hex-HexNAc) in 40-75%.
+  Its parent Hex5HexNAc4NeuAc1 (2242.862 Da): 334.1133 and 316.1027 in 0 of 276 spectra, plain
+  NeuAc ions in 85-100%. The fucosylated parents (2388.920, 2680.016) likewise show no
+  O-acetyl ion in about 640 spectra. Conclusion: this species is the O-acetyl-NeuAc form.
+* Hex5HexNAc4dHex1NeuAc1 + 2 acetyl (2472.941 Da), 13 spectra: no NeuAc ion of either kind
+  (274, 292, 334 all 0; 316 in 2 of 13). Hex5HexNAc4dHex1NeuAc2 + 2 acetyl (2764.037 Da), 29
+  spectra: plain NeuAc ions present (274 in 80-100%, 292 in 70-90%), 316 in 33-50%, 334 in 0.
+  Both fit a di-O-acetyl NeuAc (oxonium 376.1238, 358.1133 after water loss), which the ion
+  set did not include; next run adds 358.1133, 376.1238 and 741.2561.
+* 3379.25: one MS2 spectrum each in AmF 02 and 03, at different times (31.6, 22.5 min);
+  uninformative. 2200.75 (IgG): no MS2 selected in either run.
+* entr2 collected a second time still has 18 of 22 runs: the four missing jobs (fetuin 2-AB,
+  IFN-b 2-AB, DD033 r03 DFA and AmF; job ids 51592198, 51592199, 51592220, 51592221) all ran on
+  node c5-8 and their logs stop after the args line. To check with sacct and resubmit.

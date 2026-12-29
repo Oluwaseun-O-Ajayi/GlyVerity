@@ -1,0 +1,6 @@
+6662 MS2 spectra with a precursor
+
+neutral mass 2200.7520
+  no MS2 spectrum selected this precursor
+
+ions: 204.0867 HexNAc oxonium; 274.0921 NeuAc oxonium - H2O; 292.1027 NeuAc oxonium; 316.1027 O-acetyl-NeuAc oxonium - H2O; 334.1133 O-acetyl-NeuAc oxonium; 366.1395 HexHexNAc oxonium; 657.2349 NeuAc-Hex-HexNAc oxonium; 699.2455 O-acetyl-NeuAc-Hex-HexNAc oxonium
