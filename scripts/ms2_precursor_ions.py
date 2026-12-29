@@ -24,7 +24,15 @@ DEFAULT_IONS = {
     265.1758: "Y1 C3H9N tag",
     342.1660: "Y1 2-AB",
     488.2239: "Y1 2-AB + Fuc",
+    274.0921: "NeuAc oxonium - H2O",
+    292.1027: "NeuAc oxonium",
+    316.1027: "O-acetyl-NeuAc oxonium - H2O",
+    334.1133: "O-acetyl-NeuAc oxonium",
+    657.2349: "NeuAc-Hex-HexNAc oxonium",
+    699.2455: "O-acetyl-NeuAc-Hex-HexNAc oxonium",
 }
+OACETYL_IONS = [204.0867, 274.0921, 292.1027, 316.1027, 334.1133, 366.1395, 657.2349, 699.2455]
+C13 = 1.0033548
 
 
 def main() -> int:
@@ -34,7 +42,15 @@ def main() -> int:
     ap.add_argument("--ions", type=float, nargs="*", default=sorted(DEFAULT_IONS))
     ap.add_argument("--ppm", type=float, default=10.0, help="precursor tolerance")
     ap.add_argument("--frag-ppm", type=float, default=20.0, help="fragment tolerance")
+    ap.add_argument("--isotopes", type=int, default=0,
+                    help="also accept a precursor reported at the M+1 ... M+n isotope peak")
+    ap.add_argument("--oacetyl", action="store_true",
+                    help="report the sialic acid and O-acetyl-sialic acid oxonium ions instead")
+    ap.add_argument("--rt", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+                    help="only MS2 spectra in this retention window (min)")
     args = ap.parse_args()
+    if args.oacetyl:
+        args.ions = OACETYL_IONS
 
     import pyopenms as oms
 
@@ -49,8 +65,10 @@ def main() -> int:
         for s in ms2:
             p = s.getPrecursors()[0]
             pmz = p.getMZ()
-            z = next((z for z in (1, 2, 3, 4)
-                      if abs(pmz - (m + z * PROTON) / z) <= pmz * args.ppm * 1e-6), None)
+            if args.rt and not args.rt[0] <= s.getRT() / 60 <= args.rt[1]:
+                continue
+            z = next((z for z in (1, 2, 3, 4) for k in range(args.isotopes + 1)
+                      if abs(pmz - (m + k * C13 + z * PROTON) / z) <= pmz * args.ppm * 1e-6), None)
             if z is None:
                 continue
             mz, it = s.get_peaks()

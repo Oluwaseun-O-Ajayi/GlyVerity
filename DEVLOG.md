@@ -2139,3 +2139,17 @@
 * Next: (1) collect entr2 again for the 4 missing runs; (2) MS2 check for m/z 334.113 at the
   acetyl apexes; (3) if confirmed, add O-acetyl-NeuAc (0-2 per sialylated glycan) to the search
   space and rerun entrapment.
+
+## 2026-12-29 (58): MS2 test of the O-acetyl reading
+
+* Question: is the acetyl of entry 57 on sialic acid? O-acetyl-NeuAc gives oxonium ions at
+  m/z 334.1133 (and 316.1027 after water loss; 699.2455 as O-acetyl-NeuAc-Hex-HexNAc); plain
+  NeuAc gives 292.1027, 274.0921 and 657.2349. Expected if O-acetyl-NeuAc: 334 and/or 699 in
+  MS2 of the acetyl forms, absent in MS2 of the parents (the control).
+* scripts/ms2_precursor_ions.py: `--oacetyl` (that ion set), `--isotopes N` (precursor reported
+  at M+1..M+N), `--rt LO HI`. Synthetic check: 334.1133 found in the acetyl precursor's MS2 and
+  not in the parent's.
+* scripts/slurm/oacetyl_ms2.sbatch: DD033 AmDFA and AmF, replicates 01-03 (acetyl forms,
+  parents, 3379.25) and both IgG RFMS runs (2200.75); one archive.
+* Caveat for reading it: DD033 may hold no MS2 (the script prints the MS2 count first). If the
+  runs are MS1-only, the O-acetyl reading stays a mass-and-retention assignment.
