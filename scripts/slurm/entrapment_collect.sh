@@ -13,6 +13,14 @@ for d in "$R/fld_set_$TAG" "$R/dd033_${TAG}_r01" "$R/dd033_${TAG}_r02" "$R/dd033
   [ -d "$d" ] && dirs+=("$d") || echo "missing folder: $d"
 done
 python scripts/entrapment_table.py "${dirs[@]}" > "$S/entrapment.tsv"
+n=0
+for d in "${dirs[@]}"; do
+  while IFS= read -r f; do
+    rel=${f#"$R"/}; rel=${rel%/census/entrapment_hits.tsv}
+    cp "$f" "$S/$(echo "$rel" | tr '/' '__')_entrapment_hits.tsv"; n=$((n + 1))
+  done < <(find "$d" -name entrapment_hits.tsv)
+done
+echo "entrapment_hits files: $n (22 expected)"
 echo "rows in entrapment.tsv: $(($(wc -l < "$S/entrapment.tsv") - 1)) (22 expected)"
 for f in ~/GlyVerity/glyverity_census.*.out ~/glyverity_census.*.out; do
   [ -f "$f" ] && grep -qE "(fld_set_|dd033_)${TAG}(_r0[123])?/" "$f" && cp "$f" "$S/"

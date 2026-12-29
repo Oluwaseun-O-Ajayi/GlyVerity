@@ -50,6 +50,7 @@ from glyverity.census import (
 from glyverity.discover import discover_offsets
 from glyverity.export import band_status, glyvas_targets
 from glyverity.fdr import (
+    PENT_RESIDUE,
     best_errors,
     decoy_libraries,
     entrapment_check,
@@ -441,6 +442,8 @@ def main(argv=None) -> int:
             print(f"    q <= {a:g}: target {v['n_target']}, entrapment {v['n_entrapment']}; "
                   f"estimated FDP combined {v['fdp_combined']:.3f}, lower bound "
                   f"{v['fdp_lower']:.3f}")
+        write_entrapment_hits(args.out / "entrapment_hits.tsv", species, smass, ent,
+                              target_table(comps, groups), elib, args.ppm)
     band_free = te > 15.0
     per_lib = [k * int(np.sum(band_free & (d > 15.0) & (d <= 30.0))) for k, d in zip(scale, des)]
     print("  decoy band matches by library (scaled): " + ", ".join(
@@ -621,6 +624,43 @@ def main(argv=None) -> int:
     print(f"GlyVAS targets: {n_gv} ions of {len(gv)} confident {args.label} glycans -> "
           f"{args.out / 'glyvas_targets.csv'}")
     return 0
+
+
+def write_entrapment_hits(path, species, smass, ent, ttable, elib, ppm, alpha=0.05) -> int:
+    """List the entrapment discoveries (q <= alpha in the combined search), one row each.
+
+    Gives the entrapment composition and end group behind the match, the nearest original
+    target with its signed error and mass difference in Da (a recurring difference points to an
+    unmodelled ion form of a real glycan), and the species' charges, ion forms, apex time and
+    intensity.
+    """
+    rows = sorted(ttable, key=lambda r: r[0])
+    tm = np.array([r[0] for r in rows])
+    em = tm + PENT_RESIDUE
+    keep = best_errors(em, tm) > 2 * ppm
+    erows = [(m + PENT_RESIDUE, iso, g) for (m, iso, g), k in zip(rows, keep) if k]
+    emass = np.array([r[0] for r in erows])
+    hits = np.flatnonzero((ent["q"] <= alpha) & ent["is_entrapment"])
+    with Path(path).open("w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(["species_id", "neutral_mass", "rt_min", "intensity", "charges", "ion_forms",
+                    "q_combined", "entrapment_match", "entrapment_group", "entrapment_ppm",
+                    "nearest_target", "target_group", "target_ppm", "delta_to_target_da"])
+        for i in hits:
+            s, m = species[i], smass[i]
+            j = int(np.argmin(np.abs(emass - m)))
+            k = int(np.argmin(np.abs(tm - m)))
+            em_, eiso, eg = erows[j]
+            tm_, tiso, tg = rows[k]
+            name = composition_string(eiso[0]) + "Pent1"
+            zs = ",".join(sorted({str(f.charge) for f, form in s.members}))
+            forms = ",".join(sorted({form for f, form in s.members}))
+            w.writerow([s.species_id, f"{m:.4f}", f"{s.rt:.3f}", f"{s.intensity:.0f}", zs, forms,
+                        f"{ent['q'][i]:.4f}", name, eg, f"{(m - em_) / em_ * 1e6:+.2f}",
+                        composition_string(tiso[0]), tg, f"{(m - tm_) / tm_ * 1e6:+.1f}",
+                        f"{m - tm_:+.4f}"])
+    print(f"entrapment discoveries (q <= {alpha:g}): {len(hits)} -> {path}")
+    return len(hits)
 
 
 def validate_fld(asg, species, sp_cls, q_of, trace, args, dec_species=()) -> None:

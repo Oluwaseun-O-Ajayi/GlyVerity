@@ -2095,3 +2095,16 @@
   whether 0.01 holds. Single runs are too small to judge (e.g. IgG Ring14: 1 E of 20 at 0.01).
 * Not yet known: what the 29 entrapment discoveries are (random coincidences, or unmodelled ion
   forms of real glycans). Next: print them per run with mass, rt, charges and nearest target.
+
+## 2026-12-29 (56): list the entrapment discoveries
+
+* Question: are the 29 entrapment discoveries of entry 55 random coincidences, or unmodelled
+  ion forms of real glycans? A recurring mass difference to a real composition would mean the
+  second, and would name the next ion form to model.
+* With `--entrapment pent` each run now also writes entrapment_hits.tsv: one row per
+  entrapment discovery at q <= 0.05 (combined search) with neutral mass, apex time, intensity,
+  charges, ion forms, the entrapment composition and end group behind the match, the nearest
+  original target with signed ppm, and the mass difference to it in Da.
+* entrapment_collect.sh also gathers these files (one per run, named by set and run).
+* Checks: 152 passed, ruff clean. Synthetic run: 1 entrapment discovery, a background ion
+  (Hex8HexNAc4dHex1NeuAc3Pent1, C3H9N-RA, +7.6 ppm; nearest target 1.009 Da away), as built.

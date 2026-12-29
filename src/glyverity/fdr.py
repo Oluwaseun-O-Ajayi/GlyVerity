@@ -373,7 +373,8 @@ def entrapment_check(species_mass: np.ndarray, targets: np.ndarray, entrapment: 
     r_eff = n_re / n_rt if n_rt else float("nan")
     out = {"n_target_masses": len(t), "n_entrapment_masses": len(e),
            "r_size": len(e) / len(t) if len(t) else float("nan"),
-           "r_eff": r_eff, "r_chance_target": n_rt, "r_chance_entrapment": n_re, "alpha": {}}
+           "r_eff": r_eff, "r_chance_target": n_rt, "r_chance_entrapment": n_re, "alpha": {},
+           "q": q, "is_entrapment": is_e}
     for a in alphas:
         disc = q <= a
         n_e = int(np.sum(disc & is_e))
