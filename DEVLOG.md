@@ -2108,3 +2108,34 @@
 * entrapment_collect.sh also gathers these files (one per run, named by set and run).
 * Checks: 152 passed, ruff clean. Synthetic run: 1 entrapment discovery, a background ion
   (Hex8HexNAc4dHex1NeuAc3Pent1, C3H9N-RA, +7.6 ppm; nearest target 1.009 Da away), as built.
+
+## 2026-12-29 (57): what the entrapment discoveries are
+
+* Run: tag entr2, commit 34d1438 (all logs). Collected while 4 jobs were still running
+  (fetuin 2-AB, IFN-b 2-AB, DD033 r03 DFA and r03 AmF: logs stop after the args line), so
+  25 of the 29 discoveries of entry 55 are listed; the missing 4 are fetuin (1) and r03 AmF (3).
+  Files: data/results/entr2/ (per-run entrapment_hits.tsv, entrapment_hits_annotated.csv).
+* 12 of the 25 are explained by mass as O-acetyl (C2H2O, 42.010565 Da) forms of three abundant
+  RFMS glycans, within 0.2-1.4 ppm, all in the deep DD033 runs (AmDFA, AmF), across replicates:
+  - Hex5HexNAc4NeuAc1 + 1 acetyl (2284.873 Da), 3 of 3 AmDFA replicates, apex 15.1-15.2 min;
+    parent at 20.9 min (r01 AmDFA).
+  - Hex5HexNAc4dHex1NeuAc1 + 2 acetyl (2472.941 Da), AmDFA r02 and r03, 14.7-14.8 min; parent
+    at 22.8 min (r01 AmDFA).
+  - Hex5HexNAc4dHex1NeuAc2 + 2 acetyl (2764.037 Da), 7 hits in AmDFA r01-r02 and AmF r01-r02,
+    17.7-20.7 min, two apexes about 1.4 min apart in AmF (17.7 and 19.1 min; isomers);
+    parent at 29.5 min (AmDFA) and 27.5 min (AmF).
+  The acetyl forms elute 6-10 min earlier than their parents in HILIC, as an added hydrophobic
+  group would, and are about 0.2% of the parent intensity (log lines). They are real molecules
+  outside the search space, which match pentose entrapment compositions by near-isobar (for
+  2764: trap minus O-acetyl reading = -C +2N -O, 0.011 Da). The pentose itself is not present.
+  Not yet shown: that the acetyl sits on sialic acid (O-acetyl-NeuAc). An MS2 oxonium ion at
+  m/z 334.113 (NeuAc + C2H2O) would show it; MS2 in DD033 not yet checked.
+* Not explained: 3379.25 Da (3 of 3 AmDFA replicates, 36.1 min), 2200.75 Da (both IgG RFMS
+  runs, 16.4 min) and 7 single hits.
+* Consequence for entry 55: the entrapment excess at q <= 0.01 is largely one unmodelled
+  modification, not random coincidence. Removing the acetyl class from the count (an upper
+  bound on the benefit of modelling it; not yet run): q <= 0.05 combined FDP 0.039 -> 0.023;
+  q <= 0.01 0.015 -> 0.010.
+* Next: (1) collect entr2 again for the 4 missing runs; (2) MS2 check for m/z 334.113 at the
+  acetyl apexes; (3) if confirmed, add O-acetyl-NeuAc (0-2 per sialylated glycan) to the search
+  space and rerun entrapment.

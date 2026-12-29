@@ -1,0 +1,3 @@
+job 51592220 on c5-8, Tue Dec 29 16:05:54 EST 2026
+glyverity commit 34d1438
+args: /home/ooa97459/glyverity_data/raw/PXD078897_DD033/DD033_MS_Glycans_05ug_ul_Vial4_DFA_77to67B_03.mzML /home/ooa97459/glyverity_data/results/dd033_entr2_r03/DFA/census --label RFMS --window 6 46 --noise 3000 --max-shift 10 --lag auto --fld-csv /home/ooa97459/glyverity_data/traces/PXD078897_DD033/DD033_MS_Glycans_05ug_ul_Vial4_DFA_77to67B_03_UV1.csv --fld-column Emission_1 --series-detail --entrapment pent

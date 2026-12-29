@@ -1,0 +1,3 @@
+job 51592199 on c5-8, Tue Dec 29 16:05:27 EST 2026
+glyverity commit 34d1438
+args: /home/ooa97459/glyverity_data/mzml/PXD077477/20231212_R27T_2AB_40C_600-2500.mzML /home/ooa97459/glyverity_data/results/fld_set_entr2/ifnb_2ab/census --label 2-AB --window 22 78 --noise 500 --max-shift 15 --lag auto --fld-csv /home/ooa97459/glyverity_data/traces/PXD077477/20231212_R27T_2AB_40C_600-2500_UV1.csv --fld-column Emission_1 --series-detail --entrapment pent

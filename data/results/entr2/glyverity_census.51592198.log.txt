@@ -1,0 +1,3 @@
+job 51592198 on c5-8, Tue Dec 29 16:05:28 EST 2026
+glyverity commit 34d1438
+args: /home/ooa97459/glyverity_data/raw/zenodo_4705546/MASOP00220_AB_CRL_07JAN2021_Fetuin_001.d /home/ooa97459/glyverity_data/results/fld_set_entr2/fetuin_2ab/census --label 2-AB --window 15 50 --lag auto --series-detail --entrapment pent
