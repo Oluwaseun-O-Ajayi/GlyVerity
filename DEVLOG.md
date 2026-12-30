@@ -2175,3 +2175,29 @@
 * entr2 collected a second time still has 18 of 22 runs: the four missing jobs (fetuin 2-AB,
   IFN-b 2-AB, DD033 r03 DFA and AmF; job ids 51592198, 51592199, 51592220, 51592221) all ran on
   node c5-8 and their logs stop after the args line. To check with sacct and resubmit.
+
+## 2026-12-29 (60): di-O-acetyl-NeuAc confirmed; entrapment complete on 22 runs
+
+* Run: scripts/slurm/diacetyl_ms2.sbatch, commit 402fe48, node c5-5 (c5-8 excluded: jobs there
+  failed within 1 s at Python start, sacct FAILED for 51592198, 51592199, 51592220, 51592221).
+  Outputs in data/results/diacetyl_ms2/. Ions added: 358.1133 and 376.1238 (di-O-acetyl-NeuAc
+  oxonium, with and without water loss), 741.2561 (di-O-acetyl-NeuAc-Hex-HexNAc).
+* Counts of MS2 spectra with each ion, AmF 01-03 pooled:
+  - Hex5HexNAc4NeuAc1 + 1 acetyl (14 spectra): 334.1133 14, 316.1027 14, 699.2455 7;
+    358.1133 0, 376.1238 0; plain NeuAc 0. One mono-O-acetyl NeuAc.
+  - Hex5HexNAc4dHex1NeuAc1 + 2 acetyl (13): 358.1133 13, 376.1238 5; 334.1133 0; plain NeuAc 0.
+    One di-O-acetyl NeuAc.
+  - Hex5HexNAc4dHex1NeuAc2 + 2 acetyl (29): 358.1133 29, 376.1238 19, 741.2561 12; 334.1133 0;
+    plain NeuAc 274.0921 27, 292.1027 23. One di-O-acetyl NeuAc plus one unmodified NeuAc
+    (not two mono-O-acetyl NeuAc).
+  - Parents Hex5HexNAc4dHex1NeuAc1 (249) and Hex5HexNAc4dHex1NeuAc2 (311): 334, 358, 376,
+    699 and 741 all 0 of 560; plain NeuAc ions in 94-100%.
+* entr2 recollected after rerunning the four c5-8 runs on other nodes: 22 of 22 runs; totals
+  identical to entry 55 (q <= 0.05: 1250 T, 29 E; q <= 0.01: 990 T, 9 E). All 29 discoveries
+  listed (data/results/entr2/). 13 of 29 are mono- or di-O-acetyl-NeuAc forms of three glycans
+  (12 from entry 57 plus one more 2764.04 in r03 AmF). 3379.25 Da now recurs 4 times (AmDFA
+  01-03, AmF 03), unexplained. Other new hits: 3208.20 (r03 AmF), 3172.15 (fetuin 2-AB).
+* Without the O-acetyl class, pooled combined FDP: q <= 0.05 0.039 -> 0.021; q <= 0.01 0.015 ->
+  0.010 (r 1.409). Upper bound on the gain; the measured value needs the search space extended.
+* Next: add O-acetyl-NeuAc to the composition space (per sialylated composition, 1 or 2 acetyl
+  groups) and rerun the entrapment test on the 22 runs.
