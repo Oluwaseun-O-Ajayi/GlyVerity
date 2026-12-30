@@ -58,6 +58,7 @@ from glyverity.fdr import (
     estimate_mass_offset,
     exchangeability,
     exchangeability_without_families,
+    grouped_qvalues,
     lattice_decoy_libraries,
     odd_h_shifts,
     qvalues,
@@ -109,6 +110,9 @@ def main(argv=None) -> int:
     ap.add_argument("--oacetyl", action="store_true",
                     help="also search O-acetyl forms of sialylated compositions (1 or 2 O-acetyl "
                          "groups, C2H2O each, on compositions with NeuAc)")
+    ap.add_argument("--fdr-groups", choices=("on", "off"), default="on",
+                    help="with --oacetyl: separate composition FDR for base and O-acetyl "
+                         "compositions (on), or one FDR over the joint space (off)")
     ap.add_argument("--entrapment", choices=("off", "pent"), default="off",
                     help="entrapment test of the q-values: search every composition plus one "
                          "pentose (absent from mammalian N-glycans) alongside the targets and "
@@ -424,13 +428,32 @@ def main(argv=None) -> int:
     qv = qvalues(te, des, max_ppm=args.ppm, scale=scale)
     q_raw = qvalues(np.abs(se_raw), [best_errors(smass_raw, lib) for lib in libs],
                     max_ppm=args.ppm, scale=scale)
+    grouped = args.oacetyl and args.fdr_groups == "on" and args.decoys != "lattice"
+    if grouped:
+        base_comps = [c for c in comps if not c.get("OAc")]
+        t0 = np.array([m for m, _, _ in target_table(base_comps, groups)])
+        t1 = np.array([m for m, _, _ in target_table([c for c in comps if c.get("OAc")], groups)])
+        qv, fdr_grp = grouped_qvalues(smass, [t0, t1], shifts_h, args.ppm)
+        q_raw, _ = grouped_qvalues(smass_raw, [t0, t1], shifts_h, args.ppm)
+        # band checks and run status on the base space, as without the expansion
+        libs, removed = decoy_libraries(t0, shifts_h, ppm=args.ppm)
+        te0 = best_errors(smass, t0)
+        des = [best_errors(smass, lib) for lib in libs]
+        scale = [len(t0) / max(len(lib), 1) for lib in libs]
+        print(f"\ngrouped composition FDR: base {len(t0)} target masses, O-acetyl {len(t1)}; "
+              f"species by nearest group: base {int(np.sum(fdr_grp == 0))}, O-acetyl "
+              f"{int(np.sum(fdr_grp == 1))}; q <= 0.05: base "
+              f"{int(np.sum((fdr_grp == 0) & (qv <= 0.05)))}, O-acetyl "
+              f"{int(np.sum((fdr_grp == 1) & (qv <= 0.05)))}")
     q_of = {s.species_id: (se[i], qv[i]) for i, s in enumerate(species)}
-    n_t, n_d, ratio = exchangeability(te, des, (15.0, 30.0), scale=scale)
-    print(f"\ncomposition FDR: {len(tmass)} target masses, {len(libs)} {decoy_desc}; "
+    te_band = te0 if grouped else te
+    n_t, n_d, ratio = exchangeability(te_band, des, (15.0, 30.0), scale=scale)
+    print(f"\ncomposition FDR: {len(t0) if grouped else len(tmass)} target masses, "
+          f"{len(libs)} {decoy_desc}; "
           f"{sum(removed)} decoys within {args.ppm:g} ppm of a target removed")
     print(f"  exchangeability, best error 15-30 ppm: target {n_t}, decoy mean {n_d:.1f}, "
           f"ratio {ratio:.2f} (1 expected; decoy counts scaled for removed decoys)")
-    n_t2, n_d2, ratio2 = exchangeability(te, des, (30.0, 50.0), scale=scale)
+    n_t2, n_d2, ratio2 = exchangeability(te_band, des, (30.0, 50.0), scale=scale)
     print(f"  exchangeability, best error 30-50 ppm: target {n_t2}, decoy mean {n_d2:.1f}, "
           f"ratio {ratio2:.2f}")
     run_status, band_p = band_status({"15-30 ppm": (n_t, n_d), "30-50 ppm": (n_t2, n_d2)})
@@ -439,7 +462,14 @@ def main(argv=None) -> int:
     ent = None
     if args.entrapment == "pent":
         elib, n_drop = entrapment_library(tmass, ppm=args.ppm)
-        ent = entrapment_check(smass, tmass, elib, odd_h_shifts(), ppm=args.ppm)
+        if grouped:
+            e0, _ = entrapment_library(t0, ppm=args.ppm)
+            e0 = e0[best_errors(e0, tmass) > 2 * args.ppm]  # no O-acetyl glycan as entrapment
+            e1 = elib[best_errors(elib, e0) > 1e-3]
+            ent = entrapment_check(smass, t0, e0, odd_h_shifts(), ppm=args.ppm,
+                                   expansion=(t1, e1))
+        else:
+            ent = entrapment_check(smass, tmass, elib, odd_h_shifts(), ppm=args.ppm)
         print(f"  entrapment (target + one pentose; {ent['n_entrapment_masses']} masses, {n_drop} "
               f"dropped within {2 * args.ppm:g} ppm of a target): effective ratio r "
               f"{ent['r_eff']:.2f} (chance matches of odd-H shifted species: entrapment "

@@ -341,7 +341,8 @@ def entrapment_library(targets: np.ndarray, ppm: float,
 
 def entrapment_check(species_mass: np.ndarray, targets: np.ndarray, entrapment: np.ndarray,
                      shifts: Sequence[float], ppm: float,
-                     alphas: Sequence[float] = (0.01, 0.05)) -> dict:
+                     alphas: Sequence[float] = (0.01, 0.05),
+                     expansion: tuple[np.ndarray, np.ndarray] | None = None) -> dict:
     """Entrapment test of composition q-values.
 
     Target and entrapment masses are searched together as one library, with odd-H decoys built
@@ -359,12 +360,21 @@ def entrapment_check(species_mass: np.ndarray, targets: np.ndarray, entrapment: 
     """
     t = np.sort(np.asarray(targets, float))
     e = np.sort(np.asarray(entrapment, float))
-    comb = np.sort(np.concatenate([t, e]))
     sm = np.asarray(species_mass, float)
-    libs, _ = decoy_libraries(comb, shifts, ppm=ppm)
-    scale = [len(comb) / max(len(lib), 1) for lib in libs]
-    err_c = best_errors(sm, comb)
-    q = qvalues(err_c, [best_errors(sm, lib) for lib in libs], max_ppm=ppm, scale=scale)
+    if expansion is None:
+        comb = np.sort(np.concatenate([t, e]))
+        libs, _ = decoy_libraries(comb, shifts, ppm=ppm)
+        scale = [len(comb) / max(len(lib), 1) for lib in libs]
+        err_c = best_errors(sm, comb)
+        q = qvalues(err_c, [best_errors(sm, lib) for lib in libs], max_ppm=ppm, scale=scale)
+    else:
+        # grouped FDR, as in the ordinary search: base targets + their entrapment form group 0,
+        # the expansion's targets + their entrapment form group 1
+        t1, e1 = (np.sort(np.asarray(x, float)) for x in expansion)
+        q, _ = grouped_qvalues(sm, [np.concatenate([t, e]), np.concatenate([t1, e1])],
+                               shifts, ppm)
+        t = np.sort(np.concatenate([t, t1]))
+        e = np.sort(np.concatenate([e, e1]))
     is_e = best_errors(sm, e) < best_errors(sm, t)
     q_shift = np.concatenate([sm + d for d in shifts])
     ht = best_errors(q_shift, t) <= ppm
@@ -385,3 +395,48 @@ def entrapment_check(species_mass: np.ndarray, targets: np.ndarray, entrapment: 
                            "fdp_combined": comb_fdp,
                            "fdp_lower": n_e / n if n else float("nan")}
     return out
+
+
+def grouped_qvalues(species_mass: np.ndarray, target_groups: Sequence[np.ndarray],
+                    shifts: Sequence[float], ppm: float) -> tuple[np.ndarray, np.ndarray]:
+    """Composition q-values with a separate false discovery rate for each target group.
+
+    Group 0 is the base composition space; later groups are expansions (for example O-acetyl
+    forms). Each group gets its own odd-H decoys, built from its own targets with decoys near
+    that group's or any earlier group's targets removed. A species belongs to the group of its
+    nearest target. Group 0's q-values are computed over all species, exactly as without the
+    expansion, so adding a group cannot change a base call. A later group's q-values are
+    computed over the species not explained at least as well by an earlier group (nearer, or no
+    earlier match within ``ppm``), against that group's decoys only, so a large expansion
+    cannot dilute the base space and the base space cannot hide chance matches in the
+    expansion.
+
+    Returns (q, group): q is nan where no target of any group lies within ``ppm``; group is -1
+    there.
+    """
+    sm = np.asarray(species_mass, float)
+    tg = [np.sort(np.asarray(t, float)) for t in target_groups]
+    errs = np.vstack([best_errors(sm, t) if len(t) else np.full(sm.shape, np.inf) for t in tg])
+    best = errs.min(axis=0)
+    grp = np.where(best <= ppm, errs.argmin(axis=0), -1)
+    q = np.full(sm.shape, np.nan)
+    for g, t in enumerate(tg):
+        if not len(t):
+            continue
+        earlier = np.sort(np.concatenate(tg[:g + 1]))
+        libs = []
+        for d in shifts:
+            dec = t + d
+            libs.append(np.sort(dec[best_errors(dec, earlier) > ppm]))
+        scale = [len(t) / max(len(lib), 1) for lib in libs]
+        if g == 0:
+            pop = np.ones(sm.shape, bool)
+        else:
+            prev = errs[:g].min(axis=0)
+            pop = (errs[g] < prev) | (prev > ppm)
+        qg = np.full(sm.shape, np.nan)
+        qg[pop] = qvalues(errs[g][pop], [best_errors(sm[pop], lib) for lib in libs],
+                          max_ppm=ppm, scale=scale)
+        sel = grp == g
+        q[sel] = qg[sel]
+    return q, grp

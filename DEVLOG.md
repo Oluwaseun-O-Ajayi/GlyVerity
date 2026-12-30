@@ -2248,3 +2248,26 @@
 * Next (proposed): group-wise FDR, with q computed separately for base compositions and for
   O-acetyl compositions (each against its own decoys), so the expansion cannot dilute the base
   space; then compare fetuin and DD033 again.
+
+## 2026-12-29 (63): grouped composition FDR for the O-acetyl expansion
+
+* Question: can O-acetyl forms be searched without the sensitivity loss of entry 62 (fetuin
+  2-AB 56 -> 26 confident species), keeping the calibration gain?
+* fdr.grouped_qvalues: q-values per target group. Group 0 (base compositions) is computed over
+  all species with decoys from the base targets only, exactly as without the expansion, so the
+  expansion cannot change a base q-value. Group 1 (O-acetyl compositions) gets its own odd-H
+  decoys (those within ppm of any base or O-acetyl target removed) and is computed over the
+  species not explained at least as well by the base space. A species takes the q of the group
+  of its nearest target.
+* cli: with `--oacetyl`, grouped FDR is the default (`--fdr-groups on`); `--fdr-groups off`
+  gives the single joint FDR of entry 62. Band checks and run status use the base space.
+  Entrapment runs the same grouped procedure: base targets + base pentose entrapment as group 0,
+  O-acetyl targets + their entrapment as group 1; base entrapment masses within 2 x ppm of any
+  O-acetyl target are dropped so an O-acetyl glycan cannot count as an entrapment hit.
+* Checks: tests/test_grouped_fdr.py (base q identical with and without a 3x expansion;
+  expansion hits get q <= 0.05), 157 passed, ruff clean. Synthetic 2-AB run with three O-acetyl
+  glycans: no expansion 41 confident; joint FDR 43; grouped 42 (base 39 + O-acetyl 3). The two
+  base calls that moved were O-acetyl glycans previously read as base compositions at another
+  end group.
+* Cluster: tag entr4, `--entrapment pent --oacetyl` (grouped), 22 runs; compare with entr2
+  (no expansion) and entr3 (joint FDR).
