@@ -1,0 +1,23 @@
+path	label	run_status	confident_q005	entrapment_r_eff	entrapment_r_size	entrapment_q0.01_n_target	entrapment_q0.01_n_entrapment	entrapment_q0.01_fdp_combined	entrapment_q0.01_fdp_lower	entrapment_q0.05_n_target	entrapment_q0.05_n_entrapment	entrapment_q0.05_fdp_combined	entrapment_q0.05_fdp_lower
+fld_set_entr3/fetuin_2ab	2-AB	exchangeable	26	0.3311	0.4257	4	0	0.0000	0.0000	41	2	0.1870	0.0465
+fld_set_entr3/ifnb_2ab	2-AB	exchangeable	34	0.5652	0.4257	3	0	0.0000	0.0000	3	0	0.0000	0.0000
+fld_set_entr3/ifnb_proa_a	ProA	target excess in 15-30 ppm	83	0.4360	0.4817	13	0	0.0000	0.0000	82	0	0.0000	0.0000
+fld_set_entr3/ifnb_proa_b	ProA	target excess in 15-30 ppm	103	0.4947	0.4817	8	0	0.0000	0.0000	99	2	0.0598	0.0198
+fld_set_entr3/igg_rfms_ctr	RFMS	exchangeable	28	0.7059	0.3669	0	0	nan	nan	15	0	0.0000	0.0000
+fld_set_entr3/igg_rfms_ring14	RFMS	exchangeable	30	0.7030	0.3669	19	0	0.0000	0.0000	29	0	0.0000	0.0000
+fld_set_entr3/pxd078897_ms113	RFMS	target excess in 15-30 ppm, 30-50 ppm	100	0.6201	0.3669	17	1	0.1452	0.0556	97	3	0.0784	0.0300
+dd033_entr3_r01/AmAc	RFMS	target excess in 30-50 ppm	25	1.3704	0.3669	25	0	0.0000	0.0000	25	0	0.0000	0.0000
+dd033_entr3_r01/AmDFA	RFMS	target excess in 15-30 ppm	100	0.6552	0.3669	94	0	0.0000	0.0000	100	0	0.0000	0.0000
+dd033_entr3_r01/AmF	RFMS	target excess in 15-30 ppm, 30-50 ppm	144	0.6237	0.3669	128	1	0.0202	0.0078	143	2	0.0359	0.0138
+dd033_entr3_r01/DFA	RFMS	target excess in 15-30 ppm	33	1.1818	0.3669	33	0	0.0000	0.0000	33	0	0.0000	0.0000
+dd033_entr3_r01/FA	RFMS	exchangeable	19	1.3333	0.3669	18	0	0.0000	0.0000	19	0	0.0000	0.0000
+dd033_entr3_r02/AmAc	RFMS	target excess in 30-50 ppm	20	1.3182	0.3669	20	0	0.0000	0.0000	20	0	0.0000	0.0000
+dd033_entr3_r02/AmDFA	RFMS	target excess in 15-30 ppm, 30-50 ppm	95	0.6190	0.3669	83	0	0.0000	0.0000	93	0	0.0000	0.0000
+dd033_entr3_r02/AmF	RFMS	target excess in 15-30 ppm, 30-50 ppm	136	0.6124	0.3669	115	0	0.0000	0.0000	134	0	0.0000	0.0000
+dd033_entr3_r02/DFA	RFMS	exchangeable	42	1.2979	0.3669	41	0	0.0000	0.0000	42	0	0.0000	0.0000
+dd033_entr3_r02/FA	RFMS	exchangeable	23	1.0606	0.3669	19	0	0.0000	0.0000	23	0	0.0000	0.0000
+dd033_entr3_r03/AmAc	RFMS	exchangeable	19	1.4737	0.3669	19	0	0.0000	0.0000	19	0	0.0000	0.0000
+dd033_entr3_r03/AmDFA	RFMS	target excess in 15-30 ppm, 30-50 ppm	95	0.6682	0.3669	91	0	0.0000	0.0000	94	1	0.0263	0.0105
+dd033_entr3_r03/AmF	RFMS	target excess in 15-30 ppm, 30-50 ppm	128	0.6102	0.3669	96	0	0.0000	0.0000	127	0	0.0000	0.0000
+dd033_entr3_r03/DFA	RFMS	exchangeable	39	1.2000	0.3669	39	0	0.0000	0.0000	39	0	0.0000	0.0000
+dd033_entr3_r03/FA	RFMS	exchangeable	21	1.2222	0.3669	19	0	0.0000	0.0000	21	0	0.0000	0.0000

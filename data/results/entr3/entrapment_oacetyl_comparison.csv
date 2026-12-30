@@ -1,0 +1,5 @@
+search,alpha,N_T,N_E,r,fdp_comb,fdp_low,comb_hi95
+without --oacetyl,0.01,990,9,1.409,0.0154,0.009,0.0291
+without --oacetyl,0.05,1250,29,1.409,0.0388,0.0227,0.0554
+with --oacetyl,0.01,904,2,0.613,0.0058,0.0022,0.0209
+with --oacetyl,0.05,1298,10,0.613,0.0201,0.0076,0.0369

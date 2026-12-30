@@ -1,0 +1,3 @@
+species_id	neutral_mass	rt_min	intensity	charges	ion_forms	q_combined	entrapment_match	entrapment_group	entrapment_ppm	nearest_target	target_group	target_ppm	delta_to_target_da
+310	3172.1488	45.600	32561	2,3	1Na M+1,H	0.0327	Hex5HexNAc6NeuAc3Pent1	2-AB	+0.20	Hex8HexNAc6NeuAc1NeuGc1OAc1	free	-301.6	-0.9569
+633	2861.0012	40.380	11950	2	H	0.0496	Hex5HexNAc6NeuAc1NeuGc1OAc2Pent1	free	+0.40	Hex6HexNAc5dHex1NeuAc2OAc2	C3H9N-RA	-25.0	-0.0716

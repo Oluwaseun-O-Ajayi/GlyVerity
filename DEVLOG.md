@@ -2222,3 +2222,29 @@
   readings at other end groups (e.g. dHex1NeuAc1OAc2 with 2-AB vs NeuAc1NeuGc1 with C3H9N-RA),
   which the end-group flags resolve. One random ion gained an O-acetyl reading at q 0.013.
 * Cluster: tag entr3, `--entrapment pent --oacetyl`, all 22 runs.
+
+## 2026-12-29 (62): result of `--oacetyl`: calibrated q-values, but a sensitivity cost in 2-AB runs
+
+* Run: tag entr3, `--entrapment pent --oacetyl`, commit 91f641e, 22 of 22 runs (all logs show
+  the O-acetyl line). Files: data/results/entr3/ (per-run tables, hits, logs,
+  entrapment_oacetyl_comparison.csv).
+* Pooled entrapment, off (entr2) vs on (entr3):
+  - q <= 0.05: 1250 T / 29 E, combined FDP 0.039 (95% top 0.055) -> 1298 T / 10 E, r 0.613,
+    combined 0.020 (top 0.037).
+  - q <= 0.01: 990 T / 9 E, 0.015 (top 0.029) -> 904 T / 2 E, 0.006 (top 0.021).
+  The O-acetyl hits are gone; at both levels the estimate is now below nominal. Remaining
+  entrapment hits (10) are single, unrelated masses; 3379.25 no longer appears at q <= 0.05.
+* Confident species (q <= 0.05) 1321 -> 1343 over the 22 runs, but unevenly:
+  - DD033 RFMS: mostly up (r03 AmF 118 -> 128, ProA b 90 -> 103 in fld_set).
+  - fetuin 2-AB: 56 -> 26 species; FLD-validated 2-AB glycans 22 -> 12.
+  - IFN-b 2-AB: 41 -> 34 species (FLD-validated 8 -> 11).
+  Cause: the library grows from 1568 to 3824 target masses and the odd-H decoys within 10 ppm
+  of a target that are removed grow from 1400 to 9404; in fetuin the pre-recalibration q count
+  falls from 68 to 3. A uniform expansion dilutes the composition FDR in samples whose glycans
+  are not O-acetylated.
+* Reading: O-acetyl-NeuAc accounts for the entrapment excess (entry 55 to 60); searching it
+  calibrates q at 0.01 and 0.05 in pooled data. A single FDR over the expanded space costs
+  sensitivity where the modification is absent. `--oacetyl` stays opt-in.
+* Next (proposed): group-wise FDR, with q computed separately for base compositions and for
+  O-acetyl compositions (each against its own decoys), so the expansion cannot dilute the base
+  space; then compare fetuin and DD033 again.
