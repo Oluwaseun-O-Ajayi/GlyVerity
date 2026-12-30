@@ -407,7 +407,7 @@ def target_nominal(compositions: Sequence[Mapping[str, int]],
     """
     out = []
     for iso in group_isomeric(compositions):
-        base = sum(round(ch.RESIDUE_MASS[r]) * k for r, k in iso[0].items()) + round(ch.WATER)
+        base = sum(round(ch.COMPONENT_MASS[r]) * k for r, k in iso[0].items()) + round(ch.WATER)
         for added in end_groups.values():
             out.append(base + round(added))
     return out

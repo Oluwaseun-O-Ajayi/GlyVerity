@@ -16,7 +16,7 @@ def composition_formula(comp: Mapping[str, int]) -> tuple[tuple[str, int], ...]:
     """Elemental formula of the residues in a composition, as sorted (element, count) pairs."""
     total: dict[str, int] = {}
     for residue, n in comp.items():
-        for el, k in ch.RESIDUE_FORMULA[residue].items():
+        for el, k in ch.COMPONENT_FORMULA[residue].items():
             total[el] = total.get(el, 0) + k * n
     return tuple(sorted(total.items()))
 

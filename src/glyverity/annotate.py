@@ -77,7 +77,7 @@ def enumerate_compositions(ranges: Mapping[str, tuple[int, int]]) -> list[dict[s
 
 def composition_string(comp: Mapping[str, int]) -> str:
     """Compact text form, for example ``Hex5HexNAc4NeuAc2``."""
-    order = ["Hex", "HexNAc", "dHex", "NeuAc", "NeuGc"]
+    order = ["Hex", "HexNAc", "dHex", "NeuAc", "NeuGc", "OAc"]
     return "".join(f"{k}{comp[k]}" for k in order if comp.get(k))
 
 

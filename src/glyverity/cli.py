@@ -106,6 +106,9 @@ def main(argv=None) -> int:
     ap.add_argument("--decoys", choices=("oddH", "lattice"), default="oddH",
                     help="composition decoys: odd-hydrogen shifts (default) or shifts that keep "
                          "each target's mass defect per dalton")
+    ap.add_argument("--oacetyl", action="store_true",
+                    help="also search O-acetyl forms of sialylated compositions (1 or 2 O-acetyl "
+                         "groups, C2H2O each, on compositions with NeuAc)")
     ap.add_argument("--entrapment", choices=("off", "pent"), default="off",
                     help="entrapment test of the q-values: search every composition plus one "
                          "pentose (absent from mammalian N-glycans) alongside the targets and "
@@ -204,6 +207,10 @@ def main(argv=None) -> int:
     comps = [c for c in an.enumerate_compositions(SEARCH)
              if c.get("HexNAc", 0) >= 2 and c.get("Hex", 0) >= 3
              and c.get("NeuAc", 0) + c.get("NeuGc", 0) <= c["HexNAc"] - 1]
+    if args.oacetyl:
+        comps += [dict(c, OAc=k) for c in comps if c.get("NeuAc", 0) >= 1 for k in (1, 2)]
+        print(f"O-acetyl forms searched: {sum(1 for c in comps if c.get('OAc'))} compositions "
+              f"(1 or 2 O-acetyl on NeuAc-containing compositions)")
     if args.mass_offset_search > 0:
         # a global m/z scale error larger than the search tolerance, found from where target
         # compositions outnumber odd-H decoys among features with two or more isotopes

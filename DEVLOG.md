@@ -2201,3 +2201,24 @@
   0.010 (r 1.409). Upper bound on the gain; the measured value needs the search space extended.
 * Next: add O-acetyl-NeuAc to the composition space (per sialylated composition, 1 or 2 acetyl
   groups) and rerun the entrapment test on the 22 runs.
+
+## 2026-12-29 (61): O-acetyl-NeuAc in the search space (`--oacetyl`)
+
+* Question: with O-acetyl forms searched, does the entrapment FDP at q <= 0.01 and 0.05 fall to
+  the level entry 60 predicts (about 0.010 and 0.021), and what does the larger space cost in
+  confident calls elsewhere?
+* chemistry: MODIFICATION_FORMULA {"OAc": C2H2O}, COMPONENT_FORMULA/COMPONENT_MASS (residues +
+  substituents). composition_mass, candidates.composition_formula and census.target_nominal use
+  the component tables; RESIDUE_FORMULA/RESIDUE_MASS are unchanged, so the residue-difference
+  relations (census) and series steps (fdr) are as before. composition_string orders OAc last
+  (Hex5HexNAc4NeuAc1OAc1).
+* cli `--oacetyl`: adds each NeuAc-containing composition with 1 and with 2 OAc (672 extra
+  compositions for the default search); off by default, so default results are unchanged.
+* export: O-acetyl compositions are left out of glyvas_targets.csv (GlyVAS has no OAc term).
+* Checks: tests/test_oacetyl.py (C2H2O mass, name, RFMS Hex5HexNAc4NeuAc1OAc1 = 2284.8728 Da,
+  isomer grouping), 155 passed, ruff clean. Synthetic 2-AB run with three O-acetyl glycans
+  added (mono on A2G2S1, di on FA2G2S1, di on FA2G2S2): all three assigned with `--oacetyl` at
+  q < 0.001; confident species 41 -> 43 of 99. Two of the three are isobaric with non-acetyl
+  readings at other end groups (e.g. dHex1NeuAc1OAc2 with 2-AB vs NeuAc1NeuGc1 with C3H9N-RA),
+  which the end-group flags resolve. One random ion gained an O-acetyl reading at q 0.013.
+* Cluster: tag entr3, `--entrapment pent --oacetyl`, all 22 runs.

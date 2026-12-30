@@ -49,6 +49,8 @@ def glyvas_targets(rows, label: str, path: Path, rt_pad: float = 0.3) -> int:
         w = csv.writer(fh)
         w.writerow(["name", "mz", "glycan", "rt_min", "rt_max", "label"])
         for comp, charges, t0, t1 in rows:
+            if comp.get("OAc"):
+                continue  # GlyVAS compositions have no O-acetyl term
             name = composition_string(comp)
             m = ch.glycan_neutral_mass(comp, label)
             for z in sorted(set(charges)):

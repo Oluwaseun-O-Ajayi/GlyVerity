@@ -69,6 +69,19 @@ RESIDUE_MASS: Mapping[str, float] = MappingProxyType(
     {name: formula_mass(f) for name, f in RESIDUE_FORMULA.items()}
 )
 
+# Substituents counted like residues in a composition but kept out of RESIDUE_FORMULA, so the
+# residue-difference relations built from it are unchanged. OAc: O-acetyl ester (C2H2O added),
+# on sialic acid in the data where it was found (DEVLOG 57-60).
+MODIFICATION_FORMULA: Mapping[str, Mapping[str, int]] = MappingProxyType(
+    {"OAc": {"C": 2, "H": 2, "O": 1}}
+)
+COMPONENT_FORMULA: Mapping[str, Mapping[str, int]] = MappingProxyType(
+    {**RESIDUE_FORMULA, **MODIFICATION_FORMULA}
+)
+COMPONENT_MASS: Mapping[str, float] = MappingProxyType(
+    {name: formula_mass(f) for name, f in COMPONENT_FORMULA.items()}
+)
+
 
 @dataclass(frozen=True)
 class ReducingEndLabel:
@@ -140,7 +153,7 @@ def composition_mass(composition: Mapping[str, int]) -> float:
     for residue, count in composition.items():
         if count < 0:
             raise ValueError(f"negative count for {residue}: {count}")
-        total += RESIDUE_MASS[residue] * count
+        total += COMPONENT_MASS[residue] * count
     return total
 
 
